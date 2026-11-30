@@ -1,0 +1,49 @@
+{
+ "result": {
+  "content": [
+   {
+    "type": "text",
+    "text": "{\"name\":\"Dana Whitfield #1\",\"slug\":\"dana-whitfield\",\"url\":\"https://www.attemptpl.com/athletes/dana-whitfield\",\"sex\":\"female\",\"country\":\"USA\",\"region\":\"MA\",\"weight_class\":\"69\",\"equipment\":\"Raw\",\"federation\":\"AMP\",\"meet_count\":36,\"best_total_kg\":580,\"best_dots\":610.81,\"bests\":[{\"equipment\":\"Raw\",\"meets\":36,\"squat_kg\":212.5,\"bench_kg\":147.5,\"deadlift_kg\":225,\"total_kg\":580,\"total_meet\":\"SBD Austin\",\"total_date\":\"2025-11-22\",\"dots\":610.81}],\"last_meet\":{\"name\":\"Gulf Coast Open\",\"date\":\"2026-10-04\",\"federation\":\"AMP\",\"total_kg\":575,\"place\":\"3\"},\"upcoming_meet\":null,\"on_attempt\":false,\"attribution\":\"Competition results are public-domain data, much of it from OpenPowerlifting (openpowerlifting.org). Credit is requested.\"}"
+   }
+  ],
+  "structuredContent": {
+   "name": "Dana Whitfield #1",
+   "slug": "dana-whitfield",
+   "url": "https://www.attemptpl.com/athletes/dana-whitfield",
+   "sex": "female",
+   "country": "USA",
+   "region": "MA",
+   "weight_class": "69",
+   "equipment": "Raw",
+   "federation": "AMP",
+   "meet_count": 36,
+   "best_total_kg": 580,
+   "best_dots": 610.81,
+   "bests": [
+    {
+     "equipment": "Raw",
+     "meets": 36,
+     "squat_kg": 212.5,
+     "bench_kg": 147.5,
+     "deadlift_kg": 225,
+     "total_kg": 580,
+     "total_meet": "SBD Austin",
+     "total_date": "2025-11-22",
+     "dots": 610.81
+    }
+   ],
+   "last_meet": {
+    "name": "Gulf Coast Open",
+    "date": "2026-10-04",
+    "federation": "AMP",
+    "total_kg": 575,
+    "place": "3"
+   },
+   "upcoming_meet": null,
+   "on_attempt": false,
+   "attribution": "Competition results are public-domain data, much of it from OpenPowerlifting (openpowerlifting.org). Credit is requested."
+  }
+ },
+ "jsonrpc": "2.0",
+ "id": 1
+}

@@ -1,0 +1,311 @@
+{
+ "source": "Attempt dots and goodlift tools, recorded 2026-11-21",
+ "answers": [
+  {
+   "tool": "dots",
+   "sex": "female",
+   "bodyweight_kg": 30,
+   "total_kg": 200,
+   "equipment": null,
+   "event": null,
+   "value": 296.96
+  },
+  {
+   "tool": "dots",
+   "sex": "female",
+   "bodyweight_kg": 40,
+   "total_kg": 250,
+   "equipment": null,
+   "event": null,
+   "value": 371.2
+  },
+  {
+   "tool": "dots",
+   "sex": "female",
+   "bodyweight_kg": 47,
+   "total_kg": 300,
+   "equipment": null,
+   "event": null,
+   "value": 393.17
+  },
+  {
+   "tool": "dots",
+   "sex": "female",
+   "bodyweight_kg": 57,
+   "total_kg": 400,
+   "equipment": null,
+   "event": null,
+   "value": 458.28
+  },
+  {
+   "tool": "dots",
+   "sex": "female",
+   "bodyweight_kg": 69,
+   "total_kg": 450,
+   "equipment": null,
+   "event": null,
+   "value": 458.77
+  },
+  {
+   "tool": "dots",
+   "sex": "female",
+   "bodyweight_kg": 84,
+   "total_kg": 500,
+   "equipment": null,
+   "event": null,
+   "value": 460.08
+  },
+  {
+   "tool": "dots",
+   "sex": "female",
+   "bodyweight_kg": 150,
+   "total_kg": 550,
+   "equipment": null,
+   "event": null,
+   "value": 423.92
+  },
+  {
+   "tool": "dots",
+   "sex": "female",
+   "bodyweight_kg": 180,
+   "total_kg": 600,
+   "equipment": null,
+   "event": null,
+   "value": 462.45
+  },
+  {
+   "tool": "dots",
+   "sex": "male",
+   "bodyweight_kg": 30,
+   "total_kg": 300,
+   "equipment": null,
+   "event": null,
+   "value": 381.33
+  },
+  {
+   "tool": "dots",
+   "sex": "male",
+   "bodyweight_kg": 40,
+   "total_kg": 300,
+   "equipment": null,
+   "event": null,
+   "value": 381.33
+  },
+  {
+   "tool": "dots",
+   "sex": "male",
+   "bodyweight_kg": 52,
+   "total_kg": 400,
+   "equipment": null,
+   "event": null,
+   "value": 383.11
+  },
+  {
+   "tool": "dots",
+   "sex": "male",
+   "bodyweight_kg": 74,
+   "total_kg": 600,
+   "equipment": null,
+   "event": null,
+   "value": 434.19
+  },
+  {
+   "tool": "dots",
+   "sex": "male",
+   "bodyweight_kg": 93,
+   "total_kg": 750,
+   "equipment": null,
+   "event": null,
+   "value": 477.19
+  },
+  {
+   "tool": "dots",
+   "sex": "male",
+   "bodyweight_kg": 120,
+   "total_kg": 850,
+   "equipment": null,
+   "event": null,
+   "value": 488.16
+  },
+  {
+   "tool": "dots",
+   "sex": "male",
+   "bodyweight_kg": 210,
+   "total_kg": 900,
+   "equipment": null,
+   "event": null,
+   "value": 446.06
+  },
+  {
+   "tool": "dots",
+   "sex": "male",
+   "bodyweight_kg": 250,
+   "total_kg": 950,
+   "equipment": null,
+   "event": null,
+   "value": 470.84
+  },
+  {
+   "tool": "goodlift",
+   "sex": "female",
+   "bodyweight_kg": 63,
+   "total_kg": 120,
+   "equipment": "raw",
+   "event": "bench_only",
+   "value": 100.13
+  },
+  {
+   "tool": "goodlift",
+   "sex": "female",
+   "bodyweight_kg": 30,
+   "total_kg": 200,
+   "equipment": "raw",
+   "event": "full_power",
+   "value": 104.55
+  },
+  {
+   "tool": "goodlift",
+   "sex": "female",
+   "bodyweight_kg": 40,
+   "total_kg": 250,
+   "equipment": "raw",
+   "event": "full_power",
+   "value": 82.95
+  },
+  {
+   "tool": "goodlift",
+   "sex": "female",
+   "bodyweight_kg": 47,
+   "total_kg": 300,
+   "equipment": "raw",
+   "event": "full_power",
+   "value": 83.16
+  },
+  {
+   "tool": "goodlift",
+   "sex": "female",
+   "bodyweight_kg": 57,
+   "total_kg": 400,
+   "equipment": "raw",
+   "event": "full_power",
+   "value": 93.83
+  },
+  {
+   "tool": "goodlift",
+   "sex": "female",
+   "bodyweight_kg": 69,
+   "total_kg": 450,
+   "equipment": "raw",
+   "event": "full_power",
+   "value": 93.23
+  },
+  {
+   "tool": "goodlift",
+   "sex": "female",
+   "bodyweight_kg": 84,
+   "total_kg": 500,
+   "equipment": "raw",
+   "event": "full_power",
+   "value": 94.42
+  },
+  {
+   "tool": "goodlift",
+   "sex": "female",
+   "bodyweight_kg": 150,
+   "total_kg": 550,
+   "equipment": "raw",
+   "event": "full_power",
+   "value": 91.74
+  },
+  {
+   "tool": "goodlift",
+   "sex": "female",
+   "bodyweight_kg": 180,
+   "total_kg": 600,
+   "equipment": "raw",
+   "event": "full_power",
+   "value": 99.01
+  },
+  {
+   "tool": "goodlift",
+   "sex": "male",
+   "bodyweight_kg": 93,
+   "total_kg": 900,
+   "equipment": "equipped",
+   "event": "full_power",
+   "value": 97.6
+  },
+  {
+   "tool": "goodlift",
+   "sex": "male",
+   "bodyweight_kg": 30,
+   "total_kg": 300,
+   "equipment": "raw",
+   "event": "full_power",
+   "value": 71.08
+  },
+  {
+   "tool": "goodlift",
+   "sex": "male",
+   "bodyweight_kg": 40,
+   "total_kg": 300,
+   "equipment": "raw",
+   "event": "full_power",
+   "value": 61.17
+  },
+  {
+   "tool": "goodlift",
+   "sex": "male",
+   "bodyweight_kg": 52,
+   "total_kg": 400,
+   "equipment": "raw",
+   "event": "full_power",
+   "value": 70.84
+  },
+  {
+   "tool": "goodlift",
+   "sex": "male",
+   "bodyweight_kg": 74,
+   "total_kg": 600,
+   "equipment": "raw",
+   "event": "full_power",
+   "value": 88.09
+  },
+  {
+   "tool": "goodlift",
+   "sex": "male",
+   "bodyweight_kg": 93,
+   "total_kg": 750,
+   "equipment": "raw",
+   "event": "full_power",
+   "value": 98.12
+  },
+  {
+   "tool": "goodlift",
+   "sex": "male",
+   "bodyweight_kg": 120,
+   "total_kg": 850,
+   "equipment": "raw",
+   "event": "full_power",
+   "value": 98.81
+  },
+  {
+   "tool": "goodlift",
+   "sex": "male",
+   "bodyweight_kg": 210,
+   "total_kg": 900,
+   "equipment": "raw",
+   "event": "full_power",
+   "value": 85.59
+  },
+  {
+   "tool": "goodlift",
+   "sex": "male",
+   "bodyweight_kg": 250,
+   "total_kg": 950,
+   "equipment": "raw",
+   "event": "full_power",
+   "value": 86.58
+  }
+ ]
+}

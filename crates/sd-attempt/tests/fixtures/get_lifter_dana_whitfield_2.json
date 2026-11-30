@@ -1,0 +1,49 @@
+{
+ "result": {
+  "content": [
+   {
+    "type": "text",
+    "text": "{\"name\":\"Dana Whitfield #2\",\"slug\":\"dana-whitfield-2\",\"url\":\"https://www.attemptpl.com/athletes/dana-whitfield-2\",\"sex\":\"female\",\"country\":\"USA\",\"region\":\"MD\",\"weight_class\":\"52\",\"equipment\":\"Raw\",\"federation\":\"AMP\",\"meet_count\":3,\"best_total_kg\":275,\"best_dots\":337.46,\"bests\":[{\"equipment\":\"Raw\",\"meets\":3,\"squat_kg\":105,\"bench_kg\":62.5,\"deadlift_kg\":110,\"total_kg\":275,\"total_meet\":\"Halloween Havoc\",\"total_date\":\"2026-10-24\",\"dots\":337.46}],\"last_meet\":{\"name\":\"Halloween Havoc\",\"date\":\"2026-10-24\",\"federation\":\"AMP\",\"total_kg\":275,\"place\":\"1\"},\"upcoming_meet\":null,\"on_attempt\":false,\"attribution\":\"Competition results are public-domain data, much of it from OpenPowerlifting (openpowerlifting.org). Credit is requested.\"}"
+   }
+  ],
+  "structuredContent": {
+   "name": "Dana Whitfield #2",
+   "slug": "dana-whitfield-2",
+   "url": "https://www.attemptpl.com/athletes/dana-whitfield-2",
+   "sex": "female",
+   "country": "USA",
+   "region": "MD",
+   "weight_class": "52",
+   "equipment": "Raw",
+   "federation": "AMP",
+   "meet_count": 3,
+   "best_total_kg": 275,
+   "best_dots": 337.46,
+   "bests": [
+    {
+     "equipment": "Raw",
+     "meets": 3,
+     "squat_kg": 105,
+     "bench_kg": 62.5,
+     "deadlift_kg": 110,
+     "total_kg": 275,
+     "total_meet": "Halloween Havoc",
+     "total_date": "2026-10-24",
+     "dots": 337.46
+    }
+   ],
+   "last_meet": {
+    "name": "Halloween Havoc",
+    "date": "2026-10-24",
+    "federation": "AMP",
+    "total_kg": 275,
+    "place": "1"
+   },
+   "upcoming_meet": null,
+   "on_attempt": false,
+   "attribution": "Competition results are public-domain data, much of it from OpenPowerlifting (openpowerlifting.org). Credit is requested."
+  }
+ },
+ "jsonrpc": "2.0",
+ "id": 1
+}

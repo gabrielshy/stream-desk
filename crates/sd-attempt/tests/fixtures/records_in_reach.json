@@ -1,0 +1,84 @@
+{
+ "result": {
+  "content": [
+   {
+    "type": "text",
+    "text": "{\"lifter\":{\"name\":\"Oren Valdik\",\"slug\":\"oren-valdik\",\"url\":\"https://www.attemptpl.com/athletes/oren-valdik\"},\"in_reach\":[{\"kind\":\"best\",\"what\":\"IPF-only single-ply 93 kg bw squat best\",\"lift\":\"squat\",\"weight_class\":\"93\",\"equipment\":\"Single-ply\",\"mark_kg\":405,\"best_kg\":390,\"gap_kg\":15,\"holder\":\"Record Holder A\",\"url\":\"https://www.attemptpl.com/rankings/records?equipment=Single-ply&scope=ipf\"},{\"kind\":\"best\",\"what\":\"drug-tested single-ply 93 kg bw squat best\",\"lift\":\"squat\",\"weight_class\":\"93\",\"equipment\":\"Single-ply\",\"mark_kg\":405.5,\"best_kg\":390,\"gap_kg\":15.5,\"holder\":\"Record Holder B\",\"url\":\"https://www.attemptpl.com/rankings/records?equipment=Single-ply&tested=1\"},{\"kind\":\"best\",\"what\":\"all-time single-ply 93 kg bw total best\",\"lift\":\"total\",\"weight_class\":\"93\",\"equipment\":\"Single-ply\",\"mark_kg\":1131,\"best_kg\":1064.5,\"gap_kg\":66.5,\"holder\":\"Record Holder C\",\"url\":\"https://www.attemptpl.com/rankings/records?equipment=Single-ply\"}],\"held\":[{\"kind\":\"best\",\"what\":\"drug-tested single-ply 93 kg bw total best\",\"lift\":\"total\",\"weight_class\":\"93\",\"equipment\":\"Single-ply\",\"mark_kg\":1064,\"best_kg\":1064.5,\"gap_kg\":-0.5,\"holder\":\"Oren Valdik\",\"url\":\"https://www.attemptpl.com/rankings/records?equipment=Single-ply&tested=1\"},{\"kind\":\"best\",\"what\":\"all-time single-ply 93 kg bw bench best\",\"lift\":\"bench\",\"weight_class\":\"93\",\"equipment\":\"Single-ply\",\"mark_kg\":362.5,\"best_kg\":362.5,\"gap_kg\":0,\"holder\":\"Oren Valdik\",\"url\":\"https://www.attemptpl.com/rankings/records?equipment=Single-ply\"}],\"attribution\":\"Competition results are public-domain data, much of it from OpenPowerlifting (openpowerlifting.org). Credit is requested.\"}"
+   }
+  ],
+  "structuredContent": {
+   "lifter": {
+    "name": "Oren Valdik",
+    "slug": "oren-valdik",
+    "url": "https://www.attemptpl.com/athletes/oren-valdik"
+   },
+   "in_reach": [
+    {
+     "kind": "best",
+     "what": "IPF-only single-ply 93 kg bw squat best",
+     "lift": "squat",
+     "weight_class": "93",
+     "equipment": "Single-ply",
+     "mark_kg": 405,
+     "best_kg": 390,
+     "gap_kg": 15,
+     "holder": "Record Holder A",
+     "url": "https://www.attemptpl.com/rankings/records?equipment=Single-ply&scope=ipf"
+    },
+    {
+     "kind": "best",
+     "what": "drug-tested single-ply 93 kg bw squat best",
+     "lift": "squat",
+     "weight_class": "93",
+     "equipment": "Single-ply",
+     "mark_kg": 405.5,
+     "best_kg": 390,
+     "gap_kg": 15.5,
+     "holder": "Record Holder B",
+     "url": "https://www.attemptpl.com/rankings/records?equipment=Single-ply&tested=1"
+    },
+    {
+     "kind": "best",
+     "what": "all-time single-ply 93 kg bw total best",
+     "lift": "total",
+     "weight_class": "93",
+     "equipment": "Single-ply",
+     "mark_kg": 1131,
+     "best_kg": 1064.5,
+     "gap_kg": 66.5,
+     "holder": "Record Holder C",
+     "url": "https://www.attemptpl.com/rankings/records?equipment=Single-ply"
+    }
+   ],
+   "held": [
+    {
+     "kind": "best",
+     "what": "drug-tested single-ply 93 kg bw total best",
+     "lift": "total",
+     "weight_class": "93",
+     "equipment": "Single-ply",
+     "mark_kg": 1064,
+     "best_kg": 1064.5,
+     "gap_kg": -0.5,
+     "holder": "Oren Valdik",
+     "url": "https://www.attemptpl.com/rankings/records?equipment=Single-ply&tested=1"
+    },
+    {
+     "kind": "best",
+     "what": "all-time single-ply 93 kg bw bench best",
+     "lift": "bench",
+     "weight_class": "93",
+     "equipment": "Single-ply",
+     "mark_kg": 362.5,
+     "best_kg": 362.5,
+     "gap_kg": 0,
+     "holder": "Oren Valdik",
+     "url": "https://www.attemptpl.com/rankings/records?equipment=Single-ply"
+    }
+   ],
+   "attribution": "Competition results are public-domain data, much of it from OpenPowerlifting (openpowerlifting.org). Credit is requested."
+  }
+ },
+ "jsonrpc": "2.0",
+ "id": 1
+}

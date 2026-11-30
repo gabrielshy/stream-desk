@@ -1,0 +1,32 @@
+{
+ "result": {
+  "content": [
+   {
+    "type": "text",
+    "text": "{\"matched\":1,\"items\":[{\"name\":\"Mira Ekström\",\"slug\":\"mira-ekstrom\",\"url\":\"https://www.attemptpl.com/athletes/mira-ekstrom\",\"sex\":\"female\",\"weight_class\":\"63\",\"equipment\":\"Raw\",\"best_total_kg\":582.5,\"best_dots\":627.09,\"meet_count\":29,\"country\":\"Sweden\",\"region\":null}],\"next_cursor\":null,\"attribution\":\"Competition results are public-domain data, much of it from OpenPowerlifting (openpowerlifting.org). Credit is requested.\"}"
+   }
+  ],
+  "structuredContent": {
+   "matched": 1,
+   "items": [
+    {
+     "name": "Mira Ekström",
+     "slug": "mira-ekstrom",
+     "url": "https://www.attemptpl.com/athletes/mira-ekstrom",
+     "sex": "female",
+     "weight_class": "63",
+     "equipment": "Raw",
+     "best_total_kg": 582.5,
+     "best_dots": 627.09,
+     "meet_count": 29,
+     "country": "Sweden",
+     "region": null
+    }
+   ],
+   "next_cursor": null,
+   "attribution": "Competition results are public-domain data, much of it from OpenPowerlifting (openpowerlifting.org). Credit is requested."
+  }
+ },
+ "jsonrpc": "2.0",
+ "id": 1
+}

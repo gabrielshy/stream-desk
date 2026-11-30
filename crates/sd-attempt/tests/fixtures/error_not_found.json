@@ -1,0 +1,13 @@
+{
+ "result": {
+  "content": [
+   {
+    "type": "text",
+    "text": "{\"error\":{\"code\":\"not_found\",\"message\":\"No lifter has that slug. search_lifters finds one by name.\"}}"
+   }
+  ],
+  "isError": true
+ },
+ "jsonrpc": "2.0",
+ "id": 1
+}

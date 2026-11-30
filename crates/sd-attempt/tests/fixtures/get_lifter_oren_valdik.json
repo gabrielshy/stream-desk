@@ -1,0 +1,49 @@
+{
+ "result": {
+  "content": [
+   {
+    "type": "text",
+    "text": "{\"name\":\"Oren Valdik\",\"slug\":\"oren-valdik\",\"url\":\"https://www.attemptpl.com/athletes/oren-valdik\",\"sex\":\"male\",\"country\":\"Ukraine\",\"region\":null,\"weight_class\":\"93\",\"equipment\":\"Single-ply\",\"federation\":\"IPF\",\"meet_count\":5,\"best_total_kg\":1064.5,\"best_dots\":677.29,\"bests\":[{\"equipment\":\"Single-ply\",\"meets\":5,\"squat_kg\":390,\"bench_kg\":362.5,\"deadlift_kg\":340,\"total_kg\":1064.5,\"total_meet\":\"World Open Equipped Powerlifting Championships\",\"total_date\":\"2026-11-09\",\"dots\":677.29}],\"last_meet\":{\"name\":\"World Open Equipped Powerlifting Championships\",\"date\":\"2026-11-09\",\"federation\":\"IPF\",\"total_kg\":1064.5,\"place\":\"1\"},\"upcoming_meet\":null,\"on_attempt\":false,\"attribution\":\"Competition results are public-domain data, much of it from OpenPowerlifting (openpowerlifting.org). Credit is requested.\"}"
+   }
+  ],
+  "structuredContent": {
+   "name": "Oren Valdik",
+   "slug": "oren-valdik",
+   "url": "https://www.attemptpl.com/athletes/oren-valdik",
+   "sex": "male",
+   "country": "Ukraine",
+   "region": null,
+   "weight_class": "93",
+   "equipment": "Single-ply",
+   "federation": "IPF",
+   "meet_count": 5,
+   "best_total_kg": 1064.5,
+   "best_dots": 677.29,
+   "bests": [
+    {
+     "equipment": "Single-ply",
+     "meets": 5,
+     "squat_kg": 390,
+     "bench_kg": 362.5,
+     "deadlift_kg": 340,
+     "total_kg": 1064.5,
+     "total_meet": "World Open Equipped Powerlifting Championships",
+     "total_date": "2026-11-09",
+     "dots": 677.29
+    }
+   ],
+   "last_meet": {
+    "name": "World Open Equipped Powerlifting Championships",
+    "date": "2026-11-09",
+    "federation": "IPF",
+    "total_kg": 1064.5,
+    "place": "1"
+   },
+   "upcoming_meet": null,
+   "on_attempt": false,
+   "attribution": "Competition results are public-domain data, much of it from OpenPowerlifting (openpowerlifting.org). Credit is requested."
+  }
+ },
+ "jsonrpc": "2.0",
+ "id": 1
+}

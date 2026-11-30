@@ -1,0 +1,19 @@
+[package]
+name = "sd-liftingcast"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true
+
+[dependencies]
+sd-model = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+# HTTP client. No default features: no HTTP/2, no system proxy, no cookies, no gzip.
+# `rustls` only so an https base URL (or a future TLS relay) works; the documented host is plain http.
+reqwest = { version = "0.13", default-features = false, features = ["rustls"] }
+# reqwest is async; the follower runs one small current-thread runtime on its own thread.
+tokio = { version = "1", features = ["rt", "time", "sync", "macros"] }
+
+[dev-dependencies]
+# Standings over the real fixtures' roster (a workspace crate, no new external dependency).
+sd-core = { workspace = true }

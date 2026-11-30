@@ -1,0 +1,21 @@
+[package]
+name = "sd-attempt"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true
+
+[dependencies]
+sd-model = { workspace = true }
+# Totals and best good lifts come from the standings code, not a copy of it.
+sd-core = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+# Same HTTP setup as sd-liftingcast: no default features (no HTTP/2, proxy, cookies, gzip), rustls
+# for https://attemptpl.com.
+reqwest = { version = "0.13", default-features = false, features = ["rustls"] }
+# reqwest is async; a lookup job runs one small current-thread runtime on its own thread.
+tokio = { version = "1", features = ["rt", "time", "sync", "macros"] }
+# Registration lists saved as .xlsx: both crates are already in the build (sd-theme reads theme
+# zips; roxmltree comes with the UI), so no new crate is added. Same zip features as sd-theme.
+zip = { version = "9", default-features = false, features = ["deflate-flate2-zlib-rs"] }
+roxmltree = "0.21"

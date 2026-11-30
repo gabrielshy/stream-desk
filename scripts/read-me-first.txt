@@ -1,0 +1,49 @@
+STREAM DESK - READ ME FIRST
+
+Stream Desk runs the live desk for a LiftingCast meet: it takes the meet's results, drives OBS, and serves the on-screen graphics.
+
+
+WHAT YOU NEED
+
+- Windows 11.
+- OBS Studio 28 or later, with its WebSocket server turned on. You will need its address and password (see "First run", step 4).
+- The Source Record plugin for OBS, if you want clean replays (camera only, without graphics). Without it everything else still works, and the OBS tab says "Needs the Source Record plugin".
+- Elgato Stream Deck software, only if you use a Stream Deck. The deck is optional: every control also works on the Live desk and from the keyboard.
+
+
+FIRST RUN
+
+1. Put the whole folder anywhere you like, for example on the Desktop. Start StreamDesk.exe.
+
+2. Windows SmartScreen may say "Windows protected your PC". The app is not signed, so this is expected. Click "More info", then "Run anyway". It only asks the first time.
+
+3. Open the "Meet setup" tab. In "Meet link or ID", paste the meet's LiftingCast link and press "Connect". No password is needed to follow a public meet. If the meet is not public, press "This meet is not public" and enter its password in "Meet password" first.
+
+4. In OBS, open Tools, then WebSocket Server Settings, turn the server on, and press Show Connect Info. Open the "OBS" tab in Stream Desk. Enter the address in "OBS address" (usually ws://127.0.0.1:4455) and the password in "WebSocket password", then press "Connect".
+
+5. Still on the "OBS" tab, press "Set up OBS for me". It reads OBS and shows a report of what it did.
+
+6. Back on "Meet setup", press "Upload theme zip" (or drop the zip on the window) and choose the theme pack in the folder "Theme packs": stream-desk-demo-theme.zip (the demo pack; use your meet's own pack instead if you have one). If the tab then says OBS still has the previous pack's safe slate, press "Set up OBS for me" again.
+
+7. If you use a Stream Deck: double-click the file in the folder "Stream Deck" (com.streamdesk.deck.streamDeckPlugin). Elgato's software installs it. Then drag the Stream Desk keys onto your deck. The "Stream Deck" tab in Stream Desk shows "Connected" while the deck is talking to the app.
+
+
+NEW IN THIS VERSION
+
+- Meet setup, "Commentator page": switch it On and "Address for a tablet" shows the address to open on a tablet on the same network, for example http://192.168.1.20:4780/.
+- OBS tab, "Lift clips": choose "Keep every lift" to keep a named clip of every decided lift, listed in lifts.csv, in the folder shown under "Library" (Videos\Stream Desk clips unless you press "Change").
+- OBS tab, "Replay": "Starts" is how many seconds before the lights the replay begins, and "Length" is how many seconds it shows. After uploading a theme pack, press "Set up OBS for me" again.
+
+
+WHERE YOUR SETTINGS ARE KEPT
+
+Settings, theme packs and logs are in the folder "Stream Desk" inside your Windows user data folder. To open it, press Windows key + R, type %APPDATA%\Stream Desk and press Enter. This is separate from the program, so moving or replacing StreamDesk.exe does not touch it.
+
+The passwords (OBS and LiftingCast) are not in that folder. Windows keeps them in Credential Manager on that laptop.
+
+To move to another laptop: close Stream Desk, copy the whole "Stream Desk" folder from %APPDATA% to the same place on the other laptop, and copy the program folder too. On the new laptop, enter the OBS password (and the LiftingCast password, if you use one) again once.
+
+
+UPDATING
+
+Close Stream Desk, then replace StreamDesk.exe with the new one. Your settings and theme packs stay as they are. If a new Stream Deck plugin file came with the update, double-click it again.

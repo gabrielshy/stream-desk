@@ -1,0 +1,29 @@
+[package]
+name = "stream-desk"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true
+
+[dependencies]
+rune = { workspace = true, features = ["native-file-dialog"] }
+sd-model = { workspace = true }
+sd-core = { workspace = true }
+sd-server = { workspace = true }
+sd-liftingcast = { workspace = true }
+sd-obs = { workspace = true }
+serde_json = { workspace = true }
+sd-settings = { workspace = true }
+sd-theme = { workspace = true }
+# Lifter history (Attempt). Its network client runs only on the Lifters tab's "Look up lifters".
+sd-attempt = { path = "../crates/sd-attempt" }
+# Sponsor logos (`sponsors.rs`): checking a chosen PNG for transparent pixels, and naming the stored
+# copy by its content. Both are already in the build (png through Rune's image decoding, sha2
+# through sd-obs), so no new crate is downloaded or compiled.
+png = "0.18"
+sha2 = "0.10"
+
+[target.'cfg(windows)'.build-dependencies]
+winresource = { workspace = true }
+
+[dev-dependencies]
+tempfile = "3"

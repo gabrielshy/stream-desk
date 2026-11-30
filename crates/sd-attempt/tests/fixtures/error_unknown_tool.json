@@ -1,0 +1,13 @@
+{
+ "result": {
+  "content": [
+   {
+    "type": "text",
+    "text": "MCP error -32602: Tool no_such_tool not found"
+   }
+  ],
+  "isError": true
+ },
+ "jsonrpc": "2.0",
+ "id": 1
+}

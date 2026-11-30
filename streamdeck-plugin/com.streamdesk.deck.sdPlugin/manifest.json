@@ -1,0 +1,129 @@
+{
+	"$schema": "https://schemas.elgato.com/streamdeck/plugins/manifest.json",
+	"UUID": "com.streamdesk.deck",
+	"Name": "Stream Desk",
+	"Version": "0.1.0.0",
+	"Author": "Stream Desk",
+	"Description": "Run the Stream Desk livestream desk from a Stream Deck: scenes, Auto, Replay, Hide graphics, Break and Panic.",
+	"Category": "Stream Desk",
+	"CategoryIcon": "imgs/plugin/category",
+	"Icon": "imgs/plugin/icon",
+	"CodePath": "bin/plugin.js",
+	"SDKVersion": 3,
+	"Software": {
+		"MinimumVersion": "7.1"
+	},
+	"OS": [
+		{
+			"Platform": "windows",
+			"MinimumVersion": "10"
+		}
+	],
+	"Nodejs": {
+		"Version": "24"
+	},
+	"PropertyInspectorPath": "ui/scene.html",
+	"Actions": [
+		{
+			"UUID": "com.streamdesk.deck.scene",
+			"Name": "Scene",
+			"Tooltip": "Puts one scene on air. Choose which in the settings below.",
+			"Icon": "imgs/actions/scene/icon",
+			"Controllers": [
+				"Keypad"
+			],
+			"UserTitleEnabled": false,
+			"PropertyInspectorPath": "ui/scene.html",
+			"States": [
+				{
+					"Image": "imgs/actions/scene/key"
+				}
+			]
+		},
+		{
+			"UUID": "com.streamdesk.deck.auto",
+			"Name": "Auto",
+			"Tooltip": "Turns automatic scene switching on and off.",
+			"Icon": "imgs/actions/auto/icon",
+			"Controllers": [
+				"Keypad"
+			],
+			"UserTitleEnabled": false,
+			"DisableAutomaticStates": true,
+			"PropertyInspectorPath": "ui/none.html",
+			"States": [
+				{
+					"Image": "imgs/actions/auto/key"
+				}
+			]
+		},
+		{
+			"UUID": "com.streamdesk.deck.replay",
+			"Name": "Replay",
+			"Tooltip": "Plays an extra replay.",
+			"Icon": "imgs/actions/replay/icon",
+			"Controllers": [
+				"Keypad"
+			],
+			"UserTitleEnabled": false,
+			"DisableAutomaticStates": true,
+			"PropertyInspectorPath": "ui/none.html",
+			"States": [
+				{
+					"Image": "imgs/actions/replay/key"
+				}
+			]
+		},
+		{
+			"UUID": "com.streamdesk.deck.graphics",
+			"Name": "Hide graphics",
+			"Tooltip": "Hides or shows the on-screen graphics.",
+			"Icon": "imgs/actions/graphics/icon",
+			"Controllers": [
+				"Keypad"
+			],
+			"UserTitleEnabled": false,
+			"DisableAutomaticStates": true,
+			"PropertyInspectorPath": "ui/none.html",
+			"States": [
+				{
+					"Image": "imgs/actions/graphics/key"
+				}
+			]
+		},
+		{
+			"UUID": "com.streamdesk.deck.break",
+			"Name": "Break",
+			"Tooltip": "Starts a break with no timer or a 5, 10 or 15 minute countdown. While a break runs, any Break key ends it.",
+			"Icon": "imgs/actions/break/icon",
+			"Controllers": [
+				"Keypad"
+			],
+			"UserTitleEnabled": false,
+			"DisableAutomaticStates": true,
+			"PropertyInspectorPath": "ui/break.html",
+			"States": [
+				{
+					"Image": "imgs/actions/break/key"
+				}
+			]
+		},
+		{
+			"UUID": "com.streamdesk.deck.panic",
+			"Name": "Panic",
+			"Tooltip": "Press twice within three seconds to put the slate on air. It is cleared on the laptop.",
+			"Icon": "imgs/actions/panic/icon",
+			"Controllers": [
+				"Keypad"
+			],
+			"UserTitleEnabled": false,
+			"DisableAutomaticStates": true,
+			"PropertyInspectorPath": "ui/none.html",
+			"States": [
+				{
+					"Image": "imgs/actions/panic/key"
+				}
+			]
+		}
+	]
+}

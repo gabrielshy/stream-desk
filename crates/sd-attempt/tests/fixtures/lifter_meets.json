@@ -1,0 +1,104 @@
+{
+ "result": {
+  "content": [
+   {
+    "type": "text",
+    "text": "{\"lifter\":{\"name\":\"Oren Valdik\",\"slug\":\"oren-valdik\",\"url\":\"https://www.attemptpl.com/athletes/oren-valdik\"},\"meets\":5,\"items\":[{\"date\":\"2026-11-09\",\"meet\":\"World Open Equipped Powerlifting Championships\",\"federation\":\"IPF\",\"division\":\"Open\",\"weight_class\":\"93\",\"equipment\":\"Single-ply\",\"bodyweight_kg\":93,\"squat_kg\":390,\"bench_kg\":352,\"deadlift_kg\":322.5,\"total_kg\":1064.5,\"dots\":677.29,\"place\":\"1\",\"provisional\":false},{\"date\":\"2026-05-23\",\"meet\":\"World Classic & Equipped Bench Press Championships\",\"federation\":\"IPF\",\"division\":\"Open\",\"weight_class\":\"93\",\"equipment\":\"Single-ply\",\"bodyweight_kg\":92.42,\"squat_kg\":null,\"bench_kg\":362.5,\"deadlift_kg\":null,\"total_kg\":362.5,\"dots\":231.34,\"place\":\"1\",\"provisional\":false},{\"date\":\"2025-11-10\",\"meet\":\"World Open Equipped Powerlifting Championships\",\"federation\":\"IPF\",\"division\":\"Open\",\"weight_class\":\"93\",\"equipment\":\"Single-ply\",\"bodyweight_kg\":92.8,\"squat_kg\":370,\"bench_kg\":332.5,\"deadlift_kg\":340,\"total_kg\":1042.5,\"dots\":663.98,\"place\":\"2\",\"provisional\":false},{\"date\":\"2025-08-14\",\"meet\":\"World Games\",\"federation\":\"IPF\",\"division\":\"Heavy\",\"weight_class\":null,\"equipment\":\"Single-ply\",\"bodyweight_kg\":92.37,\"squat_kg\":390,\"bench_kg\":330,\"deadlift_kg\":320,\"total_kg\":1040,\"dots\":663.88,\"place\":\"1\",\"provisional\":false},{\"date\":\"2024-11-11\",\"meet\":\"World Open Equipped Powerlifting Championships\",\"federation\":\"IPF\",\"division\":\"Open\",\"weight_class\":\"93\",\"equipment\":\"Single-ply\",\"bodyweight_kg\":92.05,\"squat_kg\":375,\"bench_kg\":320,\"deadlift_kg\":325,\"total_kg\":1020,\"dots\":652.21,\"place\":\"2\",\"provisional\":false}],\"next_cursor\":null,\"attribution\":\"Competition results are public-domain data, much of it from OpenPowerlifting (openpowerlifting.org). Credit is requested.\"}"
+   }
+  ],
+  "structuredContent": {
+   "lifter": {
+    "name": "Oren Valdik",
+    "slug": "oren-valdik",
+    "url": "https://www.attemptpl.com/athletes/oren-valdik"
+   },
+   "meets": 5,
+   "items": [
+    {
+     "date": "2026-11-09",
+     "meet": "World Open Equipped Powerlifting Championships",
+     "federation": "IPF",
+     "division": "Open",
+     "weight_class": "93",
+     "equipment": "Single-ply",
+     "bodyweight_kg": 93,
+     "squat_kg": 390,
+     "bench_kg": 352,
+     "deadlift_kg": 322.5,
+     "total_kg": 1064.5,
+     "dots": 677.29,
+     "place": "1",
+     "provisional": false
+    },
+    {
+     "date": "2026-05-23",
+     "meet": "World Classic & Equipped Bench Press Championships",
+     "federation": "IPF",
+     "division": "Open",
+     "weight_class": "93",
+     "equipment": "Single-ply",
+     "bodyweight_kg": 92.42,
+     "squat_kg": null,
+     "bench_kg": 362.5,
+     "deadlift_kg": null,
+     "total_kg": 362.5,
+     "dots": 231.34,
+     "place": "1",
+     "provisional": false
+    },
+    {
+     "date": "2025-11-10",
+     "meet": "World Open Equipped Powerlifting Championships",
+     "federation": "IPF",
+     "division": "Open",
+     "weight_class": "93",
+     "equipment": "Single-ply",
+     "bodyweight_kg": 92.8,
+     "squat_kg": 370,
+     "bench_kg": 332.5,
+     "deadlift_kg": 340,
+     "total_kg": 1042.5,
+     "dots": 663.98,
+     "place": "2",
+     "provisional": false
+    },
+    {
+     "date": "2025-08-14",
+     "meet": "World Games",
+     "federation": "IPF",
+     "division": "Heavy",
+     "weight_class": null,
+     "equipment": "Single-ply",
+     "bodyweight_kg": 92.37,
+     "squat_kg": 390,
+     "bench_kg": 330,
+     "deadlift_kg": 320,
+     "total_kg": 1040,
+     "dots": 663.88,
+     "place": "1",
+     "provisional": false
+    },
+    {
+     "date": "2024-11-11",
+     "meet": "World Open Equipped Powerlifting Championships",
+     "federation": "IPF",
+     "division": "Open",
+     "weight_class": "93",
+     "equipment": "Single-ply",
+     "bodyweight_kg": 92.05,
+     "squat_kg": 375,
+     "bench_kg": 320,
+     "deadlift_kg": 325,
+     "total_kg": 1020,
+     "dots": 652.21,
+     "place": "2",
+     "provisional": false
+    }
+   ],
+   "next_cursor": null,
+   "attribution": "Competition results are public-domain data, much of it from OpenPowerlifting (openpowerlifting.org). Credit is requested."
+  }
+ },
+ "jsonrpc": "2.0",
+ "id": 1
+}

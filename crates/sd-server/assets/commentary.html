@@ -1,0 +1,638 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Commentary</title>
+<style>
+:root{color-scheme:dark;--bg:#0A0A0A;--panel:#1A1A1A;--strip:#222222;--line:#404040;--text:#EEEEEE;--dim:#ABABAB;--good:#3DDC84;--bad:#E5263C;--warn:#F5B83D}
+*{box-sizing:border-box;scrollbar-color:#404040 #1A1A1A}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--text);font:14px/1.35 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,Roboto,"Helvetica Neue",Arial,sans-serif;
+  display:flex;flex-direction:column;overflow:hidden;-webkit-text-size-adjust:100%}
+.num,td.n,.w{font-variant-numeric:tabular-nums}
+.dim{color:var(--dim)}
+.hide{display:none!important}
+.top{background:var(--panel);display:flex;align-items:center;gap:16px;padding:0 16px;min-height:44px;flex-wrap:wrap}
+.top .meet{font-weight:600;font-size:15px}
+.top .info{color:var(--dim);flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top .cd{display:flex;align-items:baseline;gap:8px;color:var(--dim)}
+.top .cd b{color:var(--text);font-size:18px;font-weight:600;font-variant-numeric:tabular-nums}
+.top .link{display:flex;align-items:center;gap:6px;color:var(--dim);font-size:13px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--good)}
+.off .dot{background:var(--bad)}
+#lost{background:var(--warn);color:#0A0A0A;font-weight:600;padding:7px 16px}
+main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,4fr) minmax(0,3fr) minmax(0,5fr);gap:1px;margin-top:1px}
+.col{display:flex;flex-direction:column;gap:1px;min-height:0}
+.panel{background:var(--panel);display:flex;flex-direction:column;min-height:0}
+.grow{flex:1}
+.panel>h2{background:var(--strip);margin:0;font-size:13px;font-weight:600;min-height:30px;padding:0 12px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex:none}
+.panel>h2 span{font-weight:400;color:var(--dim)}
+.body{padding:12px;overflow:auto;flex:1;min-height:0}
+.empty{color:var(--dim);padding:16px 12px}
+body.lost main{opacity:.55}
+.tag{border:1px solid var(--warn);color:var(--warn);border-radius:3px;padding:1px 6px;font-size:12px;font-weight:600;white-space:nowrap}
+.name{font-size:26px;font-weight:600;line-height:1.15;margin:0;overflow-wrap:anywhere}
+.sub{color:var(--dim);margin-top:2px}
+.bar{display:grid;grid-template-columns:1fr auto auto;align-items:end;gap:20px;margin:14px 0 12px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.bar .lbl{color:var(--dim);font-size:13px}
+.bar .big{font-size:26px;font-weight:600;font-variant-numeric:tabular-nums;line-height:1.1}
+.bar .big small{font-size:15px;font-weight:400;color:var(--dim);margin-left:3px}
+.clock.low{color:var(--warn)}
+.lights{display:flex;gap:6px}
+.light{width:20px;height:20px;border-radius:3px;border:1px solid var(--line)}
+.light.good{background:var(--good);border-color:var(--good)}
+.light.bad{background:var(--bad);border-color:var(--bad)}
+.seat{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:32px}
+.cards{display:flex;gap:2px;min-height:14px}
+.card{width:14px;height:14px;border-radius:2px;font-size:10px;line-height:14px;font-weight:700;color:#0A0A0A;text-align:center}
+.card.red{background:#E4572E}
+.card.blue{background:#3B82D6}
+.card.yellow{background:#F2C230}
+.reasons{grid-column:1/-1;list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
+.reasons li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px;align-items:start}
+.reasons .card{margin-top:2px}
+.reasons b{font-weight:600}
+.reasons span{color:var(--dim)}
+.att{display:grid;grid-template-columns:64px repeat(3,minmax(0,1fr));gap:4px;align-items:center}
+.att .l{color:var(--dim)}
+.att .c{border:1px solid var(--line);border-radius:3px;padding:3px 8px;font-variant-numeric:tabular-nums;font-weight:600;min-height:28px}
+.c.good{color:var(--good)}
+.c.bad{color:var(--bad);text-decoration:line-through}
+.c.none{color:#666;font-weight:400}
+.c.on{background:var(--text);color:#0A0A0A;border-color:var(--text)}
+.place{margin-top:12px;padding-top:12px;border-top:1px solid var(--line);display:grid;grid-template-columns:auto 1fr;gap:4px 14px}
+.place dt{color:var(--dim)}
+.place dd{margin:0}
+.place b{font-variant-numeric:tabular-nums}
+.rows{list-style:none;margin:0;padding:0}
+.rows li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:baseline;padding:5px 0;border-bottom:1px solid #2A2A2A}
+.rows li:last-child{border-bottom:0}
+.rows .k{color:var(--dim);min-width:22px;font-variant-numeric:tabular-nums}
+.rows .who{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rows .who span{color:var(--dim);margin-left:8px;font-size:13px}
+.rows .w{text-align:right;white-space:nowrap}
+.rows .w span{color:var(--dim);font-size:12px;margin-left:6px}
+.nextup li{padding:7px 0}
+.nextup .k{min-width:78px}
+.nextup .who{font-weight:600;white-space:normal}
+.nextup .who span{display:block;margin:1px 0 0;font-weight:400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sect{color:var(--dim);font-size:13px;margin:12px 0 2px}
+table{width:100%;border-collapse:collapse}
+th{white-space:nowrap;position:sticky;top:0;background:var(--panel);color:var(--dim);font-weight:400;font-size:13px;text-align:left;padding:6px 8px;border-bottom:1px solid var(--line)}
+td{padding:5px 8px;border-bottom:1px solid #2A2A2A;white-space:nowrap}
+th.n,td.n{text-align:right}
+td.who{max-width:0;width:40%;overflow:hidden;text-overflow:ellipsis}
+td.team{max-width:0;width:30%;overflow:hidden;text-overflow:ellipsis;color:var(--dim)}
+tr.cur td{background:#333333}
+tr.cur td:first-child{box-shadow:inset 3px 0 0 var(--text)}
+tr.out td{color:#7A7A7A}
+td.bo{color:var(--bad)}
+td.sub{color:var(--dim)}
+#stTable,#bl{padding:0}
+#stTable .empty{padding:28px 24px}
+.note{color:var(--dim);font-size:13px;padding:7px 12px;border-top:1px solid var(--line);flex:none}
+.note b{color:var(--warn);font-weight:600}
+.res{font-weight:600}
+.res.good{color:var(--good)}
+.res.bad{color:var(--bad)}
+.last{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center}
+.last .who{font-weight:600;font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#lastPanel{flex:none}
+.prline{margin:0 0 12px;padding:6px 10px;border-left:3px solid var(--good);background:var(--strip);font-size:15px;font-weight:600}
+.newpr{grid-column:1/-1;color:var(--good);font-weight:600}
+.hist{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.hist .hd{display:flex;justify-content:space-between;gap:12px;color:var(--dim);font-size:13px;margin-bottom:6px}
+.bests{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin-bottom:8px}
+.bests div{border:1px solid var(--line);border-radius:3px;padding:3px 8px;color:var(--dim);font-size:13px}
+.bests b{display:block;font-size:15px;font-weight:600;font-variant-numeric:tabular-nums}
+.bests .on{color:var(--text);border-color:var(--text)}
+.hist .meet{overflow-wrap:anywhere}
+.hist .url{color:var(--dim);font-size:13px;overflow-wrap:anywhere;margin-top:2px;-webkit-user-select:text;user-select:text}
+.prs{margin-top:10px;border-top:1px solid var(--line);padding-top:6px;font-size:13px}
+.prs .hd{color:var(--dim);margin-bottom:4px}
+.prs div{overflow-wrap:anywhere}
+.tabs,#blPanel{display:none}
+.tabs{background:var(--strip);min-height:30px;align-items:stretch;padding:0 4px;flex:none}
+.tabs button{background:none;border:0;border-radius:0;color:var(--dim);font:inherit;font-size:13px;font-weight:600;padding:0 8px;cursor:pointer}
+.tabs button.on{color:var(--text);box-shadow:inset 0 -2px 0 var(--text)}
+.tabs span{margin-left:auto;align-self:center;color:var(--dim);font-size:13px;padding-right:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body.hasBl #blPanel{display:flex}
+.grp{background:var(--strip);font-size:13px;font-weight:600;padding:7px 12px;border-top:1px solid var(--bg)}
+.grp:first-child{border-top:0}
+#credit{background:var(--panel);color:var(--dim);font-size:12px;padding:6px 16px;margin-top:1px;flex:none}
+@media (min-width:761px){
+  body.hasBl .tabs{display:flex}
+  body.hasBl #stPanel>h2,body.hasBl #blPanel>h2{display:none}
+  body.hasBl.viewBl #stPanel,body.hasBl:not(.viewBl) #blPanel{display:none}
+}
+@media (min-width:1300px){.name{font-size:30px}.bar .big{font-size:30px}}
+@media (max-width:1299px){.wide{display:none}}
+@media (max-width:760px){
+  body{overflow:auto;height:auto;display:block}
+  main{display:flex;flex-direction:column}
+  .col{display:contents}
+  #nowPanel{order:1}#nextPanel{order:2}#stPanel{order:3}#lastPanel{order:4}#blPanel{order:5}
+  .body{overflow:visible}
+  .top{padding:6px 12px;gap:4px 12px}
+  .top .info{flex-basis:100%;order:3;white-space:normal}
+  .name{font-size:24px}
+  .bar{gap:14px}
+  .bar .big{font-size:22px}
+  td,th{padding:5px 5px}
+  #lost{position:sticky;top:0;z-index:2}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="meet" id="meet">Commentary</div>
+  <div class="info" id="info"></div>
+  <div class="cd hide" id="cd"><span id="cdLabel"></span><b id="cdTime"></b></div>
+  <div class="link off" id="link"><span class="dot"></span><span id="linkText">Connecting</span></div>
+</header>
+<div id="lost" class="hide" role="status"></div>
+<main>
+  <div class="col">
+    <section class="panel grow" id="nowPanel">
+      <h2>Now lifting <span id="record" class="tag hide"></span></h2>
+      <div class="body" id="now"></div>
+    </section>
+    <section class="panel" id="lastPanel">
+      <h2>Last result</h2>
+      <div class="body" id="last"></div>
+    </section>
+  </div>
+  <div class="col">
+    <section class="panel grow" id="nextPanel">
+      <h2>Up next <span id="nextInfo"></span></h2>
+      <div class="body" id="next"></div>
+    </section>
+  </div>
+  <div class="col">
+    <section class="panel grow" id="stPanel">
+      <div class="tabs"><button type="button" data-view="st">Class standings</button><button type="button" data-view="bl">Best lifter</button><span class="tabDiv"></span></div>
+      <h2>Class standings <span id="stDiv"></span></h2>
+      <div class="body" id="stTable"></div>
+      <div class="note hide" id="stNote"></div>
+    </section>
+    <section class="panel grow" id="blPanel">
+      <div class="tabs"><button type="button" data-view="st">Class standings</button><button type="button" data-view="bl">Best lifter</button><span class="tabDiv"></span></div>
+      <h2>Best lifter</h2>
+      <div class="body" id="bl"></div>
+    </section>
+  </div>
+</main>
+<footer id="credit" class="hide">Lifter history from Attempt (attemptpl.com). Competition results are public-domain data, much of it from OpenPowerlifting.</footer>
+<script>
+'use strict';
+var S = {event: null, scene: null, cd: null, cdAt: 0, state: null, stale: false, credit: false};
+var LIFT = {squat: 'Squat', bench: 'Bench', dead: 'Deadlift'};
+var LIFTS = ['squat', 'bench', 'dead'];
+var TIMED = {'break': 'Break', 'coming-up': 'Coming up', 'starting': 'Starting soon'};
+var RECORD = {state: 'State record attempt', american: 'American record attempt', regional: 'Regional record attempt', world: 'World record attempt'};
+
+function $(id) { return document.getElementById(id); }
+function el(tag, cls, text) {
+  var e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text != null) e.textContent = String(text);
+  return e;
+}
+function add(parent) { for (var i = 1; i < arguments.length; i++) if (arguments[i]) parent.appendChild(arguments[i]); return parent; }
+function clear(n) { while (n.firstChild) n.removeChild(n.firstChild); return n; }
+function show(n, on) { n.classList.toggle('hide', !on); }
+function isNum(x) { return typeof x === 'number' && isFinite(x); }
+function str(x) { return typeof x === 'string' ? x : (isNum(x) ? String(x) : ''); }
+function arr(x) { return Array.isArray(x) ? x : []; }
+function obj(x) { return x && typeof x === 'object' && !Array.isArray(x) ? x : null; }
+function w(x) { return isNum(x) ? String(Math.round(x * 100) / 100) : ''; }
+function units() { var u = S.state && S.state.units; return u === 'lb' ? 'lb' : 'kg'; }
+function ord(n) {
+  var s = ['th', 'st', 'nd', 'rd'], v = n % 100;
+  return n + (s[(v - 20) % 10] || s[v] || s[0]);
+}
+function mmss(sec) {
+  sec = Math.max(0, Math.floor(sec));
+  var m = Math.floor(sec / 60), s = sec % 60;
+  return m + ':' + (s < 10 ? '0' : '') + s;
+}
+function liftName(l) { return LIFT[l] || ''; }
+function verdict(v) { return v === 'good' || v === 'bad' ? v : null; }
+var CARD = {red: 'R', blue: 'B', yellow: 'Y'};
+var CARD_NAME = {red: 'Red card', blue: 'Blue card', yellow: 'Yellow card'};
+function cardNode(c) { var n = el('div', 'card ' + c, CARD[c]); n.title = CARD_NAME[c]; n.setAttribute('aria-label', CARD_NAME[c]); return n; }
+function cardsOf(r) { return arr(r && r.cards).filter(function (c) { return CARD[c]; }); }
+/* The lights; with `decision` (state.decision or last.decision) each light has its referee's cards under it. */
+function lightsNode(lights, decision) {
+  var box = el('div', 'lights'), refs = arr(obj(decision) && decision.refs);
+  arr(lights).slice(0, 3).forEach(function (v, i) {
+    var light = el('div', 'light ' + (verdict(v) || ''));
+    if (!refs.length) { box.appendChild(light); return; }
+    var row = el('div', 'cards');
+    cardsOf(obj(refs[i])).forEach(function (c) { row.appendChild(cardNode(c)); });
+    box.appendChild(add(el('div', 'seat'), light, row));
+  });
+  return box;
+}
+var POS = {left: 'left', head: 'head', right: 'right'};
+/* Each reason: its card, label and detail, with the referees who showed it. */
+function reasonsNode(decision) {
+  var list = arr(obj(decision) && decision.reasons).filter(function (r) { return obj(r) && CARD[r.card]; });
+  if (!list.length) return null;
+  var ul = el('ul', 'reasons');
+  list.forEach(function (r) {
+    var who = arr(r.refs).filter(function (p) { return POS[p]; }).join(', ');
+    var text = el('div');
+    add(text, el('b', '', str(r.label) + (who ? ' (' + who + ')' : '')));
+    if (str(r.detail)) add(text, el('span', '', ' ' + str(r.detail)));
+    ul.appendChild(add(el('li'), cardNode(r.card), text));
+  });
+  return ul;
+}
+
+/* ---- the lifter on the platform ---- */
+function current() {
+  var s = S.state;
+  if (!s) return null;
+  var id = s.currentId;
+  return arr(s.lifters).find(function (l) { return obj(l) && l.id === id; }) || null;
+}
+function attempts(l, lift) { var a = obj(l && l.attempts); return arr(a && a[lift]); }
+/* The attempt a lifter takes next in this lift: the first undecided one. */
+function pending(l, lift) {
+  var a = attempts(l, lift);
+  for (var i = 0; i < 3; i++) { var x = obj(a[i]); if (!x || !verdict(x.result)) return {n: i + 1, weight: x ? x.weight : null}; }
+  return null;
+}
+
+function renderNow() {
+  var box = clear($('now')), s = S.state, l = current(), rec = $('record');
+  show(rec, false);
+  if (!l) {
+    box.appendChild(el('div', 'empty', S.stale ? 'No lifter on the platform' : 'Waiting for data'));
+    return;
+  }
+  var flags = obj(s.flags);
+  if (flags && RECORD[flags.record]) { rec.textContent = RECORD[flags.record]; show(rec, true); }
+  add(box, el('h1', 'name', str(l.name)));
+  var sub = [str(l.team), str(l['class'])].filter(Boolean).join(' · ');
+  if (sub) box.appendChild(el('div', 'sub', sub));
+
+  var lift = s.lift, n = s.attempt, onBar = null;
+  var a = attempts(l, lift)[isNum(n) ? n - 1 : -1];
+  if (obj(a)) onBar = a.weight;
+  var bar = el('div', 'bar');
+  var c1 = el('div');
+  add(c1, el('div', 'lbl', [liftName(lift), isNum(n) ? 'attempt ' + n : ''].filter(Boolean).join(', ')));
+  var big = el('div', 'big', isNum(onBar) ? w(onBar) : '–');
+  if (isNum(onBar)) big.appendChild(el('small', '', units()));
+  c1.appendChild(big);
+  var c2 = el('div');
+  if (isNum(s.clock)) {
+    add(c2, el('div', 'lbl', 'Clock'), el('div', 'big clock' + (s.clock <= 10 ? ' low' : ''), mmss(s.clock)));
+  }
+  var c3 = el('div');
+  if (arr(s.lights).length) add(c3, el('div', 'lbl', 'Lights'), lightsNode(s.lights, s.decision));
+  add(bar, c1, c2, c3);
+  box.appendChild(bar);
+  /* The pre-lift line, from pr (sent only for a lifter whose history is shown). */
+  var pr = obj(s.pr) && !arr(s.lights).length ? prSentence(s.pr, lift) : '';
+  if (pr) box.appendChild(el('div', 'prline', pr));
+
+  var grid = el('div', 'att');
+  LIFTS.forEach(function (lf) {
+    grid.appendChild(el('div', 'l', liftName(lf)));
+    var list = attempts(l, lf);
+    for (var i = 0; i < 3; i++) {
+      var x = obj(list[i]) || {}, r = verdict(x.result), on = lf === lift && i + 1 === n;
+      var cls = 'c ' + (r || (isNum(x.weight) ? '' : 'none')) + (on && !r ? ' on' : '');
+      grid.appendChild(el('div', cls, isNum(x.weight) ? w(x.weight) : '–'));
+    }
+  });
+  box.appendChild(grid);
+  renderPlace(box, l);
+  renderHistory(box, obj(s.profile), lift);
+}
+
+/* ---- history and personal records (from the lifter's confirmed profile) ---- */
+var MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+function fdate(d) {
+  var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(str(d));
+  return m && MON[+m[2] - 1] ? +m[3] + ' ' + MON[+m[2] - 1] + ' ' + m[1] : str(d);
+}
+function by(x) { x = obj(x); return x && isNum(x.by) && x.by > 0 ? x.by : null; }
+/* "207.5, up from 200" when from and to are sent, else "by 7.5 kg". */
+function prAmount(x) {
+  x = obj(x);
+  if (x && isNum(x.to) && isNum(x.from)) return w(x.to) + ', up from ' + w(x.from);
+  return 'by ' + w(by(x)) + ' ' + units();
+}
+function prSentence(pr, lift) {
+  var parts = [], l = by(pr.lift), t = by(pr.total);
+  if (l !== null && liftName(lift)) parts.push('a ' + liftName(lift).toLowerCase() + ' comp PR on record: ' + prAmount(pr.lift));
+  if (t !== null) parts.push('a total comp PR on record: ' + prAmount(pr.total));
+  return parts.length ? 'A good lift is ' + parts.join(' and ') + '.' : '';
+}
+var CONF = {high: 'high confidence match', medium: 'medium confidence: check before saying it', low: 'low confidence: check before saying it', confirmed: 'confirmed by the operator'};
+function renderHistory(box, p, lift) {
+  if (!p) return;
+  var h = el('div', 'hist'), hd = el('div', 'hd'), best = obj(p.best) || {}, u = units();
+  var keys = ['squat', 'bench', 'dead', 'total'], has = keys.some(function (k) { return isNum(best[k]); });
+  var conf = CONF[p.confidence] || '';
+  hd.appendChild(el('span', '', (has ? 'History, bests on record' : 'History on record') + (conf ? ', ' + conf : '')));
+  if (isNum(p.meets) && p.meets > 0) hd.appendChild(el('span', '', p.meets + (p.meets === 1 ? ' meet' : ' meets') + ' on record'));
+  h.appendChild(hd);
+  if (has) {
+    var g = el('div', 'bests');
+    keys.forEach(function (k) {
+      var c = el('div', k === lift ? 'on' : '', liftName(k) || 'Total');
+      c.appendChild(el('b', '', isNum(best[k]) ? w(best[k]) + ' ' + u : '–'));
+      g.appendChild(c);
+    });
+    h.appendChild(g);
+  }
+  var lm = obj(p.lastMeet);
+  if (p.meets === 0) h.appendChild(el('div', 'meet', 'First meet on record'));
+  else if (lm && (str(lm.name) || str(lm.date)))
+    h.appendChild(el('div', 'meet', 'Last meet on record: ' + [fdate(lm.date), str(lm.name)].filter(Boolean).join(', ')));
+  var url = str(p.url).replace(/^https?:\/\//, '').replace(/^www\./, '');
+  if (url) h.appendChild(el('div', 'url', url));
+  box.appendChild(h);
+}
+
+/* Place now, place if good, and the gaps to the lifters either side, from standings. */
+function score(r) { return isNum(r.total) ? r.total : (isNum(r.subtotal) ? r.subtotal : null); }
+function renderPlace(box, l) {
+  var s = S.state, st = obj(s.standings), rows = st ? arr(st.rows).filter(obj) : [];
+  var i = rows.findIndex(function (r) { return r.id === l.id || r.current === true; });
+  var dl = el('dl', 'place'), any = false;
+  function row(k, v) { if (!v) return; add(dl, el('dt', '', k), v); any = true; }
+  if (i >= 0) {
+    var me = rows[i];
+    row('Place now', el('dd', '', me.bombedOut ? 'Bombed out' : (isNum(me.place) ? ord(me.place) + ' of ' + rows.length : 'Not placed yet')));
+  }
+  var ifs = obj(s.ifSuccessful);
+  if (ifs && isNum(ifs.place)) {
+    var d = el('dd'), b = el('b', '', ord(ifs.place));
+    add(d, document.createTextNode('Would move to '), b, document.createTextNode(' with this lift'));
+    row('If good', d);
+  }
+  if (i >= 0 && isNum(score(rows[i])) && !rows[i].bombedOut) {
+    var mine = score(rows[i]), u = ' ' + units();
+    var up = rows[i - 1], down = rows[i + 1];
+    var who = function (r) { return str(r.name) + (isNum(r.place) ? ' (' + ord(r.place) + ')' : ''); };
+    var gap = function (d, word, r) { return d > 0 ? w(d) + u + ' ' + word + ' ' + who(r) : 'Level with ' + who(r); };
+    if (up && isNum(score(up)) && !up.bombedOut) row('Above', el('dd', '', gap(score(up) - mine, 'behind', up)));
+    if (down && isNum(score(down)) && !down.bombedOut) row('Below', el('dd', '', gap(mine - score(down), 'ahead of', down)));
+  }
+  if (any) box.appendChild(dl);
+}
+
+/* ---- on deck, in the hole, then the rest of the flight ---- */
+function renderNext() {
+  var box = clear($('next')), s = S.state, l = current();
+  $('nextInfo').textContent = '';
+  if (!l) { box.appendChild(el('div', 'empty', S.stale ? 'Shown again with the next lifter' : 'Waiting for data')); return; }
+  var lift = s.lift, nx = arr(s.next).filter(obj).slice(0, 2), skip = {};
+  skip[l.id] = true;
+  if (nx.length) {
+    var ul = el('ul', 'rows nextup');
+    nx.forEach(function (p, k) {
+      skip[p.id] = true;
+      var li = el('li');
+      var who = el('div', 'who', str(p.name));
+      if (str(p.team)) who.appendChild(el('span', '', str(p.team)));
+      var wt = el('div', 'w', isNum(p.weight) ? w(p.weight) + ' ' + units() : '–');
+      if (isNum(p.attempt)) wt.appendChild(el('span', '', ord(p.attempt)));
+      add(li, el('div', 'k', k ? 'In the hole' : 'On deck'), who, wt);
+      ul.appendChild(li);
+    });
+    box.appendChild(ul);
+  }
+  var rest = arr(s.lifters).filter(function (x) { return obj(x) && !skip[x.id]; });
+  if (rest.length) {
+    box.appendChild(el('div', 'sect', nx.length ? 'Then' : 'Flight order'));
+    var list = el('ul', 'rows'), k = nx.length + 1;
+    rest.forEach(function (x) {
+      var p = pending(x, lift), li = el('li');
+      var who = el('div', 'who', str(x.name));
+      if (str(x.team)) who.appendChild(el('span', '', str(x.team)));
+      var wt = el('div', 'w', p ? (isNum(p.weight) ? w(p.weight) : '–') : 'Done');
+      if (!p) wt.className = 'w dim';
+      else wt.appendChild(el('span', '', ord(p.n)));
+      add(li, el('div', 'k', k++), who, wt);
+      list.appendChild(li);
+    });
+    box.appendChild(list);
+  }
+  var flight = str(s.flight);
+  if (flight) $('nextInfo').textContent = 'Flight ' + flight + ', ' + (arr(s.lifters).length) + ' lifters';
+}
+
+/* ---- class standings ---- */
+var lastCurrent = null;
+function renderStandings() {
+  var box = clear($('stTable')), s = S.state, st = s && obj(s.standings), note = $('stNote');
+  $('stDiv').textContent = st ? str(st.division) : '';
+  show(note, false);
+  var rows = st ? arr(st.rows).filter(obj) : [];
+  if (!s || !current()) { box.appendChild(el('div', 'empty', S.stale ? 'Shown again with the next lifter' : 'Waiting for data')); return; }
+  if (!rows.length) { box.appendChild(el('div', 'empty', 'No standings in this feed')); return; }
+  var t = el('table'), head = el('tr'), anyTotal = rows.some(function (r) { return isNum(r.total); });
+  [['', 'n'], ['Name', ''], ['Team', 'wide'], ['Squat', 'n'], ['Bench', 'n'], ['Deadlift', 'n'], [anyTotal ? 'Total' : 'Subtotal', 'n']]
+    .forEach(function (h) { head.appendChild(el('th', h[1], h[0])); });
+  add(t, add(el('thead'), head));
+  var body = el('tbody'), curRow = null, curId = s.currentId;
+  rows.forEach(function (r) {
+    var isCur = r.current === true || r.id === curId;
+    var tr = el('tr', (isCur ? 'cur' : '') + (r.bombedOut ? ' out' : ''));
+    tr.appendChild(el('td', 'n', isNum(r.place) && !r.bombedOut ? r.place : '–'));
+    tr.appendChild(el('td', 'who', str(r.name)));
+    tr.appendChild(el('td', 'team wide', str(r.team)));
+    ['squat', 'bench', 'dead'].forEach(function (k) { tr.appendChild(el('td', 'n', isNum(r[k]) ? w(r[k]) : '–')); });
+    if (r.bombedOut) tr.appendChild(el('td', 'n bo', 'Bombed out'));
+    else if (isNum(r.total)) tr.appendChild(el('td', 'n', w(r.total)));
+    else tr.appendChild(el('td', 'n' + (anyTotal ? ' sub' : ''), isNum(r.subtotal) ? w(r.subtotal) : '–'));
+    if (isCur) curRow = tr;
+    body.appendChild(tr);
+  });
+  t.appendChild(body);
+  box.appendChild(t);
+  var notes = [];
+  if (st.scoredBy != null) notes.push(['Scored by ' + str(st.scoredBy) + '.', ' Shown in order of total, not the official ranking.']);
+  if (notes.length) {
+    clear(note);
+    add(note, el('b', '', notes[0][0]), document.createTextNode(notes[0][1]));
+    show(note, true);
+  }
+  if (curRow && curId !== lastCurrent && box.scrollHeight > box.clientHeight) {
+    box.scrollTop = Math.max(0, curRow.offsetTop - box.clientHeight / 2);
+  }
+  lastCurrent = curId;
+}
+
+/* ---- last decided attempt ---- */
+function renderLast() {
+  var box = clear($('last')), s = S.state, last = s && obj(s.last);
+  show($('lastPanel'), !!last);
+  if (!last) return;
+  var g = el('div', 'last');
+  var who = el('div', 'who', str(last.name));
+  var r = verdict(last.result);
+  add(g, who, el('div', 'res ' + (r || ''), r === 'good' ? 'Good lift' : r === 'bad' ? 'No lift' : ''));
+  var what = [liftName(last.lift), isNum(last.attempt) ? 'attempt ' + last.attempt : '', isNum(last.weight) ? w(last.weight) + ' ' + units() : '']
+    .filter(Boolean).join(', ');
+  add(g, el('div', 'sub', [what, str(last.team)].filter(Boolean).join(' · ')), arr(last.lights).length ? lightsNode(last.lights, last.decision) : el('div'));
+  add(g, reasonsNode(last.decision));
+  /* last.pr: the decided attempt set a record on record (only for a lifter whose history is shown). */
+  var lp = obj(last.pr), lb = lp && by(lp.lift), tb = lp && by(lp.total);
+  if (r === 'good' && (lb !== null || tb !== null)) {
+    var txt = lb !== null
+      ? 'New ' + (liftName(last.lift) || '').toLowerCase() + ' comp PR on record: ' + prAmount(lp.lift) + (tb !== null ? '. Total comp PR on record: ' + prAmount(lp.total) : '')
+      : 'New total comp PR on record: ' + prAmount(lp.total);
+    g.appendChild(el('div', 'newpr', txt));
+  }
+  box.appendChild(g);
+  renderPrs(box, obj(s.prsToday));
+}
+
+/* Comp PRs today: a compact list under the last result, from prsToday. */
+var WHAT = {squat: 'squat', bench: 'bench', dead: 'deadlift', total: 'total'};
+function renderPrs(box, p) {
+  var rows = p ? arr(p.rows).filter(obj) : [];
+  if (!rows.length) return;
+  var d = el('div', 'prs');
+  var head = 'Comp PRs today' + (isNum(p.count) ? ': ' + p.count : '') + (isNum(p.lifters) && isNum(p.of) ? ', by ' + p.lifters + ' of ' + p.of + ' lifters' : '');
+  d.appendChild(el('div', 'hd', head));
+  rows.slice(0, 12).forEach(function (r) {
+    var amt = (isNum(r.to) ? w(r.to) : '') + (isNum(r.by) ? ' (+' + w(r.by) + ')' : '');
+    d.appendChild(el('div', '', [str(r.name), WHAT[r.what] || '', amt].filter(Boolean).join(', ')));
+  });
+  box.appendChild(d);
+}
+
+/* ---- header ---- */
+function renderTop() {
+  var e = obj(S.event), s = S.state, parts = [];
+  $('meet').textContent = e && str(e.meet) ? str(e.meet) : 'Commentary';
+  if (e && isNum(e.session)) parts.push('Session ' + e.session);
+  if (e && str(e.platform)) parts.push('Platform ' + str(e.platform));
+  var flight = e && str(e.flight) ? str(e.flight) : (s ? str(s.flight) : '');
+  if (flight) {
+    var fl = e ? arr(e.flights).filter(function (x) { return typeof x === 'string'; }) : [];
+    parts.push('Flight ' + flight + (fl.length > 1 ? ' (' + fl[0] + ' to ' + fl[fl.length - 1] + ')' : ''));
+  }
+  var lift = e && LIFT[e.lift] ? e.lift : (s ? s.lift : null);
+  if (liftName(lift)) {
+    var nl = e && LIFT[e.nextLift] ? ', ' + liftName(e.nextLift).toLowerCase() + ' next' : '';
+    parts.push(liftName(lift) + nl);
+  }
+  $('info').textContent = parts.join(' · ');
+  tick();
+}
+function tick() {
+  var label = TIMED[S.scene], on = !!label && isNum(S.cd);
+  show($('cd'), on);
+  if (on) {
+    $('cdLabel').textContent = label;
+    $('cdTime').textContent = mmss(S.cd - (Date.now() - S.cdAt) / 1000);
+  }
+}
+
+/* ---- best lifter across classes (tab beside class standings; stacked on a phone) ---- */
+function renderBest() {
+  var s = S.state, box = clear($('bl'));
+  var groups = s && current() ? arr(s.bestLifters).filter(function (g) { return obj(g) && arr(g.rows).some(obj); }) : [];
+  document.body.classList.toggle('hasBl', groups.length > 0);
+  if (!groups.length) document.body.classList.remove('viewBl');
+  document.querySelectorAll('.tabs button').forEach(function (b) {
+    b.classList.toggle('on', (b.getAttribute('data-view') === 'bl') === document.body.classList.contains('viewBl'));
+  });
+  document.querySelectorAll('.tabDiv').forEach(function (t) { t.textContent = document.body.classList.contains('viewBl') ? '' : $('stDiv').textContent; });
+  var u = units();
+  groups.forEach(function (g) {
+    var grp = str(g.group), name = /^(men|women|male|female)$/i.test(grp) ? grp.toLowerCase() : grp;
+    box.appendChild(el('div', 'grp', ['Best lifter', name, str(g.formula)].filter(Boolean).join(', ')));
+    var t = el('table'), head = el('tr');
+    [['', 'n'], ['Name', ''], ['Class', ''], ['Body wt', 'n'], ['Total', 'n'], ['Score', 'n']]
+      .forEach(function (h) { head.appendChild(el('th', h[1], h[0])); });
+    add(t, add(el('thead'), head));
+    var body = el('tbody');
+    arr(g.rows).filter(obj).forEach(function (r) {
+      var tr = el('tr', r.current === true || r.id === s.currentId ? 'cur' : '');
+      tr.appendChild(el('td', 'n', isNum(r.place) ? r.place : '–'));
+      tr.appendChild(el('td', 'who', str(r.name)));
+      tr.appendChild(el('td', 'team', str(r['class'])));
+      tr.appendChild(el('td', 'n', isNum(r.bodyweight) ? w(r.bodyweight) + ' ' + u : '–'));
+      tr.appendChild(el('td', 'n', isNum(r.total) ? w(r.total) : '–'));
+      tr.appendChild(el('td', 'n', isNum(r.score) ? r.score.toFixed(2) : '–'));
+      body.appendChild(tr);
+    });
+    box.appendChild(add(t, body));
+  });
+  if (s && (obj(s.profile) || groups.length)) S.credit = true;
+  show($('credit'), S.credit);
+}
+document.querySelectorAll('.tabs button').forEach(function (b) {
+  b.addEventListener('click', function () {
+    document.body.classList.toggle('viewBl', b.getAttribute('data-view') === 'bl');
+    renderBest();
+  });
+});
+
+function render() { renderTop(); renderNow(); renderNext(); renderStandings(); renderLast(); renderBest(); }
+
+function onMessage(m) {
+  if (!obj(m)) return;
+  switch (m.type) {
+    case 'state': S.state = m; S.stale = false; break;
+    case 'stale': S.state = null; S.stale = true; break;
+    case 'event': S.event = m; break;
+    case 'scene': S.scene = typeof m.id === 'string' ? m.id : null; break;
+    case 'countdown': S.cd = isNum(m.seconds) ? m.seconds : null; S.cdAt = Date.now(); break;
+    default: return;
+  }
+  render();
+}
+
+/* ---- connection with backoff ---- */
+var sock = null, delay = 1000, retryAt = 0, everOpen = false;
+function setLink(up) {
+  document.body.classList.toggle('lost', !up && everOpen);
+  $('link').classList.toggle('off', !up);
+  $('linkText').textContent = up ? 'Live' : (everOpen ? 'Offline' : 'Connecting');
+  show($('lost'), !up && (everOpen || retryAt > 0));
+  updateLost();
+}
+function updateLost() {
+  var left = Math.max(0, Math.ceil((retryAt - Date.now()) / 1000));
+  $('lost').textContent = left > 0 ? 'Connection lost, retrying in ' + left + ' s' : 'Connection lost, retrying';
+}
+function connect() {
+  retryAt = 0;
+  var url = (location.protocol === 'https:' ? 'wss://' : 'ws://') + location.host + '/feed';
+  try { sock = new WebSocket(url); } catch (e) { schedule(); return; }
+  sock.onopen = function () { everOpen = true; delay = 1000; setLink(true); };
+  sock.onmessage = function (ev) {
+    if (typeof ev.data !== 'string') return;
+    var m; try { m = JSON.parse(ev.data); } catch (e) { return; }
+    onMessage(m);
+  };
+  sock.onclose = function () { sock = null; schedule(); };
+  sock.onerror = function () { try { sock && sock.close(); } catch (e) { /* closing anyway */ } };
+}
+function schedule() {
+  var wait = delay + Math.floor(Math.random() * 400);
+  delay = Math.min(delay * 2, 15000);
+  retryAt = Date.now() + wait;
+  setLink(false);
+  setTimeout(connect, wait);
+}
+setInterval(function () { tick(); if (!sock || sock.readyState !== 1) updateLost(); }, 250);
+render();
+connect();
+</script>
+</body>
+</html>

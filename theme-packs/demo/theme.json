@@ -1,0 +1,99 @@
+{
+  "format": "streamdesk-theme",
+  "formatVersion": 1,
+  "dataContract": 1,
+  "id": "stream-desk-demo",
+  "name": "Demo meet",
+  "meet": {
+    "host": "",
+    "venue": "",
+    "date": "",
+    "sanction": ""
+  },
+  "overlay": "overlay/index.html",
+  "resolution": [
+    1920,
+    1080
+  ],
+  "scenes": [
+    "live",
+    "live-board",
+    "replay",
+    "coming-up",
+    "flight",
+    "starting",
+    "break",
+    "results",
+    "thanks"
+  ],
+  "safeSlate": "assets/safe-slate.png",
+  "assets": {},
+  "colors": {
+    "black": "#000000",
+    "accent": "#1F4FBF",
+    "accentDeep": "#143278",
+    "accentText": "#4F7DF0",
+    "red": "#C8102E",
+    "white": "#FFFFFF",
+    "good": "#3DDC84",
+    "miss": "#FF5A63",
+    "sponsorCard": "#F2F2F3"
+  },
+  "fonts": [
+    {
+      "family": "Barlow Condensed",
+      "use": "names, numbers, labels, scene titles, the meet's name"
+    },
+    {
+      "family": "Inter",
+      "use": "small team names"
+    }
+  ],
+  "sponsors": [
+    {
+      "name": "Title Sponsor",
+      "placeholder": true
+    },
+    {
+      "name": "Equipment Partner",
+      "placeholder": true
+    },
+    {
+      "name": "Local Sponsor",
+      "placeholder": true
+    }
+  ],
+  "replay": {
+    "seconds": 20,
+    "speed": 1,
+    "clipWindow": [
+      0,
+      0,
+      1920,
+      1080
+    ],
+    "cameraWindow": [
+      1344,
+      54,
+      480,
+      270
+    ]
+  },
+  "transitions": {
+    "wipe": {
+      "coverMs": 480,
+      "revealMs": 1690,
+      "maxHoldMs": 3500
+    },
+    "replayExit": {
+      "clearMs": 200,
+      "growMs": 800,
+      "fadeInMs": 1200,
+      "maxWaitMs": 3000,
+      "frame": {
+        "color": "#F5F5F5",
+        "px": 6
+      }
+    }
+  }
+}

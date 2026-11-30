@@ -1,0 +1,4 @@
+node_modules/
+dist/
+com.streamdesk.deck.sdPlugin/bin/
+com.streamdesk.deck.sdPlugin/logs/

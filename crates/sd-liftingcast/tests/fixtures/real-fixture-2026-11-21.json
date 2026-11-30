@@ -1,0 +1,1895 @@
+{
+ "note": "Real LiftingCast documents from a public meet read-only copy on 2026-11-21, one flight. Lifter names replaced, private fields removed.",
+ "platformId": "pb36fa0im0tr",
+ "docs": [
+  {
+   "_id": "l1k76o2mr7tq",
+   "_rev": "1-35d564b406bf34ca85ba5df1b964d49c",
+   "name": "Avery Stone",
+   "team": "Matador Powerlifting",
+   "lot": 249,
+   "platformId": "pb36fa0im0tr",
+   "session": 2,
+   "flight": "B",
+   "state": "TX",
+   "country": "US",
+   "gender": "MALE",
+   "divisions": [
+    {
+     "rawOrEquipped": "RAW",
+     "divisionId": "dir94afk3grq",
+     "declaredAwardsWeightClassId": "w-3"
+    }
+   ],
+   "bodyWeight": 65.25,
+   "squatRackHeight": "9",
+   "benchRackHeight": "8",
+   "wasDrugTested": "N",
+   "createDate": "2026-11-21T14:39:19-06:00"
+  },
+  {
+   "_id": "l565hik1e5je",
+   "_rev": "1-746314fd400e268efa6ed7bc16562062",
+   "name": "Blake Mora",
+   "team": "Texas State Powerlifting",
+   "lot": 237,
+   "platformId": "pb36fa0im0tr",
+   "session": 2,
+   "flight": "B",
+   "state": "TX",
+   "country": "US",
+   "gender": "MALE",
+   "divisions": [
+    {
+     "rawOrEquipped": "RAW",
+     "divisionId": "dir94afk3grq",
+     "declaredAwardsWeightClassId": "w-3"
+    }
+   ],
+   "bodyWeight": 66.35,
+   "squatRackHeight": "11",
+   "benchRackHeight": "8",
+   "wasDrugTested": "N",
+   "createDate": "2026-11-21T14:39:19-06:00"
+  },
+  {
+   "_id": "l6u6bkdzml8g",
+   "_rev": "1-80d24f3acbfef796a90b81d39da089f5",
+   "name": "Casey Ruiz",
+   "team": "Schreiner University Powerlifting",
+   "lot": 236,
+   "platformId": "pb36fa0im0tr",
+   "session": 2,
+   "flight": "B",
+   "state": "TX",
+   "country": "US",
+   "gender": "MALE",
+   "divisions": [
+    {
+     "rawOrEquipped": "RAW",
+     "divisionId": "dir94afk3grq",
+     "declaredAwardsWeightClassId": "w-3"
+    }
+   ],
+   "bodyWeight": 66.35,
+   "squatRackHeight": "12",
+   "benchRackHeight": "9",
+   "wasDrugTested": "N",
+   "createDate": "2026-11-21T14:39:19-06:00"
+  },
+  {
+   "_id": "l7csq5v8gnac",
+   "_rev": "1-2fba14dd6f7aa9d3a022ada7a779019a",
+   "name": "Devon Hale",
+   "team": "Texas State Powerlifting",
+   "lot": 286,
+   "platformId": "pb36fa0im0tr",
+   "session": 2,
+   "flight": "B",
+   "state": "TX",
+   "country": "US",
+   "gender": "MALE",
+   "divisions": [
+    {
+     "rawOrEquipped": "RAW",
+     "divisionId": "dir94afk3grq",
+     "declaredAwardsWeightClassId": "w-3"
+    }
+   ],
+   "bodyWeight": 66.5,
+   "squatRackHeight": "10",
+   "benchRackHeight": "5",
+   "wasDrugTested": "N",
+   "createDate": "2026-11-21T14:39:19-06:00"
+  },
+  {
+   "_id": "l883mny7he8h",
+   "_rev": "1-26abca0cf504900c555aa727a9bb128b",
+   "name": "Emery Voss",
+   "team": "Roadrunner Powerlifting",
+   "lot": 295,
+   "platformId": "pb36fa0im0tr",
+   "session": 2,
+   "flight": "B",
+   "state": "TX",
+   "gender": "MALE",
+   "divisions": [
+    {
+     "rawOrEquipped": "RAW",
+     "divisionId": "dir94afk3grq",
+     "declaredAwardsWeightClassId": "w-3"
+    }
+   ],
+   "bodyWeight": 66.15,
+   "squatRackHeight": "11",
+   "benchRackHeight": "7",
+   "wasDrugTested": "N",
+   "createDate": "2026-11-21T14:39:19-06:00"
+  },
+  {
+   "_id": "lhjhf9aeupa3",
+   "_rev": "1-222db41d3c4690b6a1d0aac8b3bbcdeb",
+   "name": "Finley Park",
+   "team": "Roadrunner Powerlifting",
+   "lot": 246,
+   "platformId": "pb36fa0im0tr",
+   "session": 2,
+   "flight": "B",
+   "state": "TX",
+   "gender": "MALE",
+   "divisions": [
+    {
+     "rawOrEquipped": "RAW",
+     "divisionId": "dir94afk3grq",
+     "declaredAwardsWeightClassId": "w-3"
+    }
+   ],
+   "bodyWeight": 66.9,
+   "squatRackHeight": "7 In",
+   "benchRackHeight": "7",
+   "wasDrugTested": "N",
+   "createDate": "2026-11-21T14:39:19-06:00"
+  },
+  {
+   "_id": "lhypdo0rf2m6",
+   "_rev": "1-8bdb007c33cbe8c26e4344da3fda3c34",
+   "name": "Gray Ellis",
+   "team": "Texas A&M University Powerlifting",
+   "lot": 216,
+   "platformId": "pb36fa0im0tr",
+   "session": 2,
+   "flight": "B",
+   "state": "TX",
+   "gender": "MALE",
+   "divisions": [
+    {
+     "rawOrEquipped": "RAW",
+     "divisionId": "dir94afk3grq",
+     "declaredAwardsWeightClassId": "w-3"
+    }
+   ],
+   "bodyWeight": 67,
+   "squatRackHeight": "8",
+   "benchRackHeight": "4",
+   "wasDrugTested": "N",
+   "createDate": "2026-11-21T14:39:19-06:00"
+  },
+  {
+   "_id": "lkaoqjtbm0sh",
+   "_rev": "1-3fe00e146964bbb4c3c7fa599a60e3f9",
+   "name": "Harper Lund",
+   "team": "Matador Powerlifting",
+   "lot": 2104,
+   "platformId": "pb36fa0im0tr",
+   "session": 2,
+   "flight": "B",
+   "state": "TX",
+   "country": "US",
+   "gender": "MALE",
+   "divisions": [
+    {
+     "rawOrEquipped": "RAW",
+     "divisionId": "dir94afk3grq",
+     "declaredAwardsWeightClassId": "w-3"
+    }
+   ],
+   "bodyWeight": 64.95,
+   "squatRackHeight": "12",
+   "benchRackHeight": "9",
+   "wasDrugTested": "N",
+   "createDate": "2026-11-21T14:39:19-06:00"
+  },
+  {
+   "_id": "lkqmkudzx7la",
+   "_rev": "1-49b18ff5ed110efe61c2e537b7397c6d",
+   "name": "Indy Rao",
+   "team": "Texas State Powerlifting",
+   "lot": 211,
+   "platformId": "pb36fa0im0tr",
+   "session": 2,
+   "flight": "B",
+   "state": "TX",
+   "country": "US",
+   "gender": "MALE",
+   "divisions": [
+    {
+     "rawOrEquipped": "RAW",
+     "divisionId": "dir94afk3grq",
+     "declaredAwardsWeightClassId": "w-3"
+    }
+   ],
+   "bodyWeight": 67.1,
+   "squatRackHeight": "8",
+   "benchRackHeight": "9",
+   "wasDrugTested": "N",
+   "createDate": "2026-11-21T14:39:19-06:00"
+  },
+  {
+   "_id": "lxg4uuyo7tr6",
+   "_rev": "1-d70fc32ce24f91db122dcfbf2b12f38e",
+   "name": "Jules Abe",
+   "team": "Texas State Powerlifting",
+   "lot": 221,
+   "platformId": "pb36fa0im0tr",
+   "session": 2,
+   "flight": "B",
+   "state": "TX",
+   "country": "US",
+   "gender": "MALE",
+   "divisions": [
+    {
+     "rawOrEquipped": "RAW",
+     "divisionId": "dir94afk3grq",
+     "declaredAwardsWeightClassId": "w-3"
+    }
+   ],
+   "bodyWeight": 67.25,
+   "squatRackHeight": "11",
+   "benchRackHeight": "7",
+   "wasDrugTested": "N",
+   "createDate": "2026-11-21T14:39:19-06:00"
+  },
+  {
+   "_id": "a1b-l1k76o2mr7tq",
+   "_rev": "1-24243f5ebb107479a86282f5a8dca003",
+   "liftName": "bench",
+   "attemptNumber": "1",
+   "weight": 100,
+   "lifterId": "l1k76o2mr7tq",
+   "createDate": "2026-11-21T14:39:19-06:00"
+  },
+  {
+   "_id": "a1b-l565hik1e5je",
+   "_rev": "1-c6d0d5afbefd6b231a82770af65224d9",
+   "liftName": "bench",
+   "attemptNumber": "1",
+   "weight": 110,
+   "lifterId": "l565hik1e5je",
+   "createDate": "2026-11-21T14:39:19-06:00"
+  },
+  {
+   "_id": "a1b-l6u6bkdzml8g",
+   "_rev": "1-4fd76cec6f0cd81c744b49eaad44915b",
+   "liftName": "bench",
+   "attemptNumber": "1",
+   "weight": 92.5,
+   "lifterId": "l6u6bkdzml8g",
+   "createDate": "2026-11-21T14:39:19-06:00"
+  },
+  {
+   "_id": "a1b-l7csq5v8gnac",
+   "_rev": "1-a81b7a469e8661fc6804dcd4873ebad6",
+   "liftName": "bench",
+   "attemptNumber": "1",
+   "weight": 105,
+   "lifterId": "l7csq5v8gnac",
+   "createDate": "2026-11-21T14:39:19-06:00"
+  },
+  {
+   "_id": "a1b-l883mny7he8h",
+   "_rev": "1-b7919c6ff8264e7d49b24de8834b1ad9",
+   "liftName": "bench",
+   "attemptNumber": "1",
+   "weight": 115,
+   "lifterId": "l883mny7he8h",
+   "createDate": "2026-11-21T14:39:19-06:00"
+  },
+  {
+   "_id": "a1b-lhjhf9aeupa3",
+   "_rev": "1-f58949d2317e2d389fbcf5c36cc7e8c9",
+   "liftName": "bench",
+   "attemptNumber": "1",
+   "weight": 105,
+   "lifterId": "lhjhf9aeupa3",
+   "createDate": "2026-11-21T14:39:19-06:00"
+  },
+  {
+   "_id": "a1b-lhypdo0rf2m6",
+   "_rev": "1-cfeabb3cce907a375d595b05d9462685",
+   "liftName": "bench",
+   "attemptNumber": "1",
+   "weight": 125,
+   "lifterId": "lhypdo0rf2m6",
+   "createDate": "2026-11-21T14:39:19-06:00"
+  },
+  {
+   "_id": "a1b-lkaoqjtbm0sh",
+   "_rev": "1-deec961ab9821732017e7a7b7f1f5f3d",
+   "liftName": "bench",
+   "attemptNumber": "1",
+   "weight": 90,
+   "lifterId": "lkaoqjtbm0sh",
+   "createDate": "2026-11-21T14:39:19-06:00"
+  },
+  {
+   "_id": "a1b-lkqmkudzx7la",
+   "_rev": "1-1cd83bba8ffdab53c2c26205c5002b5f",
+   "liftName": "bench",
+   "attemptNumber": "1",
+   "weight": 110,
+   "lifterId": "lkqmkudzx7la",
+   "createDate": "2026-11-21T14:39:19-06:00"
+  },
+  {
+   "_id": "a1b-lxg4uuyo7tr6",
+   "_rev": "1-6c94aaf576575577431c83229f4bdcf3",
+   "liftName": "bench",
+   "attemptNumber": "1",
+   "weight": 110,
+   "lifterId": "lxg4uuyo7tr6",
+   "createDate": "2026-11-21T14:39:19-06:00"
+  },
+  {
+   "_id": "a1d-l1k76o2mr7tq",
+   "_rev": "1-1142e9e53b5e14098ffb1d900d5adcbb",
+   "liftName": "dead",
+   "attemptNumber": "1",
+   "weight": 180,
+   "lifterId": "l1k76o2mr7tq",
+   "createDate": "2026-11-21T14:39:19-06:00"
+  },
+  {
+   "_id": "a1d-l565hik1e5je",
+   "_rev": "1-1082ca301aeb165f8ba96d0b9be28e7c",
+   "liftName": "dead",
+   "attemptNumber": "1",
+   "weight": 182.5,
+   "lifterId": "l565hik1e5je",
+   "createDate": "2026-11-21T14:39:19-06:00"
+  },
+  {
+   "_id": "a1d-l6u6bkdzml8g",
+   "_rev": "1-1e0782d7510aa747cb49945f8f410c87",
+   "liftName": "dead",
+   "attemptNumber": "1",
+   "weight": 185,
+   "lifterId": "l6u6bkdzml8g",
+   "createDate": "2026-11-21T14:39:19-06:00"
+  },
+  {
+   "_id": "a1d-l7csq5v8gnac",
+   "_rev": "1-e614ec81583f8f97161d6b22e3760369",
+   "liftName": "dead",
+   "attemptNumber": "1",
+   "weight": 200,
+   "lifterId": "l7csq5v8gnac",
+   "createDate": "2026-11-21T14:39:19-06:00"
+  },
+  {
+   "_id": "a1d-l883mny7he8h",
+   "_rev": "1-3b34dc0dde664d6eadb5133c9285cf7f",
+   "liftName": "dead",
+   "attemptNumber": "1",
+   "weight": 210,
+   "lifterId": "l883mny7he8h",
+   "createDate": "2026-11-21T14:39:19-06:00"
+  },
+  {
+   "_id": "a1d-lhjhf9aeupa3",
+   "_rev": "1-1b947cb4c48cbe749fd6e7e85aff0d30",
+   "liftName": "dead",
+   "attemptNumber": "1",
+   "weight": 200,
+   "lifterId": "lhjhf9aeupa3",
+   "createDate": "2026-11-21T14:39:19-06:00"
+  },
+  {
+   "_id": "a1d-lhypdo0rf2m6",
+   "_rev": "1-c16c3394d64df5807271c9878ce7c09c",
+   "liftName": "dead",
+   "attemptNumber": "1",
+   "weight": 200,
+   "lifterId": "lhypdo0rf2m6",
+   "createDate": "2026-11-21T14:39:19-06:00"
+  },
+  {
+   "_id": "a1d-lkaoqjtbm0sh",
+   "_rev": "1-d019891629ef809967f8105d7f7ea104",
+   "liftName": "dead",
+   "attemptNumber": "1",
+   "weight": 175,
+   "lifterId": "lkaoqjtbm0sh",
+   "createDate": "2026-11-21T14:39:19-06:00"
+  },
+  {
+   "_id": "a1d-lkqmkudzx7la",
+   "_rev": "1-ee1f6f3d8519bbab4452fd7e46bc43fc",
+   "liftName": "dead",
+   "attemptNumber": "1",
+   "weight": 210,
+   "lifterId": "lkqmkudzx7la",
+   "createDate": "2026-11-21T14:39:19-06:00"
+  },
+  {
+   "_id": "a1d-lxg4uuyo7tr6",
+   "_rev": "1-5d975e2eeda3545dc41cbcec97cda706",
+   "liftName": "dead",
+   "attemptNumber": "1",
+   "weight": 180,
+   "lifterId": "lxg4uuyo7tr6",
+   "createDate": "2026-11-21T14:39:19-06:00"
+  },
+  {
+   "_id": "a1s-l1k76o2mr7tq",
+   "_rev": "2-16408f7a8f573464fa812dc44f0289ad",
+   "liftName": "squat",
+   "attemptNumber": "1",
+   "weight": 150,
+   "lifterId": "l1k76o2mr7tq",
+   "createDate": "2026-11-21T14:39:19-06:00",
+   "result": "good",
+   "decisions": {
+    "left": {
+     "decision": "good",
+     "cards": {
+      "red": false,
+      "blue": false,
+      "yellow": false
+     }
+    },
+    "head": {
+     "decision": "good",
+     "cards": {
+      "red": false,
+      "blue": false,
+      "yellow": false
+     }
+    },
+    "right": {
+     "decision": "good",
+     "cards": {
+      "red": false,
+      "blue": false,
+      "yellow": false
+     }
+    }
+   }
+  },
+  {
+   "_id": "a1s-l565hik1e5je",
+   "_rev": "2-b8a8130d5d637be95d142b8dc2fa44d4",
+   "liftName": "squat",
+   "attemptNumber": "1",
+   "weight": 180,
+   "lifterId": "l565hik1e5je",
+   "createDate": "2026-11-21T14:39:19-06:00",
+   "result": "good",
+   "decisions": {
+    "left": {
+     "decision": "good",
+     "cards": {
+      "red": false,
+      "blue": false,
+      "yellow": false
+     }
+    },
+    "head": {
+     "decision": "good",
+     "cards": {
+      "red": false,
+      "blue": false,
+      "yellow": false
+     }
+    },
+    "right": {
+     "decision": "good",
+     "cards": {
+      "red": false,
+      "blue": false,
+      "yellow": false
+     }
+    }
+   }
+  },
+  {
+   "_id": "a1s-l6u6bkdzml8g",
+   "_rev": "2-6a98edc145d05a199f9162caa71b5f73",
+   "liftName": "squat",
+   "attemptNumber": "1",
+   "weight": 142.5,
+   "lifterId": "l6u6bkdzml8g",
+   "createDate": "2026-11-21T14:39:19-06:00",
+   "result": "good",
+   "decisions": {
+    "left": {
+     "decision": "good",
+     "cards": {
+      "red": false,
+      "blue": false,
+      "yellow": false
+     }
+    },
+    "head": {
+     "decision": "good",
+     "cards": {
+      "red": false,
+      "blue": false,
+      "yellow": false
+     }
+    },
+    "right": {
+     "decision": "good",
+     "cards": {
+      "red": false,
+      "blue": false,
+      "yellow": false
+     }
+    }
+   }
+  },
+  {
+   "_id": "a1s-l7csq5v8gnac",
+   "_rev": "2-e66f8bf059d2f395d392381754242841",
+   "liftName": "squat",
+   "attemptNumber": "1",
+   "weight": 180,
+   "lifterId": "l7csq5v8gnac",
+   "createDate": "2026-11-21T14:39:19-06:00",
+   "result": "bad",
+   "decisions": {
+    "left": {
+     "decision": "bad",
+     "cards": {
+      "red": true,
+      "blue": false,
+      "yellow": false
+     }
+    },
+    "head": {
+     "decision": "bad",
+     "cards": {
+      "red": true,
+      "blue": false,
+      "yellow": false
+     }
+    },
+    "right": {
+     "decision": "bad",
+     "cards": {
+      "red": true,
+      "blue": false,
+      "yellow": false
+     }
+    }
+   }
+  },
+  {
+   "_id": "a1s-l883mny7he8h",
+   "_rev": "2-b882c6bf49dbb1a097d84fabec9a23cd",
+   "liftName": "squat",
+   "attemptNumber": "1",
+   "weight": 200,
+   "lifterId": "l883mny7he8h",
+   "createDate": "2026-11-21T14:39:19-06:00",
+   "result": "good",
+   "decisions": {
+    "left": {
+     "decision": "good",
+     "cards": {
+      "red": false,
+      "blue": false,
+      "yellow": false
+     }
+    },
+    "head": {
+     "decision": "good",
+     "cards": {
+      "red": false,
+      "blue": false,
+      "yellow": false
+     }
+    },
+    "right": {
+     "decision": "good",
+     "cards": {
+      "red": false,
+      "blue": false,
+      "yellow": false
+     }
+    }
+   }
+  },
+  {
+   "_id": "a1s-lhjhf9aeupa3",
+   "_rev": "2-66f5ae7bee380284cdbcabc1283f7b9e",
+   "liftName": "squat",
+   "attemptNumber": "1",
+   "weight": 190,
+   "lifterId": "lhjhf9aeupa3",
+   "createDate": "2026-11-21T14:39:19-06:00",
+   "result": "good",
+   "decisions": {
+    "left": {
+     "decision": "bad",
+     "cards": {
+      "red": true,
+      "blue": false,
+      "yellow": false
+     }
+    },
+    "head": {
+     "decision": "good",
+     "cards": {
+      "red": false,
+      "blue": false,
+      "yellow": false
+     }
+    },
+    "right": {
+     "decision": "good",
+     "cards": {
+      "red": false,
+      "blue": false,
+      "yellow": false
+     }
+    }
+   }
+  },
+  {
+   "_id": "a1s-lhypdo0rf2m6",
+   "_rev": "2-6b54a970aa63f3cc0e423d62fa54f157",
+   "liftName": "squat",
+   "attemptNumber": "1",
+   "weight": 162.5,
+   "lifterId": "lhypdo0rf2m6",
+   "createDate": "2026-11-21T14:39:19-06:00",
+   "result": "good",
+   "decisions": {
+    "left": {
+     "decision": "good",
+     "cards": {
+      "red": false,
+      "blue": false,
+      "yellow": false
+     }
+    },
+    "head": {
+     "decision": "good",
+     "cards": {
+      "red": false,
+      "blue": false,
+      "yellow": false
+     }
+    },
+    "right": {
+     "decision": "good",
+     "cards": {
+      "red": false,
+      "blue": false,
+      "yellow": false
+     }
+    }
+   }
+  },
+  {
+   "_id": "a1s-lkaoqjtbm0sh",
+   "_rev": "2-ded809cf34d1ebb6ce123f5773e7a632",
+   "liftName": "squat",
+   "attemptNumber": "1",
+   "weight": 150,
+   "lifterId": "lkaoqjtbm0sh",
+   "createDate": "2026-11-21T14:39:19-06:00",
+   "result": "good",
+   "decisions": {
+    "left": {
+     "decision": "good",
+     "cards": {
+      "red": false,
+      "blue": false,
+      "yellow": false
+     }
+    },
+    "head": {
+     "decision": "good",
+     "cards": {
+      "red": false,
+      "blue": false,
+      "yellow": false
+     }
+    },
+    "right": {
+     "decision": "good",
+     "cards": {
+      "red": false,
+      "blue": false,
+      "yellow": false
+     }
+    }
+   }
+  },
+  {
+   "_id": "a1s-lkqmkudzx7la",
+   "_rev": "2-a4516c73633ebe0ad2c73306331345ba",
+   "liftName": "squat",
+   "attemptNumber": "1",
+   "weight": 175,
+   "lifterId": "lkqmkudzx7la",
+   "createDate": "2026-11-21T14:39:19-06:00",
+   "result": "good",
+   "decisions": {
+    "left": {
+     "decision": "good",
+     "cards": {
+      "red": false,
+      "blue": false,
+      "yellow": false
+     }
+    },
+    "head": {
+     "decision": "good",
+     "cards": {
+      "red": false,
+      "blue": false,
+      "yellow": false
+     }
+    },
+    "right": {
+     "decision": "bad",
+     "cards": {
+      "red": true,
+      "blue": false,
+      "yellow": false
+     }
+    }
+   }
+  },
+  {
+   "_id": "a1s-lxg4uuyo7tr6",
+   "_rev": "2-75ef7a03fdd16254272413482de1fb8d",
+   "liftName": "squat",
+   "attemptNumber": "1",
+   "weight": 162.5,
+   "lifterId": "lxg4uuyo7tr6",
+   "createDate": "2026-11-21T14:39:19-06:00",
+   "result": "good",
+   "decisions": {
+    "left": {
+     "decision": "good",
+     "cards": {
+      "red": false,
+      "blue": false,
+      "yellow": false
+     }
+    },
+    "head": {
+     "decision": "good",
+     "cards": {
+      "red": false,
+      "blue": false,
+      "yellow": false
+     }
+    },
+    "right": {
+     "decision": "good",
+     "cards": {
+      "red": false,
+      "blue": false,
+      "yellow": false
+     }
+    }
+   }
+  },
+  {
+   "_id": "a2b-l1k76o2mr7tq",
+   "_rev": "1-3c7e8d4156fafe6efa13b72e6bac8381",
+   "liftName": "bench",
+   "attemptNumber": "2",
+   "lifterId": "l1k76o2mr7tq",
+   "createDate": "2026-11-21T14:39:19-06:00"
+  },
+  {
+   "_id": "a2b-l565hik1e5je",
+   "_rev": "1-7f11968af647e859a92ddcd4c545f2fd",
+   "liftName": "bench",
+   "attemptNumber": "2",
+   "lifterId": "l565hik1e5je",
+   "createDate": "2026-11-21T14:39:19-06:00"
+  },
+  {
+   "_id": "a2b-l6u6bkdzml8g",
+   "_rev": "1-ed127cb113315782dd5017bf7ce321d5",
+   "liftName": "bench",
+   "attemptNumber": "2",
+   "lifterId": "l6u6bkdzml8g",
+   "createDate": "2026-11-21T14:39:19-06:00"
+  },
+  {
+   "_id": "a2b-l7csq5v8gnac",
+   "_rev": "1-1d8cd3cf74e16e8037f34bcafd634c85",
+   "liftName": "bench",
+   "attemptNumber": "2",
+   "lifterId": "l7csq5v8gnac",
+   "createDate": "2026-11-21T14:39:19-06:00"
+  },
+  {
+   "_id": "a2b-l883mny7he8h",
+   "_rev": "1-21fbb15e0c185214bcc9210e48055d43",
+   "liftName": "bench",
+   "attemptNumber": "2",
+   "lifterId": "l883mny7he8h",
+   "createDate": "2026-11-21T14:39:19-06:00"
+  },
+  {
+   "_id": "a2b-lhjhf9aeupa3",
+   "_rev": "1-b47b39edd946a2b631f1d6ca558ed9db",
+   "liftName": "bench",
+   "attemptNumber": "2",
+   "lifterId": "lhjhf9aeupa3",
+   "createDate": "2026-11-21T14:39:19-06:00"
+  },
+  {
+   "_id": "a2b-lhypdo0rf2m6",
+   "_rev": "1-94602727ed44864bd31c2f6b9a6de0e5",
+   "liftName": "bench",
+   "attemptNumber": "2",
+   "lifterId": "lhypdo0rf2m6",
+   "createDate": "2026-11-21T14:39:19-06:00"
+  },
+  {
+   "_id": "a2b-lkaoqjtbm0sh",
+   "_rev": "1-a2ec62120ff5e35dcd9d10cc74f131a1",
+   "liftName": "bench",
+   "attemptNumber": "2",
+   "lifterId": "lkaoqjtbm0sh",
+   "createDate": "2026-11-21T14:39:19-06:00"
+  },
+  {
+   "_id": "a2b-lkqmkudzx7la",
+   "_rev": "1-8627925078951954921d98cba302bda3",
+   "liftName": "bench",
+   "attemptNumber": "2",
+   "lifterId": "lkqmkudzx7la",
+   "createDate": "2026-11-21T14:39:19-06:00"
+  },
+  {
+   "_id": "a2b-lxg4uuyo7tr6",
+   "_rev": "1-87b2c3ee0adcd59009a41cabb90e6ab4",
+   "liftName": "bench",
+   "attemptNumber": "2",
+   "lifterId": "lxg4uuyo7tr6",
+   "createDate": "2026-11-21T14:39:19-06:00"
+  },
+  {
+   "_id": "a2d-l1k76o2mr7tq",
+   "_rev": "1-5866dd5d6d0a9723f78d543031fe261e",
+   "liftName": "dead",
+   "attemptNumber": "2",
+   "lifterId": "l1k76o2mr7tq",
+   "createDate": "2026-11-21T14:39:19-06:00"
+  },
+  {
+   "_id": "a2d-l565hik1e5je",
+   "_rev": "1-ac8227d75f2439c9ac224186cdb41e2f",
+   "liftName": "dead",
+   "attemptNumber": "2",
+   "lifterId": "l565hik1e5je",
+   "createDate": "2026-11-21T14:39:19-06:00"
+  },
+  {
+   "_id": "a2d-l6u6bkdzml8g",
+   "_rev": "1-d4af628d780d312e5649f44864c64860",
+   "liftName": "dead",
+   "attemptNumber": "2",
+   "lifterId": "l6u6bkdzml8g",
+   "createDate": "2026-11-21T14:39:19-06:00"
+  },
+  {
+   "_id": "a2d-l7csq5v8gnac",
+   "_rev": "1-5b84e728311a406769876924c5bff518",
+   "liftName": "dead",
+   "attemptNumber": "2",
+   "lifterId": "l7csq5v8gnac",
+   "createDate": "2026-11-21T14:39:19-06:00"
+  },
+  {
+   "_id": "a2d-l883mny7he8h",
+   "_rev": "1-925495215018ffedbad1b46fd215341d",
+   "liftName": "dead",
+   "attemptNumber": "2",
+   "lifterId": "l883mny7he8h",
+   "createDate": "2026-11-21T14:39:19-06:00"
+  },
+  {
+   "_id": "a2d-lhjhf9aeupa3",
+   "_rev": "1-4abab496fd5ad9a4b636861d27199e36",
+   "liftName": "dead",
+   "attemptNumber": "2",
+   "lifterId": "lhjhf9aeupa3",
+   "createDate": "2026-11-21T14:39:19-06:00"
+  },
+  {
+   "_id": "a2d-lhypdo0rf2m6",
+   "_rev": "1-bb29130c12074ee850f7332661daab39",
+   "liftName": "dead",
+   "attemptNumber": "2",
+   "lifterId": "lhypdo0rf2m6",
+   "createDate": "2026-11-21T14:39:19-06:00"
+  },
+  {
+   "_id": "a2d-lkaoqjtbm0sh",
+   "_rev": "1-073f182c10c2a864ac3e021168da8194",
+   "liftName": "dead",
+   "attemptNumber": "2",
+   "lifterId": "lkaoqjtbm0sh",
+   "createDate": "2026-11-21T14:39:19-06:00"
+  },
+  {
+   "_id": "a2d-lkqmkudzx7la",
+   "_rev": "1-336fab3cbeaa48edacbb1b8b713487b6",
+   "liftName": "dead",
+   "attemptNumber": "2",
+   "lifterId": "lkqmkudzx7la",
+   "createDate": "2026-11-21T14:39:19-06:00"
+  },
+  {
+   "_id": "a2d-lxg4uuyo7tr6",
+   "_rev": "1-44627e0ca960264642e85ca9be68d0c8",
+   "liftName": "dead",
+   "attemptNumber": "2",
+   "lifterId": "lxg4uuyo7tr6",
+   "createDate": "2026-11-21T14:39:19-06:00"
+  },
+  {
+   "_id": "a2s-l1k76o2mr7tq",
+   "_rev": "3-1080ff285d8e3da52fd09264290bed5f",
+   "liftName": "squat",
+   "attemptNumber": "2",
+   "lifterId": "l1k76o2mr7tq",
+   "createDate": "2026-11-21T14:39:19-06:00",
+   "weight": 160,
+   "result": "good",
+   "decisions": {
+    "left": {
+     "decision": "good",
+     "cards": {
+      "red": false,
+      "blue": false,
+      "yellow": false
+     }
+    },
+    "head": {
+     "decision": "good",
+     "cards": {
+      "red": false,
+      "blue": false,
+      "yellow": false
+     }
+    },
+    "right": {
+     "decision": "good",
+     "cards": {
+      "red": false,
+      "blue": false,
+      "yellow": false
+     }
+    }
+   }
+  },
+  {
+   "_id": "a2s-l565hik1e5je",
+   "_rev": "2-d86bf833c01f4cc81c696715b9fa414f",
+   "liftName": "squat",
+   "attemptNumber": "2",
+   "lifterId": "l565hik1e5je",
+   "createDate": "2026-11-21T14:39:19-06:00",
+   "weight": 195
+  },
+  {
+   "_id": "a2s-l6u6bkdzml8g",
+   "_rev": "3-aee84038bc627cb7cede8d51a9566ba1",
+   "liftName": "squat",
+   "attemptNumber": "2",
+   "lifterId": "l6u6bkdzml8g",
+   "createDate": "2026-11-21T14:39:19-06:00",
+   "weight": 150,
+   "result": "bad",
+   "decisions": {
+    "left": {
+     "decision": "bad",
+     "cards": {
+      "red": false,
+      "blue": false,
+      "yellow": true
+     }
+    },
+    "head": {
+     "decision": "bad",
+     "cards": {
+      "red": false,
+      "blue": false,
+      "yellow": true
+     }
+    },
+    "right": {
+     "decision": "bad",
+     "cards": {
+      "red": false,
+      "blue": false,
+      "yellow": true
+     }
+    }
+   }
+  },
+  {
+   "_id": "a2s-l7csq5v8gnac",
+   "_rev": "2-3f84287b3ba22d2288a4d64d81f659df",
+   "liftName": "squat",
+   "attemptNumber": "2",
+   "lifterId": "l7csq5v8gnac",
+   "createDate": "2026-11-21T14:39:19-06:00",
+   "weight": 180
+  },
+  {
+   "_id": "a2s-l883mny7he8h",
+   "_rev": "2-ef4c23d167eb317ebd9b0ac0a80df85f",
+   "liftName": "squat",
+   "attemptNumber": "2",
+   "lifterId": "l883mny7he8h",
+   "createDate": "2026-11-21T14:39:19-06:00",
+   "weight": 210
+  },
+  {
+   "_id": "a2s-lhjhf9aeupa3",
+   "_rev": "2-1a69e08526817ec1bff1dba0a5d3c22c",
+   "liftName": "squat",
+   "attemptNumber": "2",
+   "lifterId": "lhjhf9aeupa3",
+   "createDate": "2026-11-21T14:39:19-06:00",
+   "weight": 202.5
+  },
+  {
+   "_id": "a2s-lhypdo0rf2m6",
+   "_rev": "2-5fa0ed60ed9d5a3acc14ef9eac572aeb",
+   "liftName": "squat",
+   "attemptNumber": "2",
+   "lifterId": "lhypdo0rf2m6",
+   "createDate": "2026-11-21T14:39:19-06:00",
+   "weight": 177.5
+  },
+  {
+   "_id": "a2s-lkaoqjtbm0sh",
+   "_rev": "3-ce1398f9d4fd5d6a615fa8ca4395b1f6",
+   "liftName": "squat",
+   "attemptNumber": "2",
+   "lifterId": "lkaoqjtbm0sh",
+   "createDate": "2026-11-21T14:39:19-06:00",
+   "weight": 165,
+   "result": "good",
+   "decisions": {
+    "left": {
+     "decision": "good",
+     "cards": {
+      "red": false,
+      "blue": false,
+      "yellow": false
+     }
+    },
+    "head": {
+     "decision": "good",
+     "cards": {
+      "red": false,
+      "blue": false,
+      "yellow": false
+     }
+    },
+    "right": {
+     "decision": "bad",
+     "cards": {
+      "red": true,
+      "blue": false,
+      "yellow": false
+     }
+    }
+   }
+  },
+  {
+   "_id": "a2s-lkqmkudzx7la",
+   "_rev": "2-75cf91eb526bdaa6a29853ea2af201e1",
+   "liftName": "squat",
+   "attemptNumber": "2",
+   "lifterId": "lkqmkudzx7la",
+   "createDate": "2026-11-21T14:39:19-06:00",
+   "weight": 185
+  },
+  {
+   "_id": "a2s-lxg4uuyo7tr6",
+   "_rev": "3-ba058b58837a062a0d8994c8e68bd89b",
+   "liftName": "squat",
+   "attemptNumber": "2",
+   "lifterId": "lxg4uuyo7tr6",
+   "createDate": "2026-11-21T14:39:19-06:00",
+   "weight": 172.5,
+   "result": "good",
+   "decisions": {
+    "left": {
+     "decision": "good",
+     "cards": {
+      "red": false,
+      "blue": false,
+      "yellow": false
+     }
+    },
+    "head": {
+     "decision": "good",
+     "cards": {
+      "red": false,
+      "blue": false,
+      "yellow": false
+     }
+    },
+    "right": {
+     "decision": "good",
+     "cards": {
+      "red": false,
+      "blue": false,
+      "yellow": false
+     }
+    }
+   }
+  },
+  {
+   "_id": "a3b-l1k76o2mr7tq",
+   "_rev": "1-661bfb94bc85b893eceb9a40fc81dda8",
+   "liftName": "bench",
+   "attemptNumber": "3",
+   "lifterId": "l1k76o2mr7tq",
+   "createDate": "2026-11-21T14:39:19-06:00"
+  },
+  {
+   "_id": "a3b-l565hik1e5je",
+   "_rev": "1-077909dfc1354ba939506408f649c110",
+   "liftName": "bench",
+   "attemptNumber": "3",
+   "lifterId": "l565hik1e5je",
+   "createDate": "2026-11-21T14:39:19-06:00"
+  },
+  {
+   "_id": "a3b-l6u6bkdzml8g",
+   "_rev": "1-cc759cbbcc0024b71bb8b71d7971f3d1",
+   "liftName": "bench",
+   "attemptNumber": "3",
+   "lifterId": "l6u6bkdzml8g",
+   "createDate": "2026-11-21T14:39:19-06:00"
+  },
+  {
+   "_id": "a3b-l7csq5v8gnac",
+   "_rev": "1-7ee7ce0e382ff45a9f5dbb945d2ff589",
+   "liftName": "bench",
+   "attemptNumber": "3",
+   "lifterId": "l7csq5v8gnac",
+   "createDate": "2026-11-21T14:39:19-06:00"
+  },
+  {
+   "_id": "a3b-l883mny7he8h",
+   "_rev": "1-4cad172934eda5463fae147b216f1c31",
+   "liftName": "bench",
+   "attemptNumber": "3",
+   "lifterId": "l883mny7he8h",
+   "createDate": "2026-11-21T14:39:19-06:00"
+  },
+  {
+   "_id": "a3b-lhjhf9aeupa3",
+   "_rev": "1-bf1ff8361b9dfc99749e61f66c49116c",
+   "liftName": "bench",
+   "attemptNumber": "3",
+   "lifterId": "lhjhf9aeupa3",
+   "createDate": "2026-11-21T14:39:19-06:00"
+  },
+  {
+   "_id": "a3b-lhypdo0rf2m6",
+   "_rev": "1-1fa9ee65644ec4a6b13dca1fe8845219",
+   "liftName": "bench",
+   "attemptNumber": "3",
+   "lifterId": "lhypdo0rf2m6",
+   "createDate": "2026-11-21T14:39:19-06:00"
+  },
+  {
+   "_id": "a3b-lkaoqjtbm0sh",
+   "_rev": "1-03e53b2ae4d0454492b07ddba82c2d0d",
+   "liftName": "bench",
+   "attemptNumber": "3",
+   "lifterId": "lkaoqjtbm0sh",
+   "createDate": "2026-11-21T14:39:19-06:00"
+  },
+  {
+   "_id": "a3b-lkqmkudzx7la",
+   "_rev": "1-f58875cf5fabd24fce2831a1f02e5c91",
+   "liftName": "bench",
+   "attemptNumber": "3",
+   "lifterId": "lkqmkudzx7la",
+   "createDate": "2026-11-21T14:39:19-06:00"
+  },
+  {
+   "_id": "a3b-lxg4uuyo7tr6",
+   "_rev": "1-c16fc8345d3cbc5696f8f9543a58dd59",
+   "liftName": "bench",
+   "attemptNumber": "3",
+   "lifterId": "lxg4uuyo7tr6",
+   "createDate": "2026-11-21T14:39:19-06:00"
+  },
+  {
+   "_id": "a3d-l1k76o2mr7tq",
+   "_rev": "1-d9f860d1db9da6d05a7c7bc7bb5b80c0",
+   "liftName": "dead",
+   "attemptNumber": "3",
+   "lifterId": "l1k76o2mr7tq",
+   "createDate": "2026-11-21T14:39:19-06:00"
+  },
+  {
+   "_id": "a3d-l565hik1e5je",
+   "_rev": "1-add3388417c613f2b6f98301b306eb7a",
+   "liftName": "dead",
+   "attemptNumber": "3",
+   "lifterId": "l565hik1e5je",
+   "createDate": "2026-11-21T14:39:19-06:00"
+  },
+  {
+   "_id": "a3d-l6u6bkdzml8g",
+   "_rev": "1-3d0fa18dc2768a53dfda843ad92800d8",
+   "liftName": "dead",
+   "attemptNumber": "3",
+   "lifterId": "l6u6bkdzml8g",
+   "createDate": "2026-11-21T14:39:19-06:00"
+  },
+  {
+   "_id": "a3d-l7csq5v8gnac",
+   "_rev": "1-14ea5a956a2204b66115152933adb385",
+   "liftName": "dead",
+   "attemptNumber": "3",
+   "lifterId": "l7csq5v8gnac",
+   "createDate": "2026-11-21T14:39:19-06:00"
+  },
+  {
+   "_id": "a3d-l883mny7he8h",
+   "_rev": "1-640d377f97b57cbcfe770a18ad00ce7b",
+   "liftName": "dead",
+   "attemptNumber": "3",
+   "lifterId": "l883mny7he8h",
+   "createDate": "2026-11-21T14:39:19-06:00"
+  },
+  {
+   "_id": "a3d-lhjhf9aeupa3",
+   "_rev": "1-a18834a4777850383fa5b17cbfffcefc",
+   "liftName": "dead",
+   "attemptNumber": "3",
+   "lifterId": "lhjhf9aeupa3",
+   "createDate": "2026-11-21T14:39:19-06:00"
+  },
+  {
+   "_id": "a3d-lhypdo0rf2m6",
+   "_rev": "1-299c40f9d057099ecd570695afed445d",
+   "liftName": "dead",
+   "attemptNumber": "3",
+   "lifterId": "lhypdo0rf2m6",
+   "createDate": "2026-11-21T14:39:19-06:00"
+  },
+  {
+   "_id": "a3d-lkaoqjtbm0sh",
+   "_rev": "1-4d4a6b7c009b9760b933cf7aa0a82c0b",
+   "liftName": "dead",
+   "attemptNumber": "3",
+   "lifterId": "lkaoqjtbm0sh",
+   "createDate": "2026-11-21T14:39:19-06:00"
+  },
+  {
+   "_id": "a3d-lkqmkudzx7la",
+   "_rev": "1-4493de3db3a206f98df414910e5b07db",
+   "liftName": "dead",
+   "attemptNumber": "3",
+   "lifterId": "lkqmkudzx7la",
+   "createDate": "2026-11-21T14:39:19-06:00"
+  },
+  {
+   "_id": "a3d-lxg4uuyo7tr6",
+   "_rev": "1-e12e17f4f8343c740d06006af38f15d8",
+   "liftName": "dead",
+   "attemptNumber": "3",
+   "lifterId": "lxg4uuyo7tr6",
+   "createDate": "2026-11-21T14:39:19-06:00"
+  },
+  {
+   "_id": "a3s-l1k76o2mr7tq",
+   "_rev": "2-3b59d8f680d6b06bd8a597ca80f2e1bb",
+   "liftName": "squat",
+   "attemptNumber": "3",
+   "lifterId": "l1k76o2mr7tq",
+   "createDate": "2026-11-21T14:39:19-06:00",
+   "weight": 170
+  },
+  {
+   "_id": "a3s-l565hik1e5je",
+   "_rev": "1-13f11e427621c8cb5136c2ea4a22befd",
+   "liftName": "squat",
+   "attemptNumber": "3",
+   "lifterId": "l565hik1e5je",
+   "createDate": "2026-11-21T14:39:19-06:00"
+  },
+  {
+   "_id": "a3s-l6u6bkdzml8g",
+   "_rev": "2-fd9fbe80c003914da6ecf6f250b5cf81",
+   "liftName": "squat",
+   "attemptNumber": "3",
+   "lifterId": "l6u6bkdzml8g",
+   "createDate": "2026-11-21T14:39:19-06:00",
+   "weight": 150
+  },
+  {
+   "_id": "a3s-l7csq5v8gnac",
+   "_rev": "1-98aad6907ba9d1fbe91e572b9a409e87",
+   "liftName": "squat",
+   "attemptNumber": "3",
+   "lifterId": "l7csq5v8gnac",
+   "createDate": "2026-11-21T14:39:19-06:00"
+  },
+  {
+   "_id": "a3s-l883mny7he8h",
+   "_rev": "1-782c415b53c1424c7329b92cb65da49d",
+   "liftName": "squat",
+   "attemptNumber": "3",
+   "lifterId": "l883mny7he8h",
+   "createDate": "2026-11-21T14:39:19-06:00"
+  },
+  {
+   "_id": "a3s-lhjhf9aeupa3",
+   "_rev": "1-ff40f985b46c2c5554a330be4b93e698",
+   "liftName": "squat",
+   "attemptNumber": "3",
+   "lifterId": "lhjhf9aeupa3",
+   "createDate": "2026-11-21T14:39:19-06:00"
+  },
+  {
+   "_id": "a3s-lhypdo0rf2m6",
+   "_rev": "1-c3b98dd3b6f545fbca62a62f4416ab2c",
+   "liftName": "squat",
+   "attemptNumber": "3",
+   "lifterId": "lhypdo0rf2m6",
+   "createDate": "2026-11-21T14:39:19-06:00"
+  },
+  {
+   "_id": "a3s-lkaoqjtbm0sh",
+   "_rev": "2-c9e9d6ba3c7cb7acc4b1e743a9b73108",
+   "liftName": "squat",
+   "attemptNumber": "3",
+   "lifterId": "lkaoqjtbm0sh",
+   "createDate": "2026-11-21T14:39:19-06:00",
+   "weight": 175
+  },
+  {
+   "_id": "a3s-lkqmkudzx7la",
+   "_rev": "1-49c713c8de771df4b760d15448ba8101",
+   "liftName": "squat",
+   "attemptNumber": "3",
+   "lifterId": "lkqmkudzx7la",
+   "createDate": "2026-11-21T14:39:19-06:00"
+  },
+  {
+   "_id": "a3s-lxg4uuyo7tr6",
+   "_rev": "2-cd956dc191fbb9f60d87655d6e3ecf30",
+   "liftName": "squat",
+   "attemptNumber": "3",
+   "lifterId": "lxg4uuyo7tr6",
+   "createDate": "2026-11-21T14:39:19-06:00",
+   "weight": 180
+  },
+  {
+   "_id": "d3zzfaaq0yed",
+   "_rev": "1-01530619140ba842287a0967bf7ac1bb",
+   "name": "Men's Equipped Collegiate",
+   "lifts": {
+    "squat": true,
+    "bench": true,
+    "dead": true
+   },
+   "gender": "MALE",
+   "rawOrEquipped": "EQUIPPED",
+   "scoreBy": "TOTAL",
+   "usaplDivisionCode": "C",
+   "weightClasses": {
+    "w-0": {
+     "name": "52",
+     "maxWeight": 52,
+     "_id": "w-0"
+    },
+    "w-1": {
+     "name": "56",
+     "maxWeight": 56,
+     "_id": "w-1"
+    },
+    "w-2": {
+     "name": "60",
+     "maxWeight": 60,
+     "_id": "w-2"
+    },
+    "w-3": {
+     "name": "67.5",
+     "maxWeight": 67.5,
+     "_id": "w-3"
+    },
+    "w-4": {
+     "name": "75",
+     "maxWeight": 75,
+     "_id": "w-4"
+    },
+    "w-5": {
+     "name": "82.5",
+     "maxWeight": 82.5,
+     "_id": "w-5"
+    },
+    "w-6": {
+     "name": "90",
+     "maxWeight": 90,
+     "_id": "w-6"
+    },
+    "w-7": {
+     "name": "100",
+     "maxWeight": 100,
+     "_id": "w-7"
+    },
+    "w-8": {
+     "name": "110",
+     "maxWeight": 110,
+     "_id": "w-8"
+    },
+    "w-9": {
+     "name": "125",
+     "maxWeight": 125,
+     "_id": "w-9"
+    },
+    "w-10": {
+     "name": "140",
+     "maxWeight": 140,
+     "_id": "w-10"
+    },
+    "w-11": {
+     "name": "140+",
+     "maxWeight": 9999,
+     "_id": "w-11"
+    }
+   },
+   "schema": 1,
+   "createDate": "2026-11-19T15:17:50-06:00"
+  },
+  {
+   "_id": "d4vr7m1pdc57",
+   "_rev": "1-976f5014093b6110817bb9956ad873b3",
+   "name": "Women's Equipped Guest",
+   "lifts": {
+    "squat": true,
+    "bench": true,
+    "dead": true
+   },
+   "gender": "FEMALE",
+   "rawOrEquipped": "EQUIPPED",
+   "scoreBy": "TOTAL",
+   "usaplDivisionCode": "G",
+   "weightClasses": {
+    "w-0": {
+     "name": "All Guest",
+     "maxWeight": 9999,
+     "_id": "w-0"
+    }
+   },
+   "schema": 1,
+   "createDate": "2026-11-19T15:17:50-06:00"
+  },
+  {
+   "_id": "dir94afk3grq",
+   "_rev": "1-fbf99888eb1ec4e1678d783c2c4c9bf7",
+   "name": "Men's Raw Collegiate",
+   "lifts": {
+    "squat": true,
+    "bench": true,
+    "dead": true
+   },
+   "gender": "MALE",
+   "rawOrEquipped": "RAW",
+   "scoreBy": "TOTAL",
+   "usaplDivisionCode": "C",
+   "weightClasses": {
+    "w-0": {
+     "name": "52",
+     "maxWeight": 52,
+     "_id": "w-0"
+    },
+    "w-1": {
+     "name": "56",
+     "maxWeight": 56,
+     "_id": "w-1"
+    },
+    "w-2": {
+     "name": "60",
+     "maxWeight": 60,
+     "_id": "w-2"
+    },
+    "w-3": {
+     "name": "67.5",
+     "maxWeight": 67.5,
+     "_id": "w-3"
+    },
+    "w-4": {
+     "name": "75",
+     "maxWeight": 75,
+     "_id": "w-4"
+    },
+    "w-5": {
+     "name": "82.5",
+     "maxWeight": 82.5,
+     "_id": "w-5"
+    },
+    "w-6": {
+     "name": "90",
+     "maxWeight": 90,
+     "_id": "w-6"
+    },
+    "w-7": {
+     "name": "100",
+     "maxWeight": 100,
+     "_id": "w-7"
+    },
+    "w-8": {
+     "name": "110",
+     "maxWeight": 110,
+     "_id": "w-8"
+    },
+    "w-9": {
+     "name": "125",
+     "maxWeight": 125,
+     "_id": "w-9"
+    },
+    "w-10": {
+     "name": "140",
+     "maxWeight": 140,
+     "_id": "w-10"
+    },
+    "w-11": {
+     "name": "140+",
+     "maxWeight": 9999,
+     "_id": "w-11"
+    }
+   },
+   "schema": 1,
+   "createDate": "2026-11-19T15:17:50-06:00"
+  },
+  {
+   "_id": "djefp7jgufp2",
+   "_rev": "1-519668970ab9b0671f4650245769cf5e",
+   "name": "Men's Equipped Guest",
+   "lifts": {
+    "squat": true,
+    "bench": true,
+    "dead": true
+   },
+   "gender": "MALE",
+   "rawOrEquipped": "EQUIPPED",
+   "scoreBy": "TOTAL",
+   "usaplDivisionCode": "G",
+   "weightClasses": {
+    "w-0": {
+     "name": "All Guest",
+     "maxWeight": 9999,
+     "_id": "w-0"
+    }
+   },
+   "schema": 1,
+   "createDate": "2026-11-19T15:17:50-06:00"
+  },
+  {
+   "_id": "dnhpv6deobi3",
+   "_rev": "1-bc7461bcc0c0c3ac4619f18b5458f3e7",
+   "name": "Women's Raw Collegiate",
+   "lifts": {
+    "squat": true,
+    "bench": true,
+    "dead": true
+   },
+   "gender": "FEMALE",
+   "rawOrEquipped": "RAW",
+   "scoreBy": "TOTAL",
+   "usaplDivisionCode": "C",
+   "weightClasses": {
+    "w-0": {
+     "name": "44",
+     "maxWeight": 44,
+     "_id": "w-0"
+    },
+    "w-1": {
+     "name": "48",
+     "maxWeight": 48,
+     "_id": "w-1"
+    },
+    "w-2": {
+     "name": "52",
+     "maxWeight": 52,
+     "_id": "w-2"
+    },
+    "w-3": {
+     "name": "56",
+     "maxWeight": 56,
+     "_id": "w-3"
+    },
+    "w-4": {
+     "name": "60",
+     "maxWeight": 60,
+     "_id": "w-4"
+    },
+    "w-5": {
+     "name": "65",
+     "maxWeight": 65,
+     "_id": "w-5"
+    },
+    "w-6": {
+     "name": "70",
+     "maxWeight": 70,
+     "_id": "w-6"
+    },
+    "w-7": {
+     "name": "75",
+     "maxWeight": 75,
+     "_id": "w-7"
+    },
+    "w-8": {
+     "name": "82.5",
+     "maxWeight": 82.5,
+     "_id": "w-8"
+    },
+    "w-9": {
+     "name": "90",
+     "maxWeight": 90,
+     "_id": "w-9"
+    },
+    "w-10": {
+     "name": "100",
+     "maxWeight": 100,
+     "_id": "w-10"
+    },
+    "w-11": {
+     "name": "100+",
+     "maxWeight": 9999,
+     "_id": "w-11"
+    }
+   },
+   "schema": 1,
+   "createDate": "2026-11-19T15:17:50-06:00"
+  },
+  {
+   "_id": "dnz4vi95x0by",
+   "_rev": "1-8f89c6fe3c63454c5bf36b19fec96102",
+   "name": "Men's Raw Guest",
+   "lifts": {
+    "squat": true,
+    "bench": true,
+    "dead": true
+   },
+   "gender": "MALE",
+   "rawOrEquipped": "RAW",
+   "scoreBy": "TOTAL",
+   "usaplDivisionCode": "G",
+   "weightClasses": {
+    "w-0": {
+     "name": "All Guest",
+     "maxWeight": 9999,
+     "_id": "w-0"
+    }
+   },
+   "schema": 1,
+   "createDate": "2026-11-19T15:17:50-06:00"
+  },
+  {
+   "_id": "dpzqdm28418k",
+   "_rev": "1-c8de2389289453bebdb586a962c74946",
+   "name": "Women's Raw Guest",
+   "lifts": {
+    "squat": true,
+    "bench": true,
+    "dead": true
+   },
+   "gender": "FEMALE",
+   "rawOrEquipped": "RAW",
+   "scoreBy": "TOTAL",
+   "usaplDivisionCode": "G",
+   "weightClasses": {
+    "w-0": {
+     "name": "All Guest",
+     "maxWeight": 9999,
+     "_id": "w-0"
+    }
+   },
+   "schema": 1,
+   "createDate": "2026-11-19T15:17:50-06:00"
+  },
+  {
+   "_id": "drs3cr1kaxop",
+   "_rev": "1-55837bc2b4b968f4a7d79feed868b32a",
+   "name": "Women's Equipped Collegiate",
+   "lifts": {
+    "squat": true,
+    "bench": true,
+    "dead": true
+   },
+   "gender": "FEMALE",
+   "rawOrEquipped": "EQUIPPED",
+   "scoreBy": "TOTAL",
+   "usaplDivisionCode": "C",
+   "weightClasses": {
+    "w-0": {
+     "name": "44",
+     "maxWeight": 44,
+     "_id": "w-0"
+    },
+    "w-1": {
+     "name": "48",
+     "maxWeight": 48,
+     "_id": "w-1"
+    },
+    "w-2": {
+     "name": "52",
+     "maxWeight": 52,
+     "_id": "w-2"
+    },
+    "w-3": {
+     "name": "56",
+     "maxWeight": 56,
+     "_id": "w-3"
+    },
+    "w-4": {
+     "name": "60",
+     "maxWeight": 60,
+     "_id": "w-4"
+    },
+    "w-5": {
+     "name": "65",
+     "maxWeight": 65,
+     "_id": "w-5"
+    },
+    "w-6": {
+     "name": "70",
+     "maxWeight": 70,
+     "_id": "w-6"
+    },
+    "w-7": {
+     "name": "75",
+     "maxWeight": 75,
+     "_id": "w-7"
+    },
+    "w-8": {
+     "name": "82.5",
+     "maxWeight": 82.5,
+     "_id": "w-8"
+    },
+    "w-9": {
+     "name": "90",
+     "maxWeight": 90,
+     "_id": "w-9"
+    },
+    "w-10": {
+     "name": "100",
+     "maxWeight": 100,
+     "_id": "w-10"
+    },
+    "w-11": {
+     "name": "100+",
+     "maxWeight": 9999,
+     "_id": "w-11"
+    }
+   },
+   "schema": 1,
+   "createDate": "2026-11-19T15:17:50-06:00"
+  },
+  {
+   "_id": "pb36fa0im0tr",
+   "_rev": "1063-e5dd7b738a0d94f6331e07a7d1b89834",
+   "name": "1",
+   "clockTimerLength": 60000,
+   "clockState": "started",
+   "barAndCollarsWeight": 25,
+   "createDate": "2026-11-19T15:13:39-06:00",
+   "currentAttemptId": "a2s-lhypdo0rf2m6",
+   "liveStreamLink": "https://youtube.com/live/5FAhgchJ49c?feature=share"
+  },
+  {
+   "_id": "pt8s00z9ncg7",
+   "_rev": "1147-69026841cf11b0d68a5092398917a4f5",
+   "name": "2",
+   "clockTimerLength": 60000,
+   "clockState": "started",
+   "barAndCollarsWeight": 25,
+   "createDate": "2026-11-19T15:15:10-06:00",
+   "currentAttemptId": "a3s-lhmxanu46m2h",
+   "liveStreamLink": "https://youtube.com/live/5FAhgchJ49c?feature=share",
+   "attemptChangeInProgress": false
+  },
+  {
+   "_id": "rhead-pb36fa0im0tr",
+   "_rev": "665-7ec685e5a95fc90940d9a66354fd7548",
+   "platformId": "pb36fa0im0tr",
+   "position": "head",
+   "cards": null,
+   "createDate": "2026-11-19T15:13:39-06:00",
+   "decision": null
+  },
+  {
+   "_id": "rhead-pt8s00z9ncg7",
+   "_rev": "721-c8bc57f6ccb61c616d076a640252eb82",
+   "platformId": "pt8s00z9ncg7",
+   "position": "head",
+   "cards": null,
+   "createDate": "2026-11-19T15:15:10-06:00",
+   "decision": null
+  },
+  {
+   "_id": "rleft-pb36fa0im0tr",
+   "_rev": "665-ea20c9621df71a4e4703a09fd6178fb8",
+   "platformId": "pb36fa0im0tr",
+   "position": "left",
+   "cards": null,
+   "createDate": "2026-11-19T15:13:39-06:00",
+   "decision": null
+  },
+  {
+   "_id": "rleft-pt8s00z9ncg7",
+   "_rev": "721-bd0718b4091ca48fca012605e8fc3782",
+   "platformId": "pt8s00z9ncg7",
+   "position": "left",
+   "cards": null,
+   "createDate": "2026-11-19T15:15:10-06:00",
+   "decision": null
+  },
+  {
+   "_id": "rright-pb36fa0im0tr",
+   "_rev": "665-39ffcef0c88c43bc595e2544f72dbd86",
+   "platformId": "pb36fa0im0tr",
+   "position": "right",
+   "cards": null,
+   "createDate": "2026-11-19T15:13:39-06:00",
+   "decision": null
+  },
+  {
+   "_id": "rright-pt8s00z9ncg7",
+   "_rev": "721-dfd700d3386d2b9d2aa549e9eff90524",
+   "platformId": "pt8s00z9ncg7",
+   "position": "right",
+   "cards": null,
+   "createDate": "2026-11-19T15:15:10-06:00",
+   "decision": null
+  },
+  {
+   "_id": "mkkqgh1kxe8m",
+   "_rev": "17-0233861cf9a0e61299607f273f445d40",
+   "name": "2026 \ud83e\udd20 Texas Collegiate State Championships -  Day 1",
+   "date": "11/21/2026",
+   "units": "KG",
+   "federation": "USAPL",
+   "dateFormat": "MM/DD/YYYY",
+   "type": "powerlifting",
+   "payment_status": "UNPAID",
+   "enableDisplayV2": false,
+   "createDate": "2026-11-19T15:13:39-06:00",
+   "lifterRackHeightsEnabled": true,
+   "validated": true,
+   "p": 1,
+   "uploadedAt": "2026-11-19T15:17:08-06:00",
+   "showOnHomePage": true,
+   "teamScoringMaxLifters": 12
+  }
+ ]
+}

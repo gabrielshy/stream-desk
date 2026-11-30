@@ -1,0 +1,1272 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Stream Desk Demo Overlay</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Offline fonts: files in ../fonts load first; Google Fonts is only the fallback. */
+@font-face{font-family:"BC Local";font-weight:500;font-style:normal;src:local("Barlow Condensed Medium"),local("BarlowCondensed-Medium"),url("../fonts/BarlowCondensed-Medium.ttf") format("truetype")}
+@font-face{font-family:"BC Local";font-weight:600;font-style:normal;src:local("Barlow Condensed SemiBold"),local("BarlowCondensed-SemiBold"),url("../fonts/BarlowCondensed-SemiBold.ttf") format("truetype")}
+@font-face{font-family:"BC Local";font-weight:700;font-style:normal;src:local("Barlow Condensed Bold"),local("BarlowCondensed-Bold"),url("../fonts/BarlowCondensed-Bold.ttf") format("truetype")}
+@font-face{font-family:"BC Local";font-weight:800;font-style:normal;src:local("Barlow Condensed ExtraBold"),local("BarlowCondensed-ExtraBold"),url("../fonts/BarlowCondensed-ExtraBold.ttf") format("truetype")}
+@font-face{font-family:"BC Local";font-weight:700;font-style:italic;src:local("Barlow Condensed Bold Italic"),local("BarlowCondensed-BoldItalic"),url("../fonts/BarlowCondensed-BoldItalic.ttf") format("truetype")}
+@font-face{font-family:"BC Local";font-weight:800;font-style:italic;src:local("Barlow Condensed ExtraBold Italic"),local("BarlowCondensed-ExtraBoldItalic"),url("../fonts/BarlowCondensed-ExtraBoldItalic.ttf") format("truetype")}
+@font-face{font-family:"Inter Local";font-weight:400;src:url("../fonts/Inter-Regular.otf") format("opentype")}
+@font-face{font-family:"Inter Local";font-weight:500;src:url("../fonts/Inter-Medium.otf") format("opentype")}
+@font-face{font-family:"Inter Local";font-weight:600;src:url("../fonts/Inter-SemiBold.otf") format("opentype")}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,500;0,600;0,700;0,800;1,700;1,800&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout: control-room page (scene picker, 16:9 program monitor, operator buttons, setup notes). The stage itself is a fixed broadcast look; only the page chrome follows the viewer's theme. */
+:root{
+  --bg:#F3F3F1; --surface:#FFFFFF; --ink:#16171A; --muted:#61646B; --line:#DCDDE0; --accent:var(--tv-accent); --accent-ink:#FFFFFF; --bad-ink:#C8102E;
+  --ui:"Inter Local","Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --cond:"BC Local","Barlow Condensed","Arial Narrow",Arial,sans-serif;
+  /* broadcast tokens (fixed, both themes). --tv-accent is the pack's one accent colour and --tv-accent-deep its darker
+     partner: change the accent here and nowhere else. --tv-accent-text is the same blue made light enough to be type or a
+     thin rule on a dark ground (at least 4.5:1 on black and on --tv-ink); --tv-accent stays for fills that carry white type
+     and for accent type on a white plate. --tv-red is not the accent: it marks meaning (the record tag, the LIVE dot on the
+     replay's camera) and stays red. */
+  --tv-accent:#1F4FBF; --tv-accent-deep:#143278; --tv-accent-text:#4F7DF0; --tv-red:#C8102E; --tv-ink:#0B0B0D; --plate-a:.92; --tv-plate:rgba(11,11,13,var(--plate-a)); --tv-panel:#141417; --tv-panel-2:#1D1D22; --tv-white:#F6F6F3; --tv-gray:#B8BBC2; --tv-line:rgba(255,255,255,.18);
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#0E0E10;--surface:#17171A;--ink:#ECECEE;--muted:#9C9EA6;--line:#2A2A30;--accent:var(--tv-accent);--bad-ink:#E5334D;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0E0E10;--surface:#17171A;--ink:#ECECEE;--muted:#9C9EA6;--line:#2A2A30;--accent:var(--tv-accent);--bad-ink:#E5334D;color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--ui);font-size:15px;line-height:1.5;margin:0;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:24px 48px}
+.wrap{max-width:1180px;margin:0 auto;display:flex;flex-direction:column;gap:20px}
+header{display:flex;flex-direction:column;gap:6px}
+.eyebrow{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:600}
+h1{font-family:var(--cond);font-weight:800;font-size:2.3rem;line-height:1;margin:0;text-transform:uppercase;letter-spacing:.01em;text-wrap:balance}
+h2{font-family:var(--cond);font-weight:700;font-size:1.45rem;margin:0;text-transform:uppercase;letter-spacing:.02em}
+p{margin:0;max-width:72ch}
+.muted{color:var(--muted)}
+
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:600 .86rem var(--ui);padding:8px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.chip:focus-visible,.btn:focus-visible,.toggle input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+.monitor{position:relative;width:100%;aspect-ratio:16/9;max-width:100%;background:#000;border-radius:8px;overflow:hidden;border:1px solid var(--line)}
+.monitor.checker{background:repeating-conic-gradient(#2a2a2e 0 25%,#1f1f23 0 50%) 0 0/28px 28px}
+#stage{position:absolute;top:0;left:0;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden;font-family:var(--cond);color:var(--tv-white);transition:opacity .45s ease}
+
+.controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.btn{font:600 .86rem var(--ui);padding:9px 13px;border-radius:6px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.btn.good{border-color:#2E7D4F;color:#2E7D4F}
+.btn.bad{border-color:var(--bad-ink);color:var(--bad-ink)}
+.toggle{display:flex;align-items:center;gap:6px;font-size:.86rem;color:var(--muted);margin-left:auto}
+.notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media (max-width:860px){.notes{grid-template-columns:1fr}}
+.note{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:16px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.note ul{margin:0;padding-left:18px;color:var(--muted);font-size:.92rem;display:flex;flex-direction:column;gap:4px}
+.note p{font-size:.92rem;color:var(--muted)}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.85em;background:color-mix(in srgb,var(--line) 55%,transparent);padding:1px 5px;border-radius:4px;word-break:break-all}
+
+/* ===== Broadcast layers (1920x1080 coordinates) ===== */
+.layer{position:absolute;inset:0;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .35s ease,visibility 0s .35s}
+.layer.on{opacity:1;visibility:visible;transition:opacity .35s ease}
+.num{font-variant-numeric:tabular-nums}
+/* U4: a number rolls to its new value (script: roll). Each changed character is a slot (.rlc) in a window the height of the
+   line (.rlw, cut off above and below by the script, at the figures), the new character (.rli) slides in while the old one (.rlo) slides out;
+   the pieces are <data> elements, which no other rule of the pack styles */
+.rlw{display:inline-block;position:relative;white-space:nowrap}
+.rlc{display:inline-block;position:relative}
+.rli{display:inline-block}
+.rlo{position:absolute;left:0;top:0;white-space:nowrap}
+
+/* camera placeholder (preview only) */
+#cam{background:
+  radial-gradient(ellipse 60% 55% at 50% 58%,rgba(255,255,255,.10),transparent 70%),
+  linear-gradient(180deg,#1b1c20 0%,#121216 55%,#2a2622 56%,#1a1715 100%)}
+#cam .plat{position:absolute;left:560px;top:640px;width:800px;height:180px;background:linear-gradient(180deg,#3a342e,#262220);transform:perspective(900px) rotateX(55deg);border:2px solid rgba(255,255,255,.06)}
+#cam .bar{position:absolute;left:640px;top:520px;width:640px;height:10px;background:linear-gradient(90deg,#999,#ddd,#999);border-radius:5px}
+#cam .plate{position:absolute;top:440px;width:44px;height:170px;border-radius:6px;background:var(--tv-red)}
+#cam .label{position:absolute;left:50%;top:150px;transform:translateX(-50%);font:600 22px var(--ui);letter-spacing:.3em;color:rgba(255,255,255,.28)}
+
+/* bug */
+#bug .box{position:absolute;left:96px;top:54px;display:flex;align-items:stretch;height:64px;box-shadow:0 10px 34px rgba(0,0,0,.5)}
+/* the meet's name on one line (event.meet, else "MEET NAME"); a long name shrinks (U5 fitter) within 520 px */
+#bug .title{background:var(--tv-plate);padding:0 24px;display:flex;align-items:center}
+#bug .title b{display:block;max-width:520px;font-size:28px;font-weight:800;letter-spacing:.06em;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#bug .ctx{background:var(--tv-white);color:var(--tv-ink);padding:0 18px;display:flex;align-items:center;font-weight:800;font-size:24px;letter-spacing:.04em}
+
+/* lifter bar (Aggie Showdown V2 layout) */
+/* R3: reveal windows. The window (.rv) slides in from the left while its plate slides back by the same distance (the
+   window's width), so the plate stands still and is uncovered left to right; only transforms change. Room for the shadow:
+   40 px around, 60 px below (and the clock cell on the lifter bar's right). In 0.7 s on the enter curve, out in 0.3 s. */
+.rv{position:absolute;overflow:hidden;padding:40px 40px 60px;transform:translateX(-100%);transition:transform .3s cubic-bezier(.5,0,.75,0);will-change:transform}
+.rv>*{transform:translateX(calc(100% + 80px));transition:transform .3s cubic-bezier(.5,0,.75,0);will-change:transform}
+#lower.on .rv.rvb,#lower.on .rv.in,#replay.on .rv,#lower.on .rv.rvb>.bar,#lower.on .rv.in>*,#replay.on .rv>*{transform:none;transition:transform .7s cubic-bezier(.25,1,.5,1)}
+#lower .rv.rvb{left:56px;bottom:-6px;padding-right:144px}#lower .rv.rvb>.bar{transform:translateX(calc(100% + 184px))}
+#lower .bar{position:relative;display:flex;height:88px;background:var(--tv-plate);color:#fff;box-shadow:inset 0 3px 0 rgba(255,255,255,.92)}
+#lower .rec{position:absolute;left:96px;bottom:142px;font-weight:800;font-size:22px;letter-spacing:.14em;padding:4px 14px;background:var(--tv-red);color:#fff;box-shadow:0 10px 34px rgba(0,0,0,.5)}
+/* personal-record tag: the record tag's place and type, white-filled (a record tag is red-filled and outranks it) */
+.prtag{position:absolute;left:96px;bottom:142px;font-weight:800;font-size:22px;letter-spacing:.14em;padding:4px 14px;background:var(--tv-white);color:var(--tv-ink);box-shadow:0 10px 34px rgba(0,0,0,.5);white-space:nowrap}
+.prtag em{font-style:normal;color:var(--tv-accent);margin-left:.45em}
+.prtag.new{padding-left:22px;box-shadow:inset 7px 0 0 var(--tv-accent),0 10px 34px rgba(0,0,0,.5)}
+/* "If successful" panel: bottom right on the lifter bar's baseline; rank-only = the bar's 88 px, more rows grow upwards */
+#lower .rv.rvi{right:56px;bottom:-6px}
+#lower .ifp{width:384px;background:var(--tv-plate);color:#fff;box-shadow:0 10px 34px rgba(0,0,0,.5)}
+.ifp .ifh{height:36px;display:flex;align-items:center;padding:0 18px;background:var(--tv-accent);font-weight:800;font-size:22px;letter-spacing:.1em}
+.ifp .ifr{height:54px;display:flex;align-items:center;gap:14px;padding:0 18px;border-top:2px solid rgba(255,255,255,.16)}
+.ifp .ifr:first-child{border-top:none}
+.ifp .ifr small{font-weight:700;font-size:22px;letter-spacing:.06em;color:var(--tv-gray);white-space:nowrap}
+.ifp .ifr span{margin-left:auto;display:flex;align-items:baseline;gap:10px;white-space:nowrap}
+.ifp .ifr span i{font-style:normal;font-weight:700;font-size:24px;color:rgba(255,255,255,.72)}
+.ifp .ifr span em{font-size:0;width:10px;height:13px;align-self:center;position:relative;top:3px;background:var(--tv-accent-text);clip-path:polygon(0 0,100% 50%,0 100%)}
+.ifp .ifr span b{font-weight:700;font-size:30px}
+.ifp .ifr span u{text-decoration:none;font-weight:700;font-size:22px;letter-spacing:.04em;color:var(--tv-gray);margin-left:-4px}
+.ifp .iff{padding:4px 18px 6px;border-top:1px solid rgba(255,255,255,.1);font-weight:400;font-size:16px;line-height:1.1;letter-spacing:.02em;color:rgba(255,255,255,.42);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ifp .iff[hidden]{display:none}
+/* S / B / D: best good lift today in each lift, in the bar's result cell when the panel is in use */
+.bar .res .sbd{display:flex;flex-direction:column}
+.bar .res .sbd span{display:flex;align-items:baseline;gap:12px;line-height:24px}
+.bar .res .sbd i{font-style:normal;font-weight:700;font-size:20px;letter-spacing:0;color:var(--tv-gray);width:12px}
+.bar .res .sbd b{font-weight:700;font-size:22px;min-width:58px;text-align:left}
+.bar .res .sbd b.nil{color:rgba(255,255,255,.42)}
+/* lifter card: above the lifter bar on the left, clear of the record / PR tag slot */
+#lower .rv.rvc{left:56px;bottom:130px}
+#lower .lcard{width:560px;background:var(--tv-plate);color:#fff;box-shadow:inset 6px 0 0 var(--tv-accent-text),0 10px 34px rgba(0,0,0,.5)}
+.lcard .lch{display:flex;align-items:baseline;padding:12px 22px 0 28px;font-weight:700;font-size:22px;letter-spacing:.06em}
+.lcard .lch small{font-size:22px;color:var(--tv-gray)}
+.lcard .lch span{margin-left:auto}
+.lcard .lcg{display:grid;grid-template-columns:repeat(4,1fr);padding:6px 12px 0 16px}
+.lcard .lcg div{padding:4px 12px 8px;border-left:2px solid rgba(255,255,255,.16)}
+.lcard .lcg div:first-child{border-left:none}
+.lcard .lcg small{display:block;font-weight:700;font-size:22px;letter-spacing:.04em;color:var(--tv-gray)}
+.lcard .lcg b{font-weight:700;font-size:36px;line-height:1}
+.lcard .lcg b.nil{color:rgba(255,255,255,.42)}
+.lcard .lcf{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 16px;padding:10px 22px 12px 28px;border-top:2px solid rgba(255,255,255,.16)}
+.lcard .lcf span{font-weight:700;font-size:22px;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.lcard .lcf i{font-weight:400;font-size:16px;letter-spacing:.02em;font-style:normal;color:rgba(255,255,255,.42);margin-left:auto;white-space:nowrap}
+.lcard .lcfirst{padding:16px 22px 4px 28px;font-weight:800;font-size:30px;letter-spacing:.02em}
+.lcard .lcfirst + .lcf{border-top:none;padding-top:4px}
+/* PRs on record today (Coming up, Break) */
+.prl{position:absolute}
+.prl[hidden]{display:none}
+.prl .plh{display:flex;align-items:baseline;gap:14px;padding-bottom:10px;border-bottom:2px solid var(--tv-accent-text)}
+.prl .plh b{font-weight:800;font-size:22px;letter-spacing:.16em}
+.prl .plh span{margin-left:auto;font-weight:700;font-size:22px;letter-spacing:.1em;color:var(--tv-gray)}
+.prl .pll{display:grid;column-gap:40px}
+.prl .pr1{padding:9px 0;border-top:1px solid var(--tv-line);min-width:0}
+.prl .pr1 div{display:flex;align-items:baseline;gap:12px}
+.prl .pr1 b{font-weight:700;font-size:22px;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.prl .pr1 span{margin-left:auto;font-weight:700;font-size:22px;white-space:nowrap}
+.prl .pr1 span em{font-style:normal;color:var(--tv-accent-text);margin-left:8px}
+.prl .pr1 small{display:block;font-weight:600;font-size:22px;letter-spacing:.06em;color:var(--tv-gray);text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:0}
+.prl .plc{margin-top:8px;font:400 14px var(--ui);color:rgba(255,255,255,.42)}
+/* U1: a page of the PR list leaves in 0.3 s and the next comes in row by row, as on entry */
+.prl .pll.po{opacity:0;transition:opacity .3s cubic-bezier(.5,0,.75,0)}
+.prl .pll.pi .pr1{animation:sxL .45s cubic-bezier(.25,1,.5,1) 0ms backwards}
+.prl .pll.pi .pr1:nth-child(2){animation-delay:50ms}.prl .pll.pi .pr1:nth-child(3){animation-delay:100ms}
+.prl .pll.pi .pr1:nth-child(4){animation-delay:150ms}.prl .pll.pi .pr1:nth-child(5){animation-delay:200ms}
+.prl .pll.pi .pr1:nth-child(6){animation-delay:250ms}
+@media (prefers-reduced-motion: reduce){.prl .pll.po{transition:none}.prl .pll.pi .pr1{animation:none!important}}
+#comingup .prl{right:96px;top:300px;width:372px}
+#comingup .prl .plh{flex-direction:column;align-items:flex-start;gap:6px}
+#comingup .prl .plh span{margin-left:0}
+#comingup .prl .pr1{padding:6px 0}
+#comingup .prl .pll{grid-template-columns:1fr}
+#slate .prl{left:330px;right:330px;top:690px}
+#slate .prl .pr1{padding:7px 0}
+#slate .prl .pll{grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-flow:column;grid-template-rows:repeat(2,auto)}
+#slate:not(.brk) .prl{display:none}
+/* best lifter and PR summary under the results podium */
+#results .rsx{position:absolute;left:160px;right:160px;top:812px}
+#results .rsx[hidden]{display:none}
+#results .rsx .blg{display:grid;grid-template-columns:repeat(var(--bn,2),minmax(0,1fr));gap:0 40px}
+#results .rsx .blh{display:flex;align-items:baseline;gap:12px;padding-bottom:8px;border-bottom:2px solid var(--tv-accent-text)}
+#results .rsx .blh b{font-weight:800;font-size:22px;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;flex:none}
+#results .rsx .blh small{font-weight:700;font-size:22px;letter-spacing:.1em;color:var(--tv-gray);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+#results .rsx .blr{display:flex;align-items:baseline;gap:16px;padding:4px 0;border-top:1px solid var(--tv-line);font-size:22px}
+#results .rsx .blr:nth-child(2){border-top:none}
+#results .rsx .blr i{font-style:normal;width:28px;color:var(--tv-gray);font-weight:800}
+#results .rsx .blr b{font-weight:700;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+#results .rsx .blr span{margin-left:auto;font-weight:800}
+#results .rsx .bls{margin-top:12px;display:flex;align-items:baseline;gap:20px;font-weight:700;font-size:22px;letter-spacing:.12em;color:var(--tv-gray)}
+#results .rsx .bls b{color:#fff;font-weight:800}
+#results .rsx .bls i{margin-left:auto;font:400 14px var(--ui);font-style:normal;letter-spacing:0;white-space:nowrap;color:rgba(255,255,255,.42)}
+.bar .who{width:470px;padding:0 24px;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+.bar .who b{font-weight:700;font-size:40px;line-height:1;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar .who span{font-weight:600;font-size:22px;line-height:1.15;letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.82);margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar .who{position:relative;isolation:isolate}
+.bar .c{width:112px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:40px;border-left:2px solid rgba(255,255,255,.16);transition:color .3s,background .3s}
+.bar .c.good{color:#3DDC84}
+.bar .c.bad{color:#FF5A63;text-decoration:line-through;text-decoration-thickness:3px}
+.bar .c.now{background:#fff;color:#0b0b0c}
+.bar .c.empty{color:rgba(255,255,255,.42)}
+/* U6: the three attempt cells stay; the white box of the attempt on the bar is one piece (.cbox) under the cells' text that
+   travels between them; while it does, the text of a cell that changes cross-fades (.cxo, two copies over the cell) */
+#ltcells .c{position:relative;transition:none}
+#ltcells .c.now{background:none}
+#ltcells .cbox{position:absolute;left:0;top:0;bottom:0;width:112px;background:#fff;display:none}
+#ltcells .cbox.on{display:block}
+#lower .bar>.cxo{position:absolute;top:0;bottom:0;background:none;border-left-color:transparent;pointer-events:none}
+.bar .res{width:168px;display:flex;flex-direction:column;align-items:center;justify-content:center;border-left:2px solid rgba(255,255,255,.16)}
+.bar .res .dots{display:flex;gap:10px}
+.bar .res .dots i{width:30px;height:30px;border-radius:50%;background:#fff;animation:pop .4s cubic-bezier(.25,1,.5,1) both}
+.bar .res .dots i.r{background:#e0202b}
+.bar .res .dots i:nth-child(2){animation-delay:70ms}.bar .res .dots i:nth-child(3){animation-delay:140ms}
+/* referee cards (P2): under each red light three short dashes, red / blue / yellow, lit when that referee showed that card */
+.bar .res .dots i{position:relative}
+.bar .res .dots.cds + small{margin-top:10px}
+.bar .res .dots i u{position:absolute;left:-1px;right:-1px;top:calc(100% + 3px);height:6px;display:flex;gap:3px}
+.bar .res .dots i u s{flex:1;border-radius:1px;background:#4A4A52}
+.bar .res .dots i u s.k-red{background:#FF4A4A}.bar .res .dots i u s.k-blue{background:#3D8BFF}.bar .res .dots i u s.k-yellow{background:#FFC81A}
+/* the reason in words: ink tags in the tag slot above the bar, one per colour */
+.why{position:absolute;left:96px;bottom:142px;display:flex;flex-direction:column-reverse;align-items:stretch;gap:6px}
+.why[hidden]{display:none}
+.why.up{bottom:186px}
+/* R5: each row is a window (.why > div) sliding in while its plate (.why > div > div) slides back: only transforms */
+.why > div{margin:-20px -20px -40px;padding:20px 20px 40px;overflow:hidden;animation:whyIn .5s cubic-bezier(.25,1,.5,1) .3s both}
+.why > div > div{display:flex;align-items:center;gap:14px;padding:5px 16px 5px 14px;background:var(--tv-plate);color:#fff;box-shadow:0 10px 34px rgba(0,0,0,.5);font-weight:800;font-size:22px;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;animation:whyC .5s cubic-bezier(.25,1,.5,1) .3s both}
+.why > div:nth-child(2),.why > div:nth-child(2) > div{animation-delay:.38s}.why > div:nth-child(3),.why > div:nth-child(3) > div{animation-delay:.46s}
+/* reasons (P3): a 5 px strip of the card's colour on the left edge, the label, then L C R boxes filled white per referee */
+.why > div > div{padding-left:19px}
+.why > div.k-red > div{box-shadow:inset 5px 0 0 #FF4A4A,0 10px 34px rgba(0,0,0,.5)}.why > div.k-blue > div{box-shadow:inset 5px 0 0 #3D8BFF,0 10px 34px rgba(0,0,0,.5)}.why > div.k-yellow > div{box-shadow:inset 5px 0 0 #FFC81A,0 10px 34px rgba(0,0,0,.5)}
+.why u{display:flex;gap:4px;margin-left:auto;padding-left:12px;text-decoration:none}
+.why u s{width:28px;height:28px;display:grid;place-items:center;font-size:22px;font-weight:800;letter-spacing:0;line-height:1;text-decoration:none;color:rgba(255,255,255,.62);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.48)}
+.why u s.on{background:#fff;color:var(--tv-ink);box-shadow:none}
+@keyframes whyIn{from{transform:translateX(-100%)}to{transform:none}}@keyframes whyC{from{transform:translateX(calc(100% + 40px))}to{transform:none}}
+#stage.stale #rpwhy{display:none}
+.bar .res small{font-weight:600;font-size:22px;line-height:1.15;letter-spacing:.04em;text-transform:uppercase;margin-top:6px;color:rgba(255,255,255,.82)}
+.bar .res small.no{color:#FF5A63}.bar .res small.yes{color:#fff}
+.bar .res b{font-weight:700;font-size:36px;line-height:1;text-transform:uppercase}
+.bar .res b + small{margin-top:4px}
+/* the clock cell exists only while a clock runs: it grows out from behind the bar's right edge, the digits follow */
+/* R4: the window (.clk) is fixed on the bar's right edge; the plate (.ck) slides out from behind the edge. The drop shadow
+   is two still layers under the bar, the bar's own (.sh0) and the bar's with the clock cell (.sh1), crossfaded, so at rest
+   it is one shadow around the whole plate as before; only transform and opacity change */
+.bar .clk{position:absolute;left:100%;top:0;width:104px;height:88px;overflow:hidden;font-weight:700;font-size:40px;color:rgba(255,255,255,.4)}
+.bar .clk .ck{position:relative;height:88px;display:flex;align-items:center;justify-content:flex-end;overflow:hidden;background:var(--tv-plate);box-shadow:inset 0 3px 0 rgba(255,255,255,.92);transform:translateX(-100%);will-change:transform;
+  transition:transform .2s cubic-bezier(.5,0,.75,0) .08s}
+.bar .clk .ck::before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:rgba(255,255,255,.16);transform:translateX(104px);transition:transform .2s cubic-bezier(.5,0,.75,0) .08s}
+.bar .clk.on .ck,.bar .clk.on .ck::before{transform:none;transition:transform .4s cubic-bezier(.25,1,.5,1)}
+#lower .bar>i{position:absolute;top:0;bottom:0;left:0;right:0;z-index:-1;box-shadow:0 10px 34px rgba(0,0,0,.5);transition:opacity .2s cubic-bezier(.25,1,.5,1) .08s}
+#lower .bar>.sh1{right:-104px;opacity:0}
+#lower .bar .clk.on~.sh0{opacity:0;transition:opacity .4s cubic-bezier(.5,0,.75,0)}#lower .bar .clk.on~.sh1{opacity:1;transition:opacity .4s cubic-bezier(.5,0,.75,0)}
+.bar .clk span{flex:none;display:block;width:103px;text-align:center;opacity:0;transform:translateX(-14px);
+  transition:opacity .12s cubic-bezier(.5,0,.75,0),transform .12s cubic-bezier(.5,0,.75,0)}
+.bar .clk.on span{opacity:1;transform:none;transition:opacity .32s cubic-bezier(.25,1,.5,1) .08s,transform .32s cubic-bezier(.25,1,.5,1) .08s}
+.bar .clk.notr,.bar .clk.notr span,#stage.boot .bar .clk,#stage.boot .bar .clk span,#stage.boot .tm small,#stage.boot .tm b,#stage.still .bar .clk,#stage.still .bar .clk span,#stage.still .tm small,#stage.still .tm b{transition:none!important}
+.bar .clk.notr .ck,.bar .clk.notr .ck::before,.bar .clk.notr~i,#stage.boot .bar .clk .ck,#stage.boot .bar .clk .ck::before,#stage.boot .bar .clk~i,#stage.still .bar .clk .ck,#stage.still .bar .clk .ck::before,#stage.still .bar .clk~i{transition:none!important}
+.bar .clk.run{color:#fff}.bar .clk.warn{color:#F5B83D}.bar .clk.late{color:#FF5A63}
+@keyframes pop{0%{transform:scale(.4);opacity:0}60%{transform:scale(1.03);opacity:1}100%{transform:scale(1)}}
+
+/* sponsor card */
+/* sponsor (P5): one sponsor at a time, no caption; a logo drawn solid white, or the name */
+#sponsor .sp{position:absolute;right:96px;top:54px;width:288px;height:88px;background:var(--tv-plate);box-shadow:0 10px 34px rgba(0,0,0,.5)}
+#sponsor .sp b{position:absolute;left:20px;top:14px;width:248px;height:60px;display:flex;align-items:center;justify-content:center;overflow:hidden;opacity:0;transition:opacity .9s cubic-bezier(.65,0,.35,1)}
+#sponsor .sp b img{display:block;max-width:248px;max-height:60px;width:auto;height:auto;object-fit:contain;filter:brightness(0) invert(1)}
+#sponsor .sp b span{flex:none;max-width:248px;overflow:hidden;text-overflow:ellipsis;font-weight:800;font-size:34px;line-height:1.1;text-transform:uppercase;white-space:nowrap;color:#fff}
+#sponsor .sp b span.two{white-space:normal;text-align:center;line-height:1.05;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}
+#sponsor .sp b.on{opacity:1}
+#sponsor.none .sp{display:none}
+
+/* on deck */
+/* on deck (P4): under the title bug at its exact width (--bugw, set by the script); slides out from under the bug's bottom
+   edge (450 ms ease-out quart) and back up (300 ms ease-in quart) while the lifter clock is on screen */
+#ondeck .odw{position:absolute;left:96px;top:118px;width:var(--bugw,330px);clip-path:inset(0 -60px -80px -60px)}
+#ondeck .od{width:100%;background:var(--tv-plate);box-shadow:0 10px 34px rgba(0,0,0,.5);transform:none;transition:transform .45s cubic-bezier(.25,1,.5,1)}
+#ondeck.clk .od{transform:translateY(calc(-100% - 50px));transition:transform .3s cubic-bezier(.5,0,.75,0)}
+#stage.boot #ondeck .od,#stage.still #ondeck .od{transition:none}
+#ondeck .row{display:flex;align-items:center;gap:14px;padding:10px 16px;border-top:2px solid rgba(255,255,255,.16)}
+#ondeck .row:first-child{border-top:none}
+#ondeck small{width:150px;flex:none;font-size:22px;letter-spacing:.06em;color:var(--tv-gray);font-weight:700}
+#ondeck b{flex:1;min-width:0;font-size:22px;font-weight:700;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#ondeck span{font-size:22px;font-weight:800;color:var(--tv-white)}
+
+/* leaderboard */
+#board .lb{position:absolute;right:96px;top:166px;width:560px;background:var(--tv-plate);box-shadow:0 10px 34px rgba(0,0,0,.5)}
+#board .hd{background:var(--tv-accent);padding:10px 18px}
+#board .hd small{display:block;font-size:22px;line-height:1.2;letter-spacing:.06em;font-weight:700;opacity:.85}
+#board .hd b{font-size:26px;font-weight:800;text-transform:uppercase;letter-spacing:.02em}
+#board table{width:100%;border-collapse:collapse;font-size:22px;line-height:1.25;color:var(--tv-white);font-family:var(--cond)}
+#board th{font-size:22px;line-height:1.2;letter-spacing:.04em;color:var(--tv-gray);font-weight:700;text-align:right;padding:6px 10px}
+#board th:nth-child(2),#board td:nth-child(2){text-align:left}
+#board td{padding:7px 10px;text-align:right;border-top:2px solid rgba(255,255,255,.16);font-weight:600}
+#board td:first-child{width:44px;color:var(--tv-gray);font-weight:800;text-align:center}
+#board td.n{font-weight:700;text-transform:uppercase;white-space:nowrap;max-width:210px;overflow:hidden;text-overflow:ellipsis}
+#board td.t{font-weight:800}
+#board tr.cur td{background:var(--tv-accent);color:#fff}
+#board tr.cur td:first-child{color:#fff}
+#board .ft{padding:8px 18px;font-size:22px;line-height:1.2;letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--tv-gray);font-weight:700;border-top:2px solid rgba(255,255,255,.16)}
+#board tr.out td{color:var(--tv-gray)}
+#board td.t small{font-size:22px;letter-spacing:.04em;font-weight:700;color:#FF5A63}
+/* U7: the board's moves are made by the script (lbMove). The footer's caption cross-fades in over the normal line, in the same
+   place (.lbn); the mover's row is lifted as a one-row copy over the table (.lbg; it may stand out of the panel while it is
+   enlarged), and a row leaving the 8 rows fades out as a copy where it stood */
+#board .ft{position:relative}
+#board .ft .lbn{position:absolute;left:18px;right:18px;top:8px;overflow:hidden;text-overflow:ellipsis}
+#board .lbg{position:absolute;left:0;table-layout:fixed;pointer-events:none}
+
+/* shared full-screen background */
+.fs{background:#000}
+.wm{position:absolute;z-index:60;pointer-events:none;width:auto;max-width:none}
+#wmLive{right:96px;bottom:54px;height:74px;opacity:.8;transition:transform .35s cubic-bezier(.65,0,.35,1)}
+#wmFs{right:64px;top:44px;height:76px;opacity:.85}
+#stage.stale #lower,#stage.stale #ondeck,#stage.stale #board,#stage.stale #bug,#stage.nocur #lower,#stage.nocur #ondeck{opacity:0!important}
+.badge{position:absolute;left:50%;top:110px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px}
+.badge img{width:120px;height:120px;object-fit:contain}
+.badge b{display:block;max-width:960px;font-weight:800;font-size:40px;letter-spacing:.08em;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.badge span{font-size:22px;letter-spacing:.42em;color:var(--tv-gray);font-weight:700;padding-left:.42em}
+
+/* coming up */
+#comingup .cu{position:absolute;left:0;right:0;top:420px;text-align:center}
+#comingup .cu small{display:block;font-size:46px;letter-spacing:.62em;font-weight:600;padding-left:.62em}
+#comingup .cu b{display:block;font-size:330px;font-weight:800;line-height:.86;color:var(--tv-accent-text);letter-spacing:.01em;text-transform:uppercase;margin-top:18px}
+#comingup .tm{position:absolute;right:96px;bottom:84px;text-align:right}
+#comingup .tm small{display:block;font-size:30px;letter-spacing:.12em;font-weight:800}
+#comingup .tm b{font-size:120px;font-weight:800;line-height:.9}
+/* slate timers: no countdown = nothing; a countdown enters label first, digits after, and leaves digits first */
+#comingup .tm[hidden],#slate .tm[hidden]{display:block}
+#comingup .tm small,#comingup .tm b,#slate .tm small,#slate .tm b{display:block;transition:opacity .55s cubic-bezier(.25,1,.5,1),transform .55s cubic-bezier(.25,1,.5,1)}
+#comingup .tm b,#slate .tm b{transition-delay:.09s}
+#comingup .tm[hidden] small,#comingup .tm[hidden] b,#slate .tm[hidden] small,#slate .tm[hidden] b{opacity:0;transform:translateX(-28px);transition:opacity .25s cubic-bezier(.5,0,.75,0),transform .25s cubic-bezier(.5,0,.75,0)}
+#comingup .tm[hidden] small,#slate .tm[hidden] small{transition-delay:.07s}
+#comingup .ft,#slate .ft{position:absolute;left:96px;bottom:96px;font-size:24px;letter-spacing:.2em;font-weight:700;color:var(--tv-gray)}
+
+/* slates */
+#slate .sl{position:absolute;left:0;right:0;top:400px;text-align:center}
+#slate .sl b{display:block;font-size:200px;font-weight:800;line-height:.9;text-transform:uppercase;font-style:italic}
+#slate .sl b em{font-style:italic;color:var(--tv-accent-text)}
+#slate .sl small{display:block;font-size:34px;letter-spacing:.3em;margin-top:22px;color:var(--tv-gray);font-weight:600;padding-left:.3em}
+#slate .tm{position:absolute;right:96px;bottom:84px;text-align:right}
+#slate .tm small{display:block;font-size:26px;letter-spacing:.14em;font-weight:800;color:var(--tv-gray)}
+#slate .tm b{font-size:96px;font-weight:800;line-height:.9}
+#slate .sched{position:absolute;left:50%;transform:translateX(-50%);top:720px;display:flex;gap:0;background:rgba(0,0,0,.35);border:1px solid var(--tv-line)}
+#slate .sched div{padding:14px 28px;border-left:1px solid var(--tv-line);text-align:center}
+#slate .sched div:first-child{border-left:none}
+#slate .sched small{display:block;font-size:22px;letter-spacing:.14em;color:var(--tv-gray);font-weight:700}
+#slate .sched b{font-size:30px;font-weight:800}
+#slate .sched[hidden]{display:none}
+#slate.end .badge{display:none} /* Thanks: the meet's name is the subline */
+#slate.end .sl small{max-width:1600px;margin-left:auto;margin-right:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* flight intro */
+#flight .fl{position:absolute;left:180px;right:180px;top:300px}
+#flight .fl h3{margin:0 0 18px;font-size:72px;font-weight:800;font-style:italic;text-transform:uppercase;line-height:1}
+#flight .fl h3 em{font-style:italic;color:var(--tv-accent-text)}
+#flight .grid{display:grid;grid-template-columns:1fr 1fr;grid-auto-flow:column;grid-template-rows:repeat(var(--fr,8),var(--rh,70px));gap:0 40px}
+#flight .r{display:flex;align-items:center;gap:18px;padding:0;min-width:0;border-top:1px solid var(--tv-line);font-size:var(--fs,30px)}
+#flight .r small{width:60px;flex:none;font-size:max(22px,calc(var(--fs,30px)*.667));color:var(--tv-gray);font-weight:700}
+#flight .r b{flex:1;font-weight:700;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#flight .r span{font-size:max(22px,calc(var(--fs,30px)*.6));color:var(--tv-gray);font-family:var(--ui);width:230px;flex:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#flight .r i{font-style:normal;font-weight:800;width:90px;text-align:right}
+
+/* replay: OBS plays the clip full frame (clipWindow 0,0,1920x1080) and the live camera top right (cameraWindow 1344,54,480x270; keep the frame on it) */
+#replay .pip{position:absolute;left:1344px;top:54px;width:480px;height:270px;outline:3px solid rgba(255,255,255,.92);box-shadow:0 10px 34px rgba(0,0,0,.5)}
+#replay .ph{position:absolute;inset:0;background:linear-gradient(180deg,#24252a,#141418)}
+#replay .ph span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font:600 20px var(--ui);letter-spacing:.3em;color:rgba(255,255,255,.3)}
+#replay .ptag{position:absolute;left:-3px;top:100%;margin-top:3px;display:flex;align-items:center;gap:9px;padding:5px 14px 5px 12px;background:var(--tv-plate);font-weight:800;font-size:22px;letter-spacing:.12em;line-height:1}
+#replay .ptag i{width:10px;height:10px;border-radius:50%;background:var(--tv-red)}
+#replay .rv{left:56px;bottom:-6px}
+#replay .bar{display:flex;height:88px;background:var(--tv-plate);color:#fff;box-shadow:inset 0 3px 0 rgba(255,255,255,.92),0 10px 34px rgba(0,0,0,.5)}
+#replay .rtag{background:var(--tv-accent);padding:0 28px 0 24px;display:flex;flex-direction:column;justify-content:center;box-shadow:inset 0 3px 0 rgba(255,255,255,.92)}
+#replay .rtag small{font-weight:600;font-size:22px;letter-spacing:.1em;line-height:1;color:rgba(255,255,255,.8)}
+#replay .rtag b{font-weight:800;font-style:italic;font-size:44px;line-height:.9;letter-spacing:.01em;margin-top:5px}
+#replay .who[hidden],#replay .res[hidden]{display:none}
+#stage.onreplay #bug .ctx{display:none}
+/* replay exit (M1): every graphic fades out 0-200 ms (ease-in cubic) and stays out; the next scene's graphics settle unseen
+   and fade in over 1200 ms in three steps (R8): the bug 0-700, the lifter bar and its panels 250-950, the rest 500-1200 */
+#stage.rxo>*{opacity:0!important;transition:opacity .2s cubic-bezier(.32,0,.67,0)!important}
+#stage.rxs *{transition:none!important}
+#stage.rxi>*{transition:opacity .7s cubic-bezier(.25,1,.5,1) .5s,transform .35s cubic-bezier(.65,0,.35,1)}
+#stage.rxi>#bug{transition:opacity .7s cubic-bezier(.25,1,.5,1)}
+#stage.rxi>#lower,#stage.rxi>#replay{transition:opacity .7s cubic-bezier(.25,1,.5,1) .25s}
+
+/* results */
+#results .rs{position:absolute;left:160px;right:160px;top:330px}
+#results h3{margin:0 0 30px;font-size:64px;font-weight:800;font-style:italic;text-transform:uppercase;line-height:1}
+#results h3 em{font-style:italic;color:var(--tv-accent-text)}
+#results .pod{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr) minmax(0,1fr);gap:24px;align-items:end}
+#results .p{background:var(--tv-panel);border-top:6px solid var(--tv-gray);padding:22px 26px}
+#results .p.first{border-top-color:var(--tv-accent-text);padding-block:36px}
+#results .p small{font-size:22px;letter-spacing:.2em;color:var(--tv-gray);font-weight:700}
+#results .p b{display:block;font-size:44px;font-weight:800;text-transform:uppercase;line-height:1;margin-top:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#results .p span{display:block;font-family:var(--ui);font-size:22px;color:var(--tv-gray);margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#results .p i{display:block;font-style:normal;font-size:56px;font-weight:800;margin-top:14px}
+#results .p i em{font-style:normal;font-size:24px;color:var(--tv-gray);margin-left:6px}
+#results .nt{margin-top:30px;font-size:24px;letter-spacing:.2em;font-weight:700;color:var(--tv-gray)}
+/* S1: entrances of the full-screen scenes. The script adds class sx to the scene's layer (and to #wmFs) when the scene is
+   entered and takes it off when the build has landed; --sx0 is the start (0, or 80 ms after the scene-change band has
+   covered the frame). Transform and opacity only, ease-out quart; each piece only has a `from`, so it lands on its own style. */
+.sxm{overflow:hidden;padding:30px 40px;margin:-30px -40px}
+.prl .plh,#results .rsx .blh{position:relative;border-bottom-color:transparent}
+.prl .plh::after,#results .rsx .blh::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:2px;background:var(--tv-accent-text);transform-origin:0 50%}
+@keyframes sxUp{from{opacity:0;transform:translateY(16px)}}
+@keyframes sxL{from{opacity:0;transform:translateX(-32px)}}
+@keyframes sxPod{from{opacity:0;transform:translateY(36px)}}
+@keyframes sxMask{from{transform:translateY(calc(100% + 80px))}}
+@keyframes sxRule{from{transform:scaleX(0)}}
+@keyframes sxFade{from{opacity:0}}
+@keyframes sxBadge{from{opacity:0;transform:translateX(-50%) scale(.96)}}
+@keyframes sxSched{from{opacity:0;transform:translateX(-50%) translateY(16px)}}
+.layer.fs.sx .badge{animation:sxBadge .55s cubic-bezier(.25,1,.5,1) calc(var(--sx0,0ms) + 0ms) backwards}
+#wmFs.sx{animation:sxFade .5s cubic-bezier(.25,1,.5,1) calc(var(--sx0,0ms) + 0ms) backwards}
+#comingup.sx .cu small{animation:sxUp .5s cubic-bezier(.25,1,.5,1) calc(var(--sx0,0ms) + 80ms) backwards}
+#comingup.sx .cu .sxm b{animation:sxMask .65s cubic-bezier(.25,1,.5,1) calc(var(--sx0,0ms) + 140ms) backwards}
+#comingup.sx .prl .plh::after{animation:sxRule .5s cubic-bezier(.25,1,.5,1) calc(var(--sx0,0ms) + 300ms) backwards}
+#comingup.sx .prl .plh > *{animation:sxFade .45s cubic-bezier(.25,1,.5,1) calc(var(--sx0,0ms) + 320ms) backwards}
+#comingup.sx .prl .pr1{animation:sxL .45s cubic-bezier(.25,1,.5,1) calc(var(--sx0,0ms) + 380ms) backwards}
+#comingup.sx .prl .pr1:nth-child(2){animation-delay:calc(var(--sx0,0ms) + 430ms)}#comingup.sx .prl .pr1:nth-child(3){animation-delay:calc(var(--sx0,0ms) + 480ms)}
+#comingup.sx .prl .pr1:nth-child(4){animation-delay:calc(var(--sx0,0ms) + 530ms)}#comingup.sx .prl .pr1:nth-child(5){animation-delay:calc(var(--sx0,0ms) + 580ms)}
+#comingup.sx .prl .pr1:nth-child(6){animation-delay:calc(var(--sx0,0ms) + 630ms)}
+#comingup.sx .prl .plc{animation:sxFade .45s cubic-bezier(.25,1,.5,1) calc(var(--sx0,0ms) + 700ms) backwards}
+#comingup.sx .ft{animation:sxUp .5s cubic-bezier(.25,1,.5,1) calc(var(--sx0,0ms) + 460ms) backwards}
+#comingup.sx .tm{animation:sxUp .5s cubic-bezier(.25,1,.5,1) calc(var(--sx0,0ms) + 520ms) backwards}
+#slate.sx .sl .sxm b{animation:sxMask .65s cubic-bezier(.25,1,.5,1) calc(var(--sx0,0ms) + 100ms) backwards}
+#slate.sx .sl small{animation:sxUp .5s cubic-bezier(.25,1,.5,1) calc(var(--sx0,0ms) + 280ms) backwards}
+#slate.sx .sched{animation:sxSched .5s cubic-bezier(.25,1,.5,1) calc(var(--sx0,0ms) + 380ms) backwards}
+#slate.sx .prl .plh::after{animation:sxRule .5s cubic-bezier(.25,1,.5,1) calc(var(--sx0,0ms) + 360ms) backwards}
+#slate.sx .prl .plh > *{animation:sxFade .45s cubic-bezier(.25,1,.5,1) calc(var(--sx0,0ms) + 380ms) backwards}
+#slate.sx .prl .pr1{animation:sxL .45s cubic-bezier(.25,1,.5,1) calc(var(--sx0,0ms) + 440ms) backwards}
+#slate.sx .prl .pr1:nth-child(2){animation-delay:calc(var(--sx0,0ms) + 490ms)}#slate.sx .prl .pr1:nth-child(3){animation-delay:calc(var(--sx0,0ms) + 540ms)}
+#slate.sx .prl .pr1:nth-child(4){animation-delay:calc(var(--sx0,0ms) + 590ms)}#slate.sx .prl .pr1:nth-child(5){animation-delay:calc(var(--sx0,0ms) + 640ms)}
+#slate.sx .prl .pr1:nth-child(6){animation-delay:calc(var(--sx0,0ms) + 690ms)}
+#slate.sx .prl .plc{animation:sxFade .45s cubic-bezier(.25,1,.5,1) calc(var(--sx0,0ms) + 760ms) backwards}
+#slate.sx .ft{animation:sxUp .5s cubic-bezier(.25,1,.5,1) calc(var(--sx0,0ms) + 480ms) backwards}
+#slate.sx .tm{animation:sxUp .5s cubic-bezier(.25,1,.5,1) calc(var(--sx0,0ms) + 540ms) backwards}
+#flight.sx .fl .sxm h3{animation:sxMask .6s cubic-bezier(.25,1,.5,1) calc(var(--sx0,0ms) + 80ms) backwards}
+#flight.sx .r{animation:sxL .45s cubic-bezier(.25,1,.5,1) calc(var(--sx0,0ms) + 260ms + var(--sxg,60ms)*var(--sxr,0) + var(--sxg,60ms)*var(--sxc,0)/2) backwards}
+#results.sx .rs .sxm h3{animation:sxMask .6s cubic-bezier(.25,1,.5,1) calc(var(--sx0,0ms) + 80ms) backwards}
+#results.sx .p{animation:sxPod .55s cubic-bezier(.25,1,.5,1) calc(var(--sx0,0ms) + 460ms) backwards}
+#results.sx .p:first-child:not(.first){animation-delay:calc(var(--sx0,0ms) + 380ms)}#results.sx .p.first ~ .p{animation-delay:calc(var(--sx0,0ms) + 300ms)}
+#results.sx .nt{animation:sxUp .5s cubic-bezier(.25,1,.5,1) calc(var(--sx0,0ms) + 580ms) backwards}
+#results.sx .rsx .blh::after{animation:sxRule .5s cubic-bezier(.25,1,.5,1) calc(var(--sx0,0ms) + 600ms) backwards}
+#results.sx .rsx .blh > *{animation:sxFade .45s cubic-bezier(.25,1,.5,1) calc(var(--sx0,0ms) + 620ms) backwards}
+#results.sx .rsx .blr{animation:sxL .45s cubic-bezier(.25,1,.5,1) calc(var(--sx0,0ms) + 680ms) backwards}
+#results.sx .rsx .blr:nth-child(3){animation-delay:calc(var(--sx0,0ms) + 740ms)}#results.sx .rsx .blr:nth-child(4){animation-delay:calc(var(--sx0,0ms) + 800ms)}
+#results.sx .rsx .bls{animation:sxUp .5s cubic-bezier(.25,1,.5,1) calc(var(--sx0,0ms) + 860ms) backwards}
+@media (prefers-reduced-motion: reduce){.layer.fs.sx *,.layer.fs.sx *::after,#wmFs.sx{animation:none!important}}
+/* S3: the scene-change band. One black band with a thin red edge on each side sweeps across left to right in one pass: in
+   320 ms accelerating (ease-in cubic) until it covers the frame, the scenes swap underneath in that frame, then 320 ms
+   decelerating (ease-out quart) off to the right; the speed is the same on both sides of the swap, so it does not stop. Above
+   the scenes and the watermark, below the replay wipe. */
+#sxw{position:absolute;inset:0;z-index:90;pointer-events:none;overflow:hidden;display:none}
+#sxw.cover,#sxw.reveal{display:block}
+#sxw .sxp{position:absolute;top:0;left:0;width:2628px;height:1080px;transform:translateX(-2628px);will-change:transform}
+#sxw .sxp i{position:absolute;top:0;height:1080px;clip-path:polygon(230px 0,100% 0,calc(100% - 230px) 100%,0 100%)}
+#sxw .sxr{left:0;width:294px;background:var(--tv-accent)}#sxw .sxr.sxf{left:2334px}
+#sxw .sxb{left:64px;width:2500px;background:#000}
+#sxw.cover .sxp{animation:sxCov .32s cubic-bezier(.5,0,.75,0) both}
+#sxw.reveal .sxp{animation:sxRev .32s cubic-bezier(.25,1,.5,1) both}
+@keyframes sxCov{from{transform:translateX(-2628px)}to{transform:translateX(-354px)}}
+@keyframes sxRev{from{transform:translateX(-354px)}to{transform:translateX(1920px)}}
+#stage.sxs .layer{transition:none!important}
+@media (prefers-reduced-motion: reduce){#sxw{display:none!important}}
+
+
+
+/* wipe transition: above every scene and the watermark; outside #stage so "graphics off" does not fade it */
+#wipe{position:absolute;top:0;left:0;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden;z-index:100;pointer-events:none;display:none}
+#wipe.cover,#wipe.held,#wipe.reveal{display:block}
+#wipe .wp{position:absolute;top:0;left:-340px;width:2600px;height:1080px;clip-path:polygon(230px 0,100% 0,calc(100% - 230px) 100%,0 100%);transform:translateX(-2300px);will-change:transform}
+#wipe .wr{background:var(--tv-accent)}
+#wipe .wb{background:#000}
+#wipe .wd{position:absolute;top:0;left:760px;width:1080px;height:1080px;background:var(--tv-accent);clip-path:polygon(230px 0,100% 0,calc(100% - 230px) 100%,0 100%)}
+#wipe .wl{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:0;will-change:transform,opacity}
+#wipe .wl img{width:auto;height:auto;max-height:560px;max-width:800px;will-change:transform}
+/* timeline in ms from the message. cover: accent 0-420 and black 80-540 ease-out quart; the (empty) centre layer .wl 300-600,
+   whose end puts the cover on hold, then still (R6). reveal, every time: black 40-440, accent 110-510 ease-in quad */
+#wipe.held .wp{transform:none}#wipe.held .wl{opacity:1}
+#wipe.cover .wp{animation:wpIn .42s cubic-bezier(.25,1,.5,1) both}#wipe.cover .wb{animation-duration:.46s;animation-delay:80ms}
+#wipe.cover .wl{animation:wlIn .3s cubic-bezier(.25,1,.5,1) .3s both}
+#wipe.reveal .wp{animation:wpOut .4s cubic-bezier(.11,0,.5,0) both}#wipe.reveal .wb{animation-delay:40ms}#wipe.reveal .wr{animation-delay:110ms}
+#wipe.reveal .wl{animation:wlOut .2s cubic-bezier(.32,0,.67,0) both}
+@keyframes wpIn{from{transform:translateX(-2270px)}to{transform:none}}
+@keyframes wpOut{from{transform:none}to{transform:translateX(2040px)}}
+@keyframes wlIn{from{opacity:0;transform:translateX(-56px) scale(.94)}to{opacity:1;transform:none}}
+@keyframes wlOut{from{opacity:1;transform:none}to{opacity:0;transform:translateX(56px) scale(1.02)}}
+#wipe .wx,#wipe .wz{position:absolute;inset:0}
+#wipe .wv{position:absolute;top:0;left:-100px;width:2120px;height:1080px}#wipe .wv .wp{margin-left:100px}
+
+@media (prefers-reduced-motion: reduce){.layer,#lower .bar,#sponsor .sp b{transition:none}.bar .res .dots i{animation:none}}
+@media (prefers-reduced-motion: reduce){.rv,.rv>*,.bar .clk .ck,.bar .clk .ck::before,#lower .bar>i{transition:none!important}.why > div,.why > div > div{animation:none!important}}
+
+/* OBS mode: just the stage at 1920x1080, transparent */
+html.obs,html.obs body{background:transparent!important;padding:0!important;margin:0;overflow:hidden}
+html.obs .wrap > :not(.monitor){display:none}
+html.obs .wrap{max-width:none}
+html.obs .monitor{border:none;border-radius:0;background:transparent;width:1920px;height:1080px;aspect-ratio:auto}
+</style>
+
+<div class="wrap">
+  <header>
+    <p class="eyebrow">Stream Desk · Demo theme pack</p>
+    <h1>Demo Overlay</h1>
+    <p class="muted">Every scene for the stream, drawn at 1920×1080 with sample lifters. Pick a scene, then use the operator buttons to run a lift: load the bar, call the lights, move to the next lifter.</p>
+  </header>
+
+  <div class="chips" role="group" aria-label="Scenes" id="scenes"></div>
+
+  <div class="monitor" id="monitor">
+    <div id="stage">
+      <div class="layer" id="cam"></div>
+
+      <div class="layer" id="bug"><div class="box">
+        <div class="title"><b id="bugmeet" data-nft>MEET NAME</b></div>
+                <div class="ctx num" id="bugctx">SQUAT · FLIGHT A</div>
+      </div></div>
+
+      <div class="layer" id="ondeck"><div class="odw"><div class="od">
+        <div class="row"><small>ON DECK</small><b id="od1n"></b><span class="num" id="od1w"></span></div>
+        <div class="row"><small>IN THE HOLE</small><b id="od2n"></b><span class="num" id="od2w"></span></div>
+      </div></div></div>
+
+      <div class="layer" id="board"><div class="lb">
+        <div class="hd"><small id="lbhd">LEADERBOARD</small><b id="lbdiv"></b></div>
+        <table class="num"><thead><tr><th>PL</th><th>LIFTER</th><th>SQ</th><th>BP</th><th>DL</th><th>TOTAL</th></tr></thead><tbody id="lbrows"></tbody></table>
+        <div class="ft">BEST GOOD LIFTS · TOTAL IS SUBTOTAL UNTIL DEADLIFTS</div>
+      </div></div>
+
+      <div class="layer" id="lower"><div class="rec" id="ltrec" hidden></div><div class="prtag" id="ltpr" hidden></div><div class="why" id="ltwhy" hidden></div>
+        <div class="rv rvc"><div class="lcard" id="ltcard"></div></div>
+        <div class="rv rvi"><div class="ifp" id="ltifp"><div class="ifh">IF SUCCESSFUL</div><div id="ltifr"></div><div class="iff" id="ltiff" hidden>Comp PRs on record · Lifter history: attemptpl.com</div></div></div>
+        <div class="rv rvb"><div class="bar">
+        <div class="who"><b id="ltname"></b><span id="ltsub"></span></div>
+        <span id="ltcells" style="display:contents"></span>
+        <div class="res" id="ltres"></div>
+        <div class="clk num" id="ltclk"><div class="ck"><span></span></div></div><i class="sh0"></i><i class="sh1"></i>
+      </div></div></div>
+
+      <div class="layer" id="sponsor"><div class="sp"><b class="on"><span>Title Sponsor</span></b><b><span>Equipment Partner</span></b><b><span>Local Sponsor</span></b></div></div>
+
+      <div class="layer fs" id="comingup">
+        <div class="badge"><b class="evmeet" data-nft>MEET NAME</b></div>
+        <div class="cu"><small>COMING UP</small><div class="sxm"><b id="culift">BENCH</b></div></div>
+        <div class="ft" id="cuft">SESSION 1 · FLIGHTS A–C</div>
+        <div class="tm"><small id="cutl">UNTIL BENCH</small><b class="num" id="cutm">05:00</b></div>
+        <div class="prl" id="prcu" hidden></div>
+      </div>
+
+      <div class="layer fs" id="slate">
+        <div class="badge"><b class="evmeet" data-nft>MEET NAME</b></div>
+        <div class="sl"><div class="sxm"><b id="sltitle">STARTING <em>SOON</em></b></div><small id="slsub" data-nft>SESSION 1 · SQUAT</small></div>
+        <div class="sched" id="slsched"></div>
+        <div class="tm" id="sltm"><small id="sltl">STARTING IN</small><b class="num" id="sltime">05:00</b></div>
+        <div class="prl" id="prsl" hidden></div>
+      </div>
+
+      <div class="layer fs" id="flight">
+        <div class="badge" style="top:90px"><b class="evmeet" data-nft style="font-size:30px">MEET NAME</b></div>
+        <div class="fl"><div class="sxm"><h3 id="flh">FLIGHT A · <em>SQUAT</em></h3></div><div class="grid" id="flgrid"></div></div>
+      </div>
+
+      <div class="layer" id="replay">
+        <div class="pip"><div class="ph cam-only"><span>LIVE</span></div><div class="ptag"><i></i>LIVE</div></div>
+        <div class="prtag new" id="rppr" hidden></div>
+        <div class="why" id="rpwhy" hidden></div>
+        <div class="rv"><div class="bar">
+          <div class="rtag"><small>INSTANT</small><b>REPLAY</b></div>
+          <div class="who"><b id="rpname"></b><span id="rpctx"></span></div>
+          <div class="res" id="rpw" hidden></div>
+          <div class="res" id="rpres" hidden></div>
+          <div class="res" id="rpspeed" hidden></div>
+        </div></div>
+      </div>
+
+      <div class="layer fs" id="results">
+        <div class="badge" style="top:90px"><b class="evmeet" data-nft style="font-size:30px">MEET NAME</b></div>
+        <div class="rs"><div class="sxm"><h3 id="rsh">RESULTS · <em>MEN'S RAW OPEN 82.5</em></h3></div><div class="pod" id="pod"></div><div class="nt" id="rsnt" hidden></div></div>
+        <div class="rsx" id="rsx" hidden></div>
+      </div>
+      <div id="sxw" aria-hidden="true"><div class="sxp"><i class="sxr"></i><i class="sxb"></i><i class="sxr sxf"></i></div></div>
+    </div>
+    <div id="wipe" aria-hidden="true">
+      <div class="wx"><div class="wz">
+      <div class="wv"><div class="wp wr"></div>
+      <div class="wp wb"><i class="wd"></i></div></div>
+      </div>
+      <div class="wl"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="controls" aria-label="Operator controls">
+    <button class="btn" id="bLoad" type="button">Bar loaded (start clock)</button>
+    <button class="btn good" id="bGood" type="button">Good lift</button>
+    <button class="btn bad" id="bBad" type="button">No lift</button>
+    <button class="btn" id="bNext" type="button">Next lifter</button>
+    <button class="btn" id="bTimer" type="button">Start countdown</button>
+    <button class="btn" id="bLift" type="button">Next lift (SQ → BP → DL)</button>
+    <button class="btn" id="bWipe" type="button">Wipe</button>
+    <button class="btn" id="bPR" type="button" aria-pressed="false">PR</button>
+    <button class="btn" id="bCards" type="button">Cards</button>
+    <label class="toggle"><input type="checkbox" id="tCam" checked> Show camera placeholder</label>
+  </div>
+  <div class="notes">
+    <div class="note">
+      <h2>Instant replay</h2>
+      <p><b>One angle: yes, with what you have.</b> Turn on OBS's Replay Buffer (30 s) on the ATEM feed. After the lights, a hotkey saves the clip, a Media Source plays it at normal speed, and this replay scene frames it with the live feed beside it.</p>
+      <p><b>Two angles like Powerlifting America:</b> needs each camera recorded separately. Cheapest route is a $20–30 USB HDMI capture card (plus an HDMI splitter) for the side camera into OBS, or an ATEM Mini Pro ISO later.</p>
+    </div>
+    <div class="note">
+      <h2>Connecting to LiftingCast</h2>
+      <ul>
+        <li>The real overlay reads the meet from LiftingCast: the cloud meet, or the local relay if the meet runs one on the router network.</li>
+        <li>Current lifter, attempt, weight, lights and standings update on their own. These buttons only stand in for that data.</li>
+        <li>You'll only press scene changes, the countdown and replay. Everything else follows LiftingCast.</li>
+      </ul>
+    </div>
+    <div class="note">
+      <h2>Using it in OBS</h2>
+      <ul>
+        <li>One Browser Source per layer at 1920×1080, transparent background.</li>
+        <li>Open the file with <code>#obs-scene</code>, for example <code>#obs-live</code> or <code>#obs-coming-up</code>, to hide the controls.</li>
+        <li>The sponsor card top right rotates through sponsor names every 6 seconds. The three names are placeholders until the meet sends theirs.</li>
+        <li>No USAPL logo is used. Add it only after USAPL approves.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id)};
+  var LIFTS=[["SQ","SQUAT"],["BP","BENCH"],["DL","DEADLIFT"]];
+  var DIV="MEN'S RAW OPEN · 82.5 KG";
+  // Sample lifters (invented names). a[lift][n] = requested kg, r[lift][n] = true/false/null
+  var L=[
+    {n:"Marcus Delgado",t:"Northside Barbell",lot:12,o:[[200,210,null],[130,0,0],[240,0,0]]},
+    {n:"Tyler Brooks",t:"Iron Works",lot:4,o:[[215,225,null],[140,0,0],[255,0,0]]},
+    {n:"Jordan Pham",t:"Riverside Strength",lot:27,o:[[185,195,null],[125,0,0],[230,0,0]]},
+    {n:"Isaiah Grant",t:"Eastgate Barbell",lot:9,o:[[227.5,237.5,null],[150,0,0],[270,0,0]]},
+    {n:"Kevin Nguyen",t:"Northside Barbell",lot:18,o:[[190,200,null],[120,0,0],[235,0,0]]},
+    {n:"Diego Ramirez",t:"Unattached",lot:31,o:[[175,182.5,null],[117.5,0,0],[215,0,0]]},
+    {n:"Ethan Walsh",t:"Iron Works",lot:6,o:[[210,220,null],[135,0,0],[250,0,0]]},
+    {n:"Caleb Moreno",t:"Harbor Strength Club",lot:22,o:[[160,170,null],[105,0,0],[200,0,0]]}
+  ];
+  L.forEach(function(p,i){p.r=[[i===5?false:true,null,null],[null,null,null],[null,null,null]];p.a=p.o.map(function(x){return x.slice()});
+    p.a[1]=[p.o[1][0],null,null];p.a[2]=[p.o[2][0],null,null];});
+  var S={lift:0,att:1,cur:null,clock:null,clockT:null,count:300,countT:null,scene:"live",cam:true,verdict:null};
+  // Contract v1 extensions (all optional): X = extension fields of the last state, EV = last event message.
+  var X={},EV=null,LN={squat:"SQUAT",bench:"BENCH",dead:"DEADLIFT",deadlift:"DEADLIFT"};S.units="KG";S.speed=1;
+  function liftName(k,fb){return LN.hasOwnProperty(k)?LN[k]:fb}
+
+  function fmt(w){return w==null?"—":(w%1?w.toFixed(1):String(w))}
+  function best(p,l){var b=null;for(var i=0;i<3;i++){if(p.r[l][i]===true&&(b==null||p.a[l][i]>b))b=p.a[l][i];}return b}
+  function total(p){var t=0;for(var l=0;l<=S.lift;l++){var b=best(p,l);if(b==null)return null;t+=b}return t}
+  function queue(){return L.filter(function(p){return p.a[S.lift][S.att]!=null&&p.r[S.lift][S.att]==null}).sort(function(x,y){return x.a[S.lift][S.att]-y.a[S.lift][S.att]||x.lot-y.lot})}
+  function ranked(extra){
+    return L.map(function(p){var t=total(p);if(extra&&p===extra.p){var save=p.r[S.lift][S.att];p.r[S.lift][S.att]=true;t=total(p);p.r[S.lift][S.att]=save}return{p:p,t:t}})
+      .sort(function(a,b){return (b.t||0)-(a.t||0)});
+  }
+  function ord(n){var s=["th","st","nd","rd"],v=n%100;return n+(s[(v-20)%10]||s[v]||s[0]).toUpperCase()}
+  function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+
+  var RECS={state:"STATE RECORD ATTEMPT",regional:"REGIONAL RECORD ATTEMPT",american:"AMERICAN RECORD ATTEMPT",world:"WORLD RECORD ATTEMPT"};
+  // personal records (contract extension): state.pr before the lift, state.last.pr after a good one; flags.record outranks both
+  function prText(pr,att){var l=pr&&typeof pr==="object"&&pr.lift&&typeof pr.lift==="object",t=pr&&typeof pr==="object"&&pr.total&&typeof pr.total==="object";
+    var x=l?pr.lift:t?pr.total:null;if(!x)return null;
+    return {label:l?(att?"COMP PR ATTEMPT":"NEW COMP PR"):(att?"TOTAL COMP PR ATTEMPT":"NEW TOTAL COMP PR"),amt:typeof x.by==="number"&&isFinite(x.by)?"+"+fmt(x.by)+" "+S.units:""}}
+  function prNew(p){var l=X.last; // p: the lifter on the live bar, or null for the replay (which names `last` itself)
+    if(S.prDemo&&!l)return S.verdict===true?prText({lift:{by:7.5}},false):null; // preview sample
+    if(!l||!l.pr)return null;
+    var lt=Array.isArray(l.lights)?l.lights:[],good=l.result==="good"||(l.result==null&&lt.filter(function(c){return c==="good"}).length*2>lt.length);
+    if(!good)return null;
+    if(p&&!(l.id!=null&&p.id!=null?l.id===p.id:l.name===p.n))return null;
+    return prText(l.pr,false)}
+  function prTag(el,t){el.hidden=!t;el.textContent="";if(!t)return;el.appendChild(document.createTextNode(t.label));
+    if(t.amt){var e=document.createElement("em");e.textContent=t.amt;el.appendChild(e)}}
+  // ---- If successful panel, S / B / D, lifter card, PRs on record today, best lifter (contract extension; all optional) ----
+  var CARD={key:null,t:0},MON=["JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG","SEP","OCT","NOV","DEC"],
+    PRW={squat:"SQUAT",bench:"BENCH",dead:"DEADLIFT",deadlift:"DEADLIFT",total:"TOTAL"};
+  function num(v){return v!=null&&v!==""&&isFinite(+v)}
+  function ifpData(){var f=X.ifSuccessful,rows=[],npr=0,pr=X.pr;if(!f||typeof f!=="object")f=null;
+    if(f&&num(f.place)){var to=+f.place;rows.push(["RANK",num(f.from)&&+f.from!==to?ord(+f.from):null,ord(to),""])}
+    function add(lb,x){if(x&&typeof x==="object"&&num(x.to)){rows.push([lb,num(x.from)?fmt(+x.from):null,fmt(+x.to),S.units]);npr++}}
+    if(pr&&typeof pr==="object"){add("COMP PR "+LIFTS[S.lift][1],pr.lift);add("COMP PR TOTAL",pr.total)}
+    if(!f&&!npr)return null;
+    return {rows:rows,pr:npr>0}}
+  function ifpWm(){} /* there is no watermark to move clear of the panel in this pack */
+  function renderIfp(D){var ip=$("ltifp");
+    if(D){var h=D.rows.map(function(r){return '<div class="ifr"><small>'+esc(r[0])+'</small><span class="num">'+(r[1]!=null?'<i>'+esc(r[1])+'</i><em>→</em>':'')+'<b>'+esc(r[2])+'</b>'+(r[3]?'<u>'+esc(r[3])+'</u>':'')+'</span></div>'}).join("");
+      if($("ltifr").dataset.h!==h)rlIfp(h,ip,D.rows.length>0&&S.verdict==null);$("ltiff").hidden=!D.pr}
+    ip.parentNode.classList.toggle("in",ip.classList.toggle("show",!!(D&&D.rows.length)&&S.verdict==null));ifpWm();rlIf.k=rlWho();rlIf.on=ip.classList.contains("show")&&!rlQuiet(ip)}
+  function sbdHtml(p){return '<div class="sbd num">'+["S","B","D"].map(function(k,l){var b=l<=S.lift?best(p,l):null;
+    return '<span><i>'+k+'</i>'+(b==null?'<b class="nil">–</b>':'<b>'+fmt(b)+'</b>')+'</span>'}).join("")+'</div>'}
+  function cardHide(){clearTimeout(CARD.t);CARD.t=0;$("ltcard").classList.remove("on");$("ltcard").parentNode.classList.remove("in")}
+  function cardFill(pf){var c=$("ltcard"),b=pf.best&&typeof pf.best==="object"?pf.best:{},m=num(pf.meets)?+pf.meets:null,lm=pf.lastMeet&&typeof pf.lastMeet==="object"?pf.lastMeet:null,last="";
+    if(lm&&lm.name){var d=/^(\d{4})-(\d{2})/.exec(String(lm.date||""));last="LAST MEET · "+String(lm.name)+(d&&+d[2]>=1&&+d[2]<=12?", "+MON[+d[2]-1]+" "+d[1]:"")}
+    var cr='<i>Lifter history: attemptpl.com</i>';
+    if(m===0){c.innerHTML='<div class="lcfirst">FIRST MEET ON RECORD</div><div class="lcf">'+cr+'</div>';return}
+    c.innerHTML='<div class="lch"><small>BESTS ON RECORD</small><span>'+(m!=null?esc(m)+(m===1?' MEET':' MEETS')+' ON RECORD':'')+'</span></div><div class="lcg num">'
+      +[["SQUAT","squat"],["BENCH","bench"],["DEADLIFT","dead"],["TOTAL","total"]].map(function(x){var v=b[x[1]];return '<div><small>'+x[0]+'</small><b'+(num(v)?'>'+fmt(+v):' class="nil">–')+'</b></div>'}).join("")
+      +'</div><div class="lcf"><span>'+esc(last)+'</span>'+cr+'</div>'}
+  function cardTick(p){var key=(p.id!=null?p.id:p.n)+"|"+S.lift+"|"+S.att,c=$("ltcard"),late=S.clock!=null&&S.clock<40;
+    if(key!==CARD.key){CARD.key=key;cardHide();var pf=X.profile,sec=+X.cardSeconds;
+      if(pf&&typeof pf==="object"&&sec>0&&(S.scene==="live"||S.scene==="live-board")&&S.verdict==null&&!late){
+        cardFill(pf);void c.offsetWidth;c.classList.add("on");c.parentNode.classList.add("in");CARD.t=setTimeout(cardHide,Math.min(sec,60)*1000)}}
+    else if(c.classList.contains("on")&&(late||S.verdict!=null))cardHide()}
+  /* U1: the PR lists page through the rows sent (newest first): PRHOLD ms a page; the last page ends on the last row, so
+     every page is full; a changed list or a scene change starts again at the newest */
+  var prPg=null,prT=0,PRHOLD=6000;
+  function prSt(el){prPg=prPg||{};return prPg[el.id]||(prPg[el.id]={p:0,k:"",t:0})}
+  function prArm(){clearTimeout(prT);prT=setTimeout(prTick,PRHOLD||6000)}
+  function prTick(){prArm();if(sxPh)return;[["prcu",5],["prsl",6]].forEach(function(a){var el=$(a[0]),ly=el.closest(".layer");
+    if(el.hidden||!ly||!ly.classList.contains("on"))return;prSt(el).p++;prList(el,a[1],true)})}
+  function prReset(){[["prcu",5],["prsl",6]].forEach(function(a){var el=$(a[0]),st=prSt(el);st.p=0;
+    if(st.t){clearTimeout(st.t);st.t=0}el.dataset.h="";prList(el,a[1])});prArm()}
+  function prList(el,max,anim){var d=X.prsToday,all=d&&Array.isArray(d.rows)?d.rows:[],n=all.length,st=prSt(el),pages=Math.max(1,Math.ceil(n/max)),k=JSON.stringify(all),rows,l;
+    if(st.k!==k){st.k=k;st.p=0;anim=false;prArm()}
+    if(st.p>=pages)st.p=0;
+    rows=all.slice(st.p&&st.p===pages-1?n-max:st.p*max).slice(0,max);
+    el.hidden=!n;if(!n){clearTimeout(st.t);st.t=0;el.innerHTML="";el.dataset.h="";return}
+    var cnt=num(d.count)?(+d.count)+(num(d.lifters)?" BY "+(+d.lifters)+((+d.lifters)===1?" LIFTER":" LIFTERS"):""):"";
+    var h='<div class="plh"><b>COMP PRS ON RECORD TODAY</b><span class="num">'+esc(cnt)+'</span></div><div class="pll">'+rows.map(function(r){r=r||{};
+      return '<div class="pr1"><div><b>'+esc(r.name)+'</b><span class="num">'+esc(PRW[r.what]||"")+' '+(num(r.to)?fmt(+r.to):'')+(num(r.by)?'<em>+'+fmt(+r.by)+'</em>':'')+'</span></div><small>'+esc(r["class"]||"")+'</small></div>'}).join("")
+      +'</div><div class="plc">Lifter history: attemptpl.com</div>';if(el.dataset.h===h)return;el.dataset.h=h;l=el.querySelector(".pll");
+    if(anim&&l&&!st.t&&!sxRM.matches){l.classList.add("po");st.t=setTimeout(function(){st.t=0;el.innerHTML=el.dataset.h;nfIn(el,".pr1 b");l=el.querySelector(".pll");if(l)l.classList.add("pi")},300)}
+    else if(!st.t){el.innerHTML=h;nfIn(el,".pr1 b")}}
+  function renderPrs(){if(sxHold(renderPrs))return;prList($("prcu"),5);prList($("prsl"),6);cuFit()}
+  /* S4: the lift word on Coming up shrinks (from 330 px) when it would come closer than 48 px to the PR list on its right */
+  function cuFit(){var b=$("culift"),p=$("prcu"),sr=stage.getBoundingClientRect(),k=sr.width/1920||1,r=document.createRange(),w,av;
+    b.style.fontSize="";r.selectNodeContents(b);w=r.getBoundingClientRect().width/k;
+    av=p.hidden?1728:2*((p.getBoundingClientRect().left-sr.left)/k-48-960);
+    if(w>av&&w>0&&av>0)b.style.fontSize=Math.floor(330*av/w)+"px"}
+  function renderBest(){if(sxHold(renderBest))return;var el=$("rsx"),g=Array.isArray(X.bestLifters)?X.bestLifters.filter(function(x){return x&&Array.isArray(x.rows)&&x.rows.length}).slice(0,3):[],d=X.prsToday,h="";
+    if(g.length){el.style.setProperty("--bn",Math.max(2,g.length));h+='<div class="blg">'+g.map(function(x){return '<div><div class="blh"><b>'+esc(x.group||"")+'</b><small>BEST LIFTER · '+esc(String(x.formula||"").toUpperCase())+'</small></div>'
+      +x.rows.slice(0,3).map(function(r){r=r||{};return '<div class="blr num"><i>'+(num(r.place)?+r.place:'')+'</i><b>'+esc(r.name)+'</b><span>'+(num(r.score)?(+r.score).toFixed(2):'')+'</span></div>'}).join("")+'</div>'}).join("")+'</div>'}
+    if(d&&num(d.count)){h+='<div class="bls num"><span><b>'+(+d.count)+'</b> COMP PRS ON RECORD'+(num(d.lifters)?' BY <b>'+(+d.lifters)+'</b>'+(num(d.of)?' OF '+(+d.of):'')+((+d.lifters)===1&&!num(d.of)?' LIFTER':' LIFTERS'):'')+'</span><i>Lifter history: attemptpl.com</i></div>'}
+    el.hidden=!h;if(el.dataset.h!==h){el.dataset.h=h;el.innerHTML=h;nfIn(el,".blr b")}}
+  var SAMPLE={ifSuccessful:{place:3,from:7},pr:{lift:{by:7.5,from:162.5,to:170},total:{by:12.5,from:440,to:452.5}},cardSeconds:8,
+    profile:{source:"attempt",meets:12,lastMeet:{date:"2026-03-14",name:"Spring Open"},best:{squat:165,bench:115,dead:200,total:470}},
+    prsToday:{count:14,lifters:9,of:31,rows:[["Kai Rowan","Men's Raw 82.5 kg","squat",7.5,207.5],["Remy Ortega","Women's Raw 63 kg","bench",2.5,87.5],["Jules Navarro","Men's Raw 93 kg","total",15,640],["Sky Delacroix","Women's Raw 72 kg","dead",5,182.5],["Ari Lindqvist","Men's Raw 74 kg","squat",10,200],["Noa Bauer","Women's Raw 57 kg","total",12.5,372.5],["Tal Moreau","Men's Raw 105 kg","bench",5,165],["Indy Park","Men's Raw 66 kg","dead",2.5,232.5]].map(function(r,i){return {id:"s"+i,name:r[0],"class":r[1],what:r[2],by:r[3],to:r[4]}})},
+    bestLifters:[{group:"Men",formula:"DOTS",rows:[{name:"Jules Navarro",score:421.37,place:1},{name:"Kai Rowan",score:409.85,place:2},{name:"Tal Moreau",score:398.12,place:3}]},
+      {group:"Women",formula:"DOTS",rows:[{name:"Sky Delacroix",score:412.06,place:1},{name:"Noa Bauer",score:395.4,place:2},{name:"Remy Ortega",score:388.91,place:3}]}]};
+  // ---- referee cards and no-lift reasons (contract extension; optional) ----
+  var CDS=["red","blue","yellow"],POS=["left","head","right"];
+  function decOf(d){if(!d||typeof d!=="object"||!Array.isArray(d.refs))return null;
+    var refs=POS.map(function(p,i){var r=d.refs.filter(function(x){return x&&x.pos===p})[0]||d.refs[i]||{};
+      return {good:r.good===true,cards:Array.isArray(r.cards)?r.cards.filter(function(c){return CDS.indexOf(c)>=0}).slice(0,2):[]}});
+    var why=Array.isArray(d.reasons)?d.reasons.filter(function(x){return x&&CDS.indexOf(x.card)>=0&&x.label}).slice(0,3):[];
+    return {result:d.result,refs:refs,why:why}}
+  function hasCards(dec){return !!dec&&dec.refs.some(function(r){return !r.good&&r.cards.length})}
+  function cardChips(dec,i){var r=dec&&dec.refs[i];if(!r||r.good)return "";
+    if(!hasCards(dec))return "";
+    return '<u>'+CDS.map(function(c){return '<s'+(r.cards.indexOf(c)>=0?' class="k-'+c+'"':'')+'></s>'}).join("")+'</u>'}
+  function renderWhy(el,dec,bad,up){var w=bad&&dec?dec.why:[],h=w.map(function(x){var rf=Array.isArray(x.refs)?x.refs:[];
+      return '<div class="k-'+x.card+'"><div><span>'+esc(String(x.label).slice(0,28))+'</span><u>'+POS.map(function(p,i){return '<s'+(rf.indexOf(p)>=0?' class="on"':'')+'>'+"LCR".charAt(i)+'</s>'}).join("")+'</u></div></div>'}).join("");
+    el.hidden=!h;el.classList.toggle("up",!!up);if(el.dataset.h!==h){el.dataset.h=h;el.innerHTML=h}} // rewrite only on change, so the wipe plays once
+  // the clock cell moves only when it appears or goes; at load, or while hidden, it takes its place without motion
+  function clkShow(k,on){if(k.classList.contains("on")!==on){
+      var quiet=!k.dataset.ready||stage.classList.contains("boot")||stage.style.opacity==="0"||stage.classList.contains("stale")||stage.classList.contains("nocur")||!$("lower").classList.contains("on");
+      if(quiet){k.classList.add("notr");k.classList.toggle("on",on);void k.offsetWidth;k.classList.remove("notr")}else k.classList.toggle("on",on)}
+    k.dataset.ready=1}
+  /* U4: roll(el,text,dir,delay) sets a number with a roll: only the characters that changed move, each inside a window the
+     height of its line; the old one slides out and the new one in (RLMS ms, travel curve, RLGAP ms apart, rightmost first).
+     dir>0, the value went up: the new character comes up from below; dir<0, it went down (a countdown): down from above;
+     no dir: set at once. Characters are paired from the decimal point (from the right end when there is none). If the
+     number of characters changes and a character that stays would have to move sideways, the whole value rolls: the old
+     one leaves from where it stood and the new one arrives where it lands. Plain text again once it has landed.
+     el._rl = {t: the text it is going to, a: its animations, x: clean-up}; rlEnd(el) lands it at once. */
+  var RLMS=420,RLGAP=30,RLE="cubic-bezier(.65,0,.35,1)";
+  function rlText(el){return el._rl?el._rl.t:el.textContent}
+  function rlDir(a,b){var x=parseFloat(a),y=parseFloat(b);return isFinite(x)&&isFinite(y)&&y<x?-1:1}
+  function rlEnd(el){var st=el._rl;if(!st)return;el._rl=null;st.a.forEach(function(a){a.cancel()});el.textContent=st.t;if(st.x)st.x()}
+  function roll(el,text,dir,delay){text=String(text);var old=rlText(el);rlEnd(el);
+    if(old===text||!dir||sxRM.matches||!el.animate||!old){el.textContent=text;return}
+    var k=stage.getBoundingClientRect().width/1920||1,n=text.length,m=old.length,po=old.indexOf("."),pn=text.indexOf("."),
+      d=(pn<0?n:pn)-(po<0?m:po),whole=d<0||m-1+d>=n,rg=document.createRange(),r0,x0,w,run="",ch=[],a=[],st,i,o,c,e,
+      up=dir>0?"100%":"-100%",dn=dir>0?"-100%":"100%";
+    if((m!==n||whole)&&el.firstChild&&el.firstChild.nodeType===3){rg.selectNodeContents(el);r0=rg.getBoundingClientRect();
+      if(!whole){rg.setStart(el.firstChild,0);rg.setEnd(el.firstChild,1);x0=rg.getBoundingClientRect().left;
+        el.textContent=text;rg.setStart(el.firstChild,d);rg.setEnd(el.firstChild,d+1);whole=Math.abs(rg.getBoundingClientRect().left-x0)>.5*k}}
+    else if(m!==n)whole=true;
+    w=document.createElement("data");w.className="rlw";
+    function flush(){if(run){w.appendChild(document.createTextNode(run));run=""}}
+    for(i=0;i<n;i++){o=whole||i-d<0||i-d>=m?null:old.charAt(i-d);
+      if(o===text.charAt(i)){run+=o;continue}
+      flush();c=document.createElement("data");c.className="rlc";e=document.createElement("data");e.className="rli";e.textContent=text.charAt(i);c.appendChild(e);
+      if(o!=null){e=document.createElement("data");e.className="rlo";e.textContent=o;c.appendChild(e)}
+      w.appendChild(c);ch.push(c)}
+    flush();el.textContent="";el.appendChild(w);
+    /* the window: from the top of the figures to just under the baseline (0.76 em above it, 0.06 em below), measured on a
+       marker standing on the baseline; the characters travel its height, so nothing shows outside it */
+    e=document.createElement("data");e.style.cssText="display:inline-block;width:0;height:0";w.appendChild(e);
+    var fs=parseFloat(getComputedStyle(el).fontSize),bl=e.offsetTop,hh=w.offsetHeight;w.removeChild(e);
+    w.style.clipPath="inset("+(bl-.76*fs)+"px -240px "+(hh-bl-.06*fs)+"px)";up=(dir>0?.82:-.82)*fs+"px";dn=(dir>0?-.82:.82)*fs+"px";
+    if(whole&&r0){e=document.createElement("data");e.className="rlo";e.textContent=old;e.style.left=((r0.left-w.getBoundingClientRect().left)/k)+"px";w.appendChild(e);
+      a.push(e.animate([{transform:"none"},{transform:"translateY("+dn+")"}],{duration:RLMS,delay:delay||0,easing:RLE,fill:"both"}))}
+    ch.reverse().forEach(function(c,j){var dl=(delay||0)+j*RLGAP;
+      a.push(c.firstChild.animate([{transform:"translateY("+up+")"},{transform:"none"}],{duration:RLMS,delay:dl,easing:RLE,fill:"backwards"}));
+      if(c.lastChild!==c.firstChild)a.push(c.lastChild.animate([{transform:"none"},{transform:"translateY("+dn+")"}],{duration:RLMS,delay:dl,easing:RLE,fill:"both"}))});
+    st=el._rl={t:text,a:a};
+    Promise.all(a.map(function(x){return x.finished})).then(function(){if(el._rl===st){el._rl=null;el.textContent=text}},function(){})}
+  /* when a value may roll: on air (its layer on for 800 ms and not building in, no band, graphics on, not hidden), not at
+     load, no reduced motion; the callers also need the value before to have been on air, for the same lifter and lift */
+  function rlQuiet(el){var ly=el.closest(".layer"),c=stage.classList,t=performance.now();
+    return sxRM.matches||!!sxPh||c.contains("boot")||c.contains("still")||c.contains("rxo")||stage.style.opacity==="0"||!ly||!ly.classList.contains("on")||
+      ly.classList.contains("sx")||t-(ly._on||t)<800||(!!el.closest("#lower")&&(c.contains("stale")||c.contains("nocur")))||!!el.closest("[hidden]")}
+  function rlAir(){var t=performance.now();ALL.forEach(function(l){var e=$(l);if(!e.classList.contains("on"))e._on=0;else if(!e._on)e._on=t})}
+  function rlWho(){var p=S.cur;return p?(p.id!=null?p.id:p.n)+"|"+S.lift:""}
+  /* the big countdowns (Coming up, Starting soon / Break): the digits that change roll down */
+  function cdSec(s){var a=String(s).split(":");return (+a[0]||0)*60+(+a[1]||0)}
+  function cdRoll(el,t){var q=rlQuiet(el),o=rlText(el);roll(el,t,el._cdOn&&!q&&o!==t?(cdSec(t)>cdSec(o)?1:-1):0);el._cdOn=!q}
+  /* the lifter bar: an attempt weight that changes in its cell; the S / B / D bests; the If successful panel's values */
+  var rlLc={k:"",c:[],on:false},rlSb={k:"",v:null,on:false},rlIf={k:"",on:false};
+  function rlCells(){var w=$("ltcells"),k=rlWho(),q=rlQuiet(w),cs=[].slice.call(w.querySelectorAll(".c"));
+    if(rlLc.k===k&&rlLc.on&&!q)cs.forEach(function(c,i){var o=rlLc.c[i],t=rlText(c);
+      if(o&&o[0]===c.className&&o[1]!==t&&num(o[1])&&num(t)){c.textContent=o[1];roll(c,t,rlDir(o[1],t))}});
+    rlLc={k:k,c:cs.map(function(c){return [c.className,rlText(c)]}),on:!q}}
+  function rlSbd(){var r=$("ltres"),k=rlWho(),q=rlQuiet(r),bs=r.querySelectorAll(".sbd b"),v=[].map.call(bs,function(b){return b.textContent});
+    if(rlSb.k===k&&rlSb.on&&!q&&rlSb.v)[].forEach.call(bs,function(b,i){var o=rlSb.v[i];if(o!=null&&o!==v[i]){b.textContent=o;roll(b,v[i],rlDir(o,v[i]))}});
+    rlSb={k:k,v:v,on:!q}}
+  function rlIfp(h,ip,show){var r=$("ltifr"),o={},ok=rlIf.on&&rlIf.k===rlWho()&&show&&!rlQuiet(ip);
+    function vals(x){return [x.querySelector("i"),x.querySelector("b")]}
+    r.querySelectorAll(".ifr").forEach(function(x){o[x.querySelector("small").textContent]=vals(x).map(function(e){return e?rlText(e):null})});
+    r.innerHTML=h;r.dataset.h=h;if(!ok)return;
+    r.querySelectorAll(".ifr").forEach(function(x){var v=o[x.querySelector("small").textContent];if(v)vals(x).forEach(function(e,j){var t;
+      if(e&&v[j]!=null&&(t=e.textContent)!==v[j]){e.textContent=v[j];roll(e,t,rlDir(v[j],t))}})})}
+  function renderLower(){
+    $("ondeck").classList.toggle("clk",S.clock!=null&&S.verdict==null);
+    var p=S.cur; stage.classList.toggle("nocur",!p); if(!p){$("ltifp").classList.remove("show");$("ltifp").parentNode.classList.remove("in");ifpWm();cardHide();return}
+    var rec=X.flags&&X.flags.record,rk2=typeof rec==="string"&&RECS.hasOwnProperty(rec);$("ltrec").hidden=!rk2;$("ltrec").textContent=rk2?RECS[rec]:"";
+    var IFD=ifpData();renderIfp(IFD);cardTick(p);
+    var prt=rk2?null:S.verdict!=null?(S.verdict===true?prNew(p):null):IFD&&IFD.pr?null:prText(S.prDemo?{lift:{by:7.5}}:X.pr,true); // the panel's PR rows replace the "PR attempt" tag
+    prTag($("ltpr"),prt);$("ltpr").classList.toggle("new",S.verdict!=null);
+    var DEC=S.verdict!=null?decOf(X.decision):null;renderWhy($("ltwhy"),DEC,S.verdict===false,rk2); // the reason sits above a record tag
+    nfSet($("ltname"),p.n); $("ltsub").textContent=(p.c||"82.5 KG · RAW")+" · "+LIFTS[S.lift][1];
+    var h=[];
+    for(var i=0;i<3;i++){var w=p.a[S.lift][i],r=p.r[S.lift][i],c="c num";
+      if(r===true)c+=" good";else if(r===false)c+=" bad";else if(i===S.att)c+=" now";else c+=" empty";
+      h.push([c,(r==null&&i!==S.att)?"–":fmt(w)]);}
+    ltCells(p,h);
+    var ifs="ifSuccessful" in X?(X.ifSuccessful&&X.ifSuccessful.place!=null?+X.ifSuccessful.place:null):undefined;
+    var sbd=IFD?sbdHtml(p):"",key=p.n+S.lift+S.att+String(S.verdict)+"|"+ifs+"|"+sbd+"|"+(DEC?JSON.stringify(DEC.refs):"");
+    if(key!==S.resKey){S.resKey=key;
+      if(S.verdict!=null){$("ltres").innerHTML='<div class="dots'+(hasCards(DEC)?' cds':'')+'">'+S.lights.map(function(c,i){return '<i class="'+c+'">'+cardChips(DEC,i)+'</i>'}).join("")+'</div><small class="'+(S.verdict?"yes":"no")+'">'+(S.verdict?"Good lift":"No lift")+'</small>'}
+      else if(IFD){$("ltres").innerHTML=sbd;rlSbd()} // the panel shows the rank: the cell shows best good lifts today
+      else if(ifs!==undefined){$("ltres").innerHTML=ifs?'<b>'+ord(ifs)+'</b><small>If successful</small>':''}
+      else{var rk=ranked({p:p}),pos=rk.findIndex(function(x){return x.p===p})+1;$("ltres").innerHTML='<b>'+ord(pos)+'</b><small>If successful</small>'}}
+    var k=$("ltclk");if(S.clock!=null){k.querySelector("span").textContent=mmss(S.clock); /* the digits stay during the exit */
+      k.classList.toggle("late",S.clock<=10);k.classList.toggle("warn",S.clock>10&&S.clock<=30);k.classList.toggle("run",S.clock>30)}
+    clkShow(k,S.clock!=null&&S.verdict==null);
+  }
+  /* U5: a name too long for its box shrinks instead of being cut: full size; else smaller in 0.5 px steps down to 80 %; else
+     (two words or more) the first word as an initial ("C. MORENO") at full size, then down to 80 %; only then cut with "…" as
+     before (full name, full size). The smaller text is an inner <data> element sitting on the box's own baseline, so the box,
+     the row and the line up with the numbers next to it stay as they are. el.dataset.nfn holds the full name. */
+  var NFMIN=.8;
+  function nfSet(el,n){n=String(n==null?"":n);if(el.dataset.nfn===n&&el._nf)return;el.dataset.nfn=n;nfFit(el)}
+  function nfIn(root,sel){root.querySelectorAll(sel).forEach(function(e){nfSet(e,e.textContent)})}
+  function nfFit(el){var n=el.dataset.nfn,k=stage.getBoundingClientRect().width/1920||1,cs,f0,s,ws;el.textContent=n;el._nf=0;
+    if(!el.isConnected)return;cs=getComputedStyle(el);f0=parseFloat(cs.fontSize);
+    function av(){return el.getBoundingClientRect().width/k-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight)-parseFloat(cs.borderLeftWidth)-parseFloat(cs.borderRightWidth)}
+    if(!(av()>0))return; /* not laid out (not displayed): fitted again when a scene is shown */
+    el._nf=1;s=document.createElement("data");el.textContent="";el.appendChild(s);
+    function wd(){return s.getBoundingClientRect().width/k}
+    function fit(t){var f=f0,x;s.textContent=t;s.style.fontSize="";if(wd()<=av()+.01)return true;
+      x=Math.floor(2*f0*av()/wd())/2;f=Math.max(f0*NFMIN,Math.min(f0-.5,x));
+      for(;;){s.style.fontSize=f+"px";if(wd()<=av()+.01)return true;if(f<=f0*NFMIN)return false;f=Math.max(f0*NFMIN,f-.5)}}
+    function done(){if(!s.style.fontSize)el.textContent=s.textContent} /* full size: plain text, as before */
+    if(fit(n))return done();
+    if(el.hasAttribute("data-nft"))return; /* a title (the meet's name): no initial; it stays at the floor size, cut with an ellipsis */
+    ws=n.trim().split(/\s+/);if(ws.length>1&&fit(ws[0].charAt(0)+". "+ws.slice(1).join(" ")))return done();
+    el.textContent=n}
+  function nfAll(){document.querySelectorAll("[data-nfn]").forEach(nfFit)}
+  function nfAgain(){document.querySelectorAll("[data-nfn]").forEach(function(e){if(!e._nf)nfFit(e)})}
+  function renderDeck(){
+    var q=Array.isArray(X.next)?X.next.map(function(x){return x&&{n:x.name||"",w:x.weight}})
+      :queue().filter(function(p){return p!==S.cur}).map(function(p){return{n:p.n,w:p.a[S.lift][S.att]}});
+    [["od1",q[0]],["od2",q[1]]].forEach(function(x){nfSet($(x[0]+"n"),x[1]?x[1].n:"—");$(x[0]+"w").textContent=x[1]?fmt(x[1].w):""});
+  }
+  /* U7: the leaderboard moves when a lift changes the order. The rows drawn are a model (lbModel) from the app's standings or
+     the sample lifters, each row keyed (id, else name). A change in the same division with a "mover" (a lifter whose total or
+     a best lift went up, shown in the 8 rows) is presented: the board keeps the old order until it has been on air LBWAIT ms
+     (so it opens on the old order when it comes on within LBWIN ms of the change), then the mover's row lifts (grows a
+     little), travels to its new slot above the others, lit, and settles, while the other rows move one slot (see lbMove);
+     a row coming into or leaving the 8 fades (LBFADE ms); the footer reads "NAME · 7TH TO 3RD" for LBCAP ms. Until it ends
+     (board off, or the caption is over) the board stays on the mover's division: another division, or a change of the current
+     lifter only, is drawn when it ends. First standings, another division, lifter data hidden: drawn at once, as before;
+     reduced motion: drawn at once, the caption still shows. */
+  var LBMS=1050,LBT=[180,830],LBST=820,LBUP=1.05,LBE="cubic-bezier(.7,0,.3,1)",LBFADE=250,LBWAIT=1100,LBWIN=8000,LBCAP=6000,
+    LB={m:null,p:null,on:false,onAt:0,an:[],gh:[],tm:0,ft:document.querySelector("#board .ft").textContent};
+  function lbModel(){var sd=X.standings,all,rows,ci=-1,m;
+    if(sd&&Array.isArray(sd.rows)){ // the app's ranking of the whole class over the meet
+      all=sd.rows.map(function(r){r=r||{};return {k:r.id!=null?"i"+r.id:"n"+r.name,n:r.name,pl:r.place,s:r.squat,b:r.bench,d:r.dead,t:r.total!=null?r.total:r.subtotal,o:!!r.bombedOut,cur:!!r.current}});
+      rows=all.slice(0,8);all.forEach(function(r,i){if(ci<0&&r.cur)ci=i});
+      if(ci>=8)rows[7]=all[ci]; // current lifter below the top 8: last row, with their real place
+      m={sd:1,div:String(sd.division||DIV).toUpperCase(),hd:sd.scoredBy?"LEADERBOARD · BY TOTAL":"LEADERBOARD",all:all,rows:rows}}
+    else{all=ranked().map(function(x,i){var p=x.p;return {k:"n"+p.n,n:p.n,pl:i+1,s:best(p,0),b:best(p,1),d:best(p,2),t:x.t,o:false,cur:p===S.cur}});
+      m={sd:0,div:DIV,hd:"LEADERBOARD",all:all,rows:all.slice(0,8)}}
+    m.sig=JSON.stringify([m.sd,m.div,m.hd,m.all]);
+    m.sig0=JSON.stringify([m.sd,m.div,m.hd,m.all.map(function(r){return [r.k,r.n,r.pl,r.s,r.b,r.d,r.t,r.o]})]);return m}
+  function lbCells(r){return [r.o||r.pl==null?"–":String(r.pl),r.n,fmt(r.s),fmt(r.b),fmt(r.d),r.o?null:fmt(r.t)]}
+  function lbRow(r,lit){var c=lbCells(r);
+    return '<tr class="'+(lit?'cur':'')+(r.o?' out':'')+'" data-k="'+esc(r.k)+'"><td>'+esc(c[0])+'</td><td class="n">'+esc(c[1])+'</td><td>'+c[2]+'</td><td>'+c[3]+'</td><td>'+c[4]+'</td><td class="t">'+(r.o?'<small>BOMBED OUT</small>':c[5])+'</td></tr>'}
+  function lbDraw(m,mk){var tb=$("lbrows"),h=m.rows.map(function(r){return lbRow(r,mk!=null?r.k===mk:r.cur)}).join("");
+    LB.m=m;$("lbdiv").textContent=m.div;$("lbhd").textContent=m.hd;
+    if(tb.dataset.h!==h){lbStop();tb.dataset.h=h;tb.innerHTML=h;nfIn(tb,"td.n")}}
+  function lbMover(o,m){var bm=null,in8={};m.rows.forEach(function(r){in8[r.k]=1});
+    m.all.forEach(function(r){var a=null,up,g;if(r.o||!in8[r.k])return;o.all.forEach(function(x){if(x.k===r.k)a=x});
+      g=function(f){return r[f]!=null&&(!a||a[f]==null||+r[f]>+a[f])};
+      if(!(g("t")||g("s")||g("b")||g("d")))return;up=(+r.t||0)-(a?+a.t||0:0);
+      if(!bm||(r.cur&&!bm.r.cur)||(r.cur===bm.r.cur&&up>bm.up))bm={r:r,a:a,up:up}});
+    return bm}
+  function lbCap(mv){var r=mv.r,a=mv.a,was=a&&(a.s!=null||a.b!=null||a.d!=null);if(!num(r.pl))return "";
+    return String(r.n||"").toUpperCase()+" · "+(!was||!num(a.pl)?"NOW "+ord(+r.pl):+a.pl===+r.pl?"STAYS "+ord(+r.pl):ord(+a.pl)+" TO "+ord(+r.pl))}
+  function lbStop(){clearTimeout(LB.tm);LB.an.forEach(function(a){a.cancel()});LB.an=[];lbClean();
+    [].forEach.call($("lbrows").querySelectorAll("td"),function(td){rlEnd(td)})}
+  function lbClean(){LB.gh.forEach(function(g){g.remove()});LB.gh=[];
+    [].forEach.call($("lbrows").querySelectorAll("td[style]"),function(td){td.style.visibility=""})}
+  /* the move. Rows keep their key. The mover's row is lifted as one piece: a copy of it (.lbg, one row over the table, the row
+     itself hidden under it) grows to LBUP (0 to LBT[0] ms), travels to its new slot (to LBT[1] ms: slow start, gathering speed,
+     settling) and comes back to size (to LBMS ms); then the copy goes and the row is shown, exactly where the copy stood. The
+     other rows' cells travel to their new slot, plain, from LBT[0]+80 ms, landing with it. Place unchanged: the row lifts, holds
+     and settles in place (LBST ms). Places, the mover's lift and total roll and land with the row. */
+  function lbCopy(tr,ws,tw,lb,y){var t=document.createElement("table"),k=stage.getBoundingClientRect().width/1920||1;t.className="num lbg";
+    t.innerHTML='<colgroup>'+ws.map(function(x){return '<col style="width:'+x+'px">'}).join("")+'</colgroup><tbody></tbody>';
+    t.style.width=tw+"px";t.style.top="0px";t.tBodies[0].appendChild(tr);lb.appendChild(t);LB.gh.push(t);
+    t.style.top=((y-tr.getBoundingClientRect().top)/k)+"px";return t}
+  function lbMove(o,m,mk){var tb=$("lbrows"),lb=tb.closest(".lb"),k=stage.getBoundingClientRect().width/1920||1,
+      oy={},ot={},gh=[],has={},E1="cubic-bezier(.25,1,.5,1)",A=LBT[0],B=LBT[1],tw;
+    lbStop();m.rows.forEach(function(r){has[r.k]=1});o.rows.forEach(function(r){ot[r.k]=lbCells(r)});
+    function ws(tr){return [].map.call(tr.cells,function(c){return c.getBoundingClientRect().width/k})}
+    [].forEach.call(tb.rows,function(tr){var y=tr.getBoundingClientRect().top;oy[tr.dataset.k]=y;
+      if(!has[tr.dataset.k])gh.push({tr:tr.cloneNode(true),y:y,w:ws(tr)})});
+    tw=tb.parentNode.getBoundingClientRect().width/k;lbDraw(m,mk);
+    gh.forEach(function(g){LB.an.push(lbCopy(g.tr,g.w,tw,lb,g.y).animate([{opacity:1},{opacity:0}],{duration:LBFADE,delay:A+80,easing:RLE,fill:"forwards"}))});
+    [].forEach.call(tb.rows,function(tr){var key=tr.dataset.k,cs=tr.cells,r=m.rows.filter(function(x){return x.k===key})[0],c=lbCells(r),oc=ot[key],mv=key===mk,d,t,cp,st,land;
+      if(!(key in oy)){[].forEach.call(cs,function(td){LB.an.push(td.animate([{opacity:0},{opacity:1}],{duration:LBFADE,delay:B-LBFADE,easing:E1,fill:"backwards"}))});return}
+      d=(oy[key]-tr.getBoundingClientRect().top)/k;st=Math.abs(d)<.5;land=mv&&st?A:B-RLMS; /* the rolls land with the row */
+      if(mv){cp=tr.cloneNode(true);t=lbCopy(cp,ws(tr),tw,lb,tr.getBoundingClientRect().top);[].forEach.call(cs,function(td){td.style.visibility="hidden"});cs=cp.cells;
+        LB.an.push(t.animate(st?[{transform:"scale(1)",easing:E1},{transform:"scale("+LBUP+")",offset:A/LBST},{transform:"scale("+LBUP+")",offset:(LBST-220)/LBST,easing:E1},{transform:"scale(1)"}]
+          :[{transform:"translateY("+d+"px) scale(1)",easing:E1},{transform:"translateY("+d+"px) scale("+LBUP+")",offset:A/LBMS,easing:LBE},
+            {transform:"translateY(0px) scale("+LBUP+")",offset:B/LBMS,easing:E1},{transform:"translateY(0px) scale(1)"}],{duration:st?LBST:LBMS}))}
+      else if(!st)[].forEach.call(cs,function(td){LB.an.push(td.animate([{transform:"translateY("+d+"px)"},{transform:"none"}],{duration:B-A-80,delay:A+80,easing:RLE,fill:"backwards"}))});
+      if(oc)[0,2,3,4,5].forEach(function(i){if((i===0||mv)&&oc[i]!=null&&c[i]!=null&&oc[i]!==c[i]&&oc[i]!=="–"&&c[i]!=="–"){
+        cs[i].textContent=oc[i];roll(cs[i],c[i],rlDir(oc[i],c[i]),land)}})});
+    LB.tm=setTimeout(function(){LB.an=[];lbClean()},LBMS+60)}
+  /* the footer: the caption cross-fades over the normal line and back; its height does not change */
+  function lbFt(t,fade){var f=document.querySelector("#board .ft"),a,o;t=t||LB.ft;
+    if(f._fa){f._fa.forEach(function(x){x.cancel()});f._fa=null;f.textContent=f._ft}
+    o=f.textContent;if(o===t)return;f._ft=t;
+    if(!fade||sxRM.matches||!f.animate){f.textContent=t;return}
+    f.innerHTML='<span>'+esc(o)+'</span><span class="lbn">'+esc(t)+'</span>';
+    a=f._fa=[f.firstChild.animate([{opacity:1},{opacity:0}],{duration:LBFADE,easing:RLE,fill:"forwards"}),f.lastChild.animate([{opacity:0},{opacity:1}],{duration:LBFADE,easing:RLE})];
+    Promise.all(a.map(function(x){return x.finished})).then(function(){if(f._fa===a){f._fa=null;f.textContent=t}},function(){})}
+  /* the presentation: wait for the board, move, caption, end */
+  function lbStart(o,m,mv){var p=LB.p={from:o,to:m,mk:mv.r.k,cap:lbCap(mv),t0:performance.now(),st:0,q:null,rm:sxRM.matches};
+    if(p.rm)lbDraw(m);lbArm()}
+  function lbArm(){var p=LB.p,t=performance.now();if(!p||p.st)return;clearTimeout(p.tw);
+    p.tw=LB.on?setTimeout(lbGo,Math.max(0,LB.onAt+LBWAIT-t)):setTimeout(lbEnd,Math.max(0,p.t0+LBWIN-t))}
+  function lbGo(){var p=LB.p;if(!p||p.st||!LB.on)return;p.st=performance.now();lbPlay()}
+  function lbPlay(){var p=LB.p;if(p.rm)lbDraw(p.to);else lbMove(LB.m,p.to,p.mk);lbFt(p.cap,!p.rm);
+    clearTimeout(p.tc);p.tc=setTimeout(lbEnd,LBCAP);clearTimeout(p.tq);p.tq=setTimeout(lbQ,LBMS+80)}
+  function lbQ(){var p=LB.p,q,mv;if(!p||!p.q)return;q=p.q;p.q=null;if(!(mv=lbMover(p.to,q)))return;p.to=q;p.mk=mv.r.k;p.cap=lbCap(mv);lbPlay()}
+  function lbEnd(){var p=LB.p;if(!p)return;LB.p=null;["tw","tc","tq","toff"].forEach(function(x){clearTimeout(p[x])});
+    lbStop();lbFt(null,LB.on);lbDraw(lbModel())}
+  /* called whenever the layers change (sxShow): the board came on, or went off */
+  function lbAir(){var on=$("board").classList.contains("on"),p=LB.p;if(on===LB.on)return;LB.on=on;
+    if(on){LB.onAt=performance.now();if(p){clearTimeout(p.toff);if(p.st)lbEnd();else lbArm()}}
+    else if(p){if(p.st){clearTimeout(p.toff);p.toff=setTimeout(lbEnd,400)}else lbArm()}} /* gone after the layer's 0.35 s fade */
+  function renderBoard(){var m=lbModel(),o=LB.m,p=LB.p,st=stage.classList.contains("stale"),mv;
+    if(p){if(m.sig===p.to.sig)return;
+      if(st){lbEnd();return}
+      if(m.sd!==p.to.sd||m.div!==p.to.div||m.sig0===p.to.sig0)return; // pinned: drawn when the presentation ends
+      if(!(mv=lbMover(p.to,m)))return;
+      if(!p.st){mv=lbMover(p.from,m)||mv;p.to=m;p.mk=mv.r.k;p.cap=lbCap(mv);if(p.rm)lbDraw(m);return} // not moved yet: move to the newest
+      p.q=m;if(performance.now()-p.st>LBMS+80)lbQ();return} // moving: the next move once this one has landed
+    if(o&&m.sig===o.sig)return;
+    mv=o&&!st&&o.sd===m.sd&&o.div===m.div?lbMover(o,m):null;
+    if(mv)lbStart(o,m,mv);else lbDraw(m)}
+  /* the meet's name (event.meet, in capitals) in the title bug and the full-screen badges, fitted by U5; "MEET NAME"
+     without one. The Thanks line is the name alone, or nothing. */
+  function evMeet(){return EV&&EV.meet!=null?String(EV.meet).trim().toUpperCase():""}
+  function renderMeet(){var n=evMeet()||"MEET NAME";nfSet($("bugmeet"),n);document.querySelectorAll(".evmeet").forEach(function(e){nfSet(e,n)});odFit()}
+  function renderBug(){$("bugctx").textContent=LIFTS[S.lift][1]+" · FLIGHT "+(S.flight||"A")+" · ATTEMPT "+(S.att+1);odFit()}
+  function odFit(){var b=document.querySelector("#bug .box"),k=stage.getBoundingClientRect().width/1920||1;if(b)$("ondeck").style.setProperty("--bugw",(b.getBoundingClientRect().width/k)+"px")}
+  function renderFlight(){if(sxHold(renderFlight))return;
+    var rows,fo=X.flightOrder;
+    if(fo&&Array.isArray(fo.rows)){ // the whole flight in opening-attempt order, from the app
+      $("flh").innerHTML="FLIGHT "+esc(String(fo.flight||S.flight||"A").toUpperCase())+" · <em>"+liftName(fo.lift,LIFTS[S.lift][1])+"</em>";
+      rows=fo.rows.map(function(x){return{lot:x.lot,n:x.name,t:x.team,w:x.weight}});
+    }else{
+    $("flh").innerHTML="FLIGHT "+esc(S.flight||"A")+" · <em>"+LIFTS[S.lift][1]+"</em>";
+    rows=L.slice().sort(function(a,b){return a.a[S.lift][0]-b.a[S.lift][0]}).map(function(p){return{lot:p.lot,n:p.n,t:p.t,w:p.a[S.lift][0]}});}
+    // fill the left column top to bottom, then the right; rows shrink from 70px so 28+ lifters fit above y=1030
+    /* S4: at most 18 rows a column (36 lifters) so no row is under 35 px and no name under 22 px; more: the first 35 and "+ N MORE" */
+    var more=rows.length>36?rows.length-35:0;if(more)rows=rows.slice(0,35).concat([{lot:"",n:"+ "+more+" MORE",t:"",w:null,more:1}]);
+    var g=$("flgrid"),n=Math.max(1,Math.ceil(rows.length/2)),rh=Math.min(70,Math.floor(640/n));
+    g.style.setProperty("--fr",n);g.style.setProperty("--rh",rh+"px");g.style.setProperty("--fs",Math.max(22,Math.min(30,Math.round(rh*.6)))+"px");g.style.setProperty("--sxg",Math.min(80,Math.round(600/n))+"ms");
+    var h=rows.map(function(p,i){return '<div class="r" style="--sxr:'+(i%n)+';--sxc:'+(i<n?0:1)+'"><small class="num">'+esc(p.lot)+'</small><b>'+esc(p.n)+'</b><span>'+esc(p.t)+'</span><i class="num">'+(p.more?'':fmt(p.w))+'</i></div>'}).join("");
+    if(g.dataset.h!==h){g.dataset.h=h;g.innerHTML=h;nfIn(g,".r b")} /* rewritten only on change, so a build in progress is not restarted */
+  }
+  function renderResults(){if(sxHold(renderResults))return;
+    var sd=X.standings,nt=$("rsnt");nt.hidden=!(sd&&sd.scoredBy);
+    if(sd&&Array.isArray(sd.rows)){
+      $("rsh").innerHTML="RESULTS · <em>"+esc(String(sd.division||DIV).toUpperCase())+"</em>";
+      nt.textContent=sd.scoredBy?"PLACES BY TOTAL · OFFICIAL PLACES BY "+String(sd.scoredBy).toUpperCase():"";
+      var top=sd.rows.filter(function(r){return r&&!r.bombedOut&&(r.total!=null||r.subtotal!=null)}).slice(0,3),ho="";
+      [[top[1],""],[top[0],"first"],[top[2],""]].forEach(function(y){var r=y[0];if(!r)return;var t=r.total!=null?r.total:r.subtotal;
+        ho+='<div class="p '+y[1]+'"><small>'+(r.place!=null?ord(+r.place):'')+'</small><b>'+esc(r.name)+'</b><span>'+esc(r.team)+'</span><i class="num">'+fmt(t)+'<em>'+esc(S.units)+' '+(r.total!=null?'TOTAL':'SUBTOTAL')+'</em></i></div>'});
+      if($("pod").dataset.h!==ho){$("pod").dataset.h=ho;$("pod").innerHTML=ho;nfIn($("pod"),".p b")}return}
+    var rk=ranked(),o=[rk[1],rk[0],rk[2]],cls=["","first",""],lab=["2ND","1ST","3RD"],h="";
+    o.forEach(function(x,i){if(!x)return;h+='<div class="p '+cls[i]+'"><small>'+lab[i]+'</small><b>'+esc(x.p.n)+'</b><span>'+esc(x.p.t)+'</span><i class="num">'+fmt(x.t)+'<em>'+esc(S.units)+' '+(S.lift<2?'SUBTOTAL':'TOTAL')+'</em></i></div>'});
+    if($("pod").dataset.h!==h){$("pod").dataset.h=h;$("pod").innerHTML=h;nfIn($("pod"),".p b")}
+  }
+  function renderReplay(){var l=X.last,p=S.cur,n="",ctx="",w=null,lt=null,res=null;
+    if(l&&l.name!=null){n=String(l.name);ctx=liftName(l.lift,"")+(l.attempt?" · ATTEMPT "+l.attempt:"");w=l.weight==null?null:+l.weight;
+      lt=Array.isArray(l.lights)&&l.lights.length?l.lights:null;res=l.result==="good"||l.result==="bad"?l.result:null}
+    else if(p){n=p.n;ctx=LIFTS[S.lift][1]+" · ATTEMPT "+(S.att+1);w=p.a[S.lift][S.att]}
+    $("rpname").textContent=n;$("rpctx").textContent=ctx;$("rpname").parentNode.hidden=!n;
+    var rw=$("rpw");rw.hidden=w==null;rw.innerHTML=w==null?"":'<b class="num">'+fmt(w)+'</b><small>'+esc(S.units)+'</small>';
+    var LD=l&&l.name!=null?decOf(l.decision):null;
+    var h=(lt?'<div class="dots'+(hasCards(LD)?' cds':'')+'">'+lt.map(function(c,i){return '<i class="'+(c==="good"?"w":"r")+'">'+cardChips(LD,i)+'</i>'}).join("")+'</div>':"")
+      +(res?'<small class="'+(res==="good"?"yes":"no")+'">'+(res==="good"?"Good lift":"No lift")+'</small>':"");
+    var rr=$("rpres");rr.hidden=!h;if(rr.dataset.h!==h){rr.dataset.h=h;rr.innerHTML=h} // rewrite only on change, so the lights pop once
+    prTag($("rppr"),l&&l.name!=null||S.prDemo?prNew(null):null);
+    renderWhy($("rpwhy"),LD,res==="bad"||(res==null&&LD&&LD.result==="bad"),false)}
+  /* U6: the lifter bar's attempt cells are made once and kept; the white box (.cbox) of the attempt on the bar travels: when
+     the same lifter in the same lift goes on to the next attempt it slides there (LCMS ms, travel curve) while the text of the
+     cells that change cross-fades (LCX ms); coming back after the lights (when the box was not shown) it also fades in on the
+     way. Another lifter or lift, at load, off air or with reduced motion: placed at once, as before. */
+  var LCMS=420,LCX=200,LC={k:"",n:-1,b:-1,on:false,a:null};
+  function lcFade(bar,c,oc,ot){var t=c.textContent,o=document.createElement("span"),nw=document.createElement("span"),a,st;
+    o.className=oc+" cxo";o.textContent=ot;nw.className=c.className+" cxo";nw.textContent=t;o.style.left=nw.style.left=c.offsetLeft+"px";
+    bar.appendChild(o);bar.appendChild(nw);c.style.color="transparent";
+    a=[o.animate([{opacity:1},{opacity:0}],{duration:LCX,easing:"linear",fill:"forwards"}),nw.animate([{opacity:0},{opacity:1}],{duration:LCX,easing:"linear",fill:"backwards"})];
+    st=c._rl={t:t,a:a,x:function(){o.remove();nw.remove();c.style.color=""}};
+    Promise.all(a.map(function(z){return z.finished})).then(function(){if(c._rl===st){c._rl=null;st.x()}},function(){})}
+  function ltCells(p,h){var w=$("ltcells"),bx=w.firstChild,k=(p.id!=null?p.id:p.n)+"|"+S.lift,n=-1,q=rlQuiet(w),cs,sl,x0,x1,ch=[];
+    if(!bx||!bx.classList||!bx.classList.contains("cbox")){w.innerHTML='<i class="cbox"></i><span></span><span></span><span></span>';bx=w.firstChild}
+    cs=[].slice.call(w.children,1);
+    h.forEach(function(x,i){if(/ now$/.test(x[0]))n=i});
+    if(k!==LC.k)LC.b=-1;
+    sl=!q&&LC.on&&k===LC.k&&n>=0&&n!==LC.n&&n===LC.b+1;
+    cs.forEach(function(c,i){var x=h[i],oc=c.className,ot=rlText(c);if(oc===x[0]&&ot===x[1])return;
+      rlEnd(c);if(sl&&oc&&oc!==x[0])ch.push([c,oc,ot]);c.className=x[0];c.textContent=x[1]});
+    if(n!==LC.n||k!==LC.k||bx.classList.contains("on")!==(n>=0)){
+      if(LC.a){LC.a.forEach(function(a){a.cancel()});LC.a=null}
+      bx.classList.toggle("on",n>=0);
+      if(n>=0){x1=cs[n].offsetLeft;bx.style.width=cs[n].offsetWidth+"px";bx.style.transform="translateX("+x1+"px)";
+        if(sl){x0=cs[LC.b].offsetLeft;LC.a=[bx.animate([{transform:"translateX("+x0+"px)"},{transform:"translateX("+x1+"px)"}],{duration:LCMS,easing:RLE})];
+          if(LC.n<0)LC.a.push(bx.animate([{opacity:0},{opacity:1}],{duration:LCX,easing:"cubic-bezier(.25,1,.5,1)"}));
+          ch.forEach(function(x){lcFade(w.parentNode,x[0],x[1],x[2])})}}}
+    LC.k=k;LC.n=n;if(n>=0)LC.b=n;LC.on=!q;rlCells()}
+  function mmss(s){s=Math.max(0,s);return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")}
+  function renderCount(){if(sxHold(renderCount))return;var t=S.count==null?"":String(Math.floor(S.count/60)).padStart(2,"0")+":"+String(S.count%60).padStart(2,"0");
+    $("cutm").parentNode.hidden=S.count==null;$("sltm").hidden=S.count==null||S.scene==="thanks";
+    if(t){cdRoll($("cutm"),t);cdRoll($("sltime"),t)}var nl=EV&&EV.nextLift?liftName(EV.nextLift,LIFTS[Math.min(S.lift,2)][1]):LIFTS[Math.min(S.lift,2)][1];$("culift").textContent=nl;$("cutl").textContent="UNTIL "+nl;
+    var ft=EV?evSession():isObs?"":"SESSION 1 · FLIGHTS A–C";$("cuft").textContent=ft;cuFit()}
+
+  var SCENES=[
+    {id:"live",label:"Live: lifter",layers:["cam","bug","sponsor","lower","ondeck"]},
+    {id:"live-board",label:"Live + leaderboard",layers:["cam","bug","sponsor","lower","board"]},
+    {id:"replay",label:"Instant replay",layers:["cam","bug","replay"]},
+    {id:"coming-up",label:"Coming up",layers:["comingup"]},
+    {id:"flight",label:"Flight intro",layers:["flight"]},
+    {id:"starting",label:"Starting soon",layers:["slate"],slate:"start"},
+    {id:"break",label:"Break",layers:["slate"],slate:"break"},
+    {id:"results",label:"Results",layers:["results"]},
+    {id:"thanks",label:"Thanks for watching",layers:["slate"],slate:"end"}
+  ];
+  var ALL=["cam","bug","sponsor","ondeck","board","lower","comingup","slate","flight","replay","results"];
+  function evFlights(){var f=(EV&&Array.isArray(EV.flights))?EV.flights.map(function(x){return String(x).toUpperCase()}):[];
+    if(!f.length)return"";if(f.length===1)return"FLIGHT "+f[0];
+    var run=f.every(function(x,i){return x.length===1&&(!i||x.charCodeAt(0)===f[i-1].charCodeAt(0)+1)});
+    return "FLIGHTS "+(run&&f.length>2?f[0]+"–"+f[f.length-1]:f.slice(0,-1).join(", ")+" & "+f[f.length-1])}
+  function evSession(){var a=[],f=evFlights();if(EV&&EV.session!=null)a.push("SESSION "+String(EV.session).toUpperCase());if(f)a.push(f);return a.join(" · ")}
+  function setSlate(k){
+    var t=$("sltitle"),s=$("slsub"),sc=$("slsched"),tm=$("sltm");$("slate").classList.toggle("brk",k==="break");$("slate").classList.toggle("end",k==="end"&&!!evMeet());delete s.dataset.nfn;s._nf=0;
+    if(k==="start"){var fl=EV?evFlights():isObs?"":"FLIGHTS A–C";t.innerHTML="STARTING <em>SOON</em>";s.textContent=EV?evSession():isObs?"":"SESSION 1 · FLIGHTS A–C";$("sltl").textContent="STARTING IN";tm.hidden=false;
+      sc.hidden=!fl;sc.innerHTML='<div><small>SQUAT</small><b>'+esc(fl)+'</b></div><div><small>BENCH</small><b>AFTER SQUAT</b></div><div><small>DEADLIFT</small><b>AFTER BENCH</b></div>'}
+    else if(k==="break"){t.innerHTML="BACK <em>SHORTLY</em>";var nx=EV?liftName(EV.nextLift,""):isObs?"":LIFTS[Math.min(S.lift,2)][1];s.textContent="BREAK"+(nx?" · "+nx+" NEXT":"");$("sltl").textContent="BACK IN";tm.hidden=false;sc.hidden=true}
+    else{t.innerHTML="THANKS FOR <em>WATCHING</em>";nfSet(s,evMeet());tm.hidden=true;sc.hidden=true}
+    if(S.count==null)tm.hidden=true;
+  }
+  /* S1-S3: a full-screen scene builds in when it is entered (class sx on its layer and on #wmFs). A change into or out of one
+     (not between the live scenes, not to or from the replay, not while the replay wipe runs, not at load or with graphics off)
+     is covered by the band #sxw: cover, the scenes swap underneath (sxSwap), reveal, and the new scene builds in 80 ms after
+     the swap. Scene messages during the cover change what it swaps to; during the reveal the last one waits for the next band. */
+  var FSC=["coming-up","flight","starting","break","results","thanks"],WMD={comingup:560,slate:600,flight:820,results:880},
+    sxCur=null,sxTo=null,sxQ=null,sxPh="",sxDirty=[],sxK=0,sxT=0,sxI=false,sxRM=window.matchMedia?matchMedia("(prefers-reduced-motion: reduce)"):{matches:false};
+  function sxInit(){sxI=true;try{document.fonts.ready.then(cuFit)}catch(e){}
+    $("sxw").addEventListener("animationend",function(e){if(e.animationName==="sxCov"&&sxPh==="cover")sxSwap();else if(e.animationName==="sxRev"&&sxPh==="reveal")sxEnd()})}
+  function show(id){if(!sxI)sxInit();
+    var sc=SCENES.find(function(s){return s.id===id})||SCENES[0];if(sc.id!==S.scene)cardHide();S.scene=sc.id;
+    if(sxPh){if(sc.id==="replay"){sxStop();sxShow(sc,-1)}else if(sxPh==="cover")sxTo=sc;else if(sc.id===sxCur){sxQ=null;sxShow(sc,-1)}else sxQ=sc;return}
+    var a=sxCur,quiet=!a||stage.classList.contains("boot")||stage.classList.contains("still")||sxRM.matches;
+    if(sc.id===a){sxShow(sc,-1);return}
+    if(!quiet&&a!=="replay"&&sc.id!=="replay"&&(FSC.indexOf(a)>=0||FSC.indexOf(sc.id)>=0)&&wpSt==="idle"&&!rxOn){sxTo=sc;sxGo();return}
+    sxShow(sc,!quiet&&a!=="replay"&&FSC.indexOf(sc.id)>=0?0:-1)}
+  function sxShow(sc,d){
+    if(sc.slate)setSlate(sc.slate);
+    stage.classList.toggle("onreplay",sc.id==="replay"); /* the bug keeps only its meet identity on the replay */
+    ALL.forEach(function(l){var on=sc.layers.indexOf(l)>=0;if(l==="cam")on=on&&S.cam&&!isObs;$(l).classList.toggle("on",on)});
+    ifpWm();
+    document.querySelectorAll(".cam-only").forEach(function(e){e.style.display=(S.cam&&!isObs)?"":"none"});
+    document.querySelectorAll("#scenes .chip").forEach(function(c){c.setAttribute("aria-pressed",c.dataset.id===sc.id?"true":"false")});
+    $("monitor").classList.toggle("checker",!S.cam&&!isObs);
+    sxCur=sc.id;prReset();rlAir();nfAgain();lbAir();if(d>=0)sxEnter(sc,d);
+  }
+  function sxEnter(sc,d){var l=$(sc.layers[0]),k=String(++sxK),an;
+    l.classList.remove("sx");void l.offsetWidth;
+    l.style.setProperty("--sx0",d+"ms");
+    l.classList.add("sx");l.dataset.sxk=k;
+    function done(){if(l.dataset.sxk===k)l.classList.remove("sx")}
+    if(!l.getAnimations){setTimeout(done,2000);return}
+    an=l.getAnimations({subtree:true}).filter(function(a){return /^sx(Up|L|Pod|Mask|Rule|Fade|Badge|Sched)$/.test(a.animationName||"")});
+    Promise.all(an.map(function(a){return a.finished.catch(function(){})})).then(done)}
+  function sxGo(){sxPh="cover";$("sxw").className="cover";clearTimeout(sxT);sxT=setTimeout(sxGuard,1000)}
+  function sxSwap(){var sc=sxTo;sxTo=null;sxPh="reveal";stage.classList.add("sxs");sxFlush();
+    if(sc)sxShow(sc,sc.id!==sxCur&&FSC.indexOf(sc.id)>=0?80:-1);void stage.offsetWidth;stage.classList.remove("sxs");$("sxw").className="reveal"}
+  function sxEnd(){clearTimeout(sxT);sxPh="";$("sxw").className="";if(sxQ){var q=sxQ;sxQ=null;show(q.id)}}
+  function sxStop(){clearTimeout(sxT);sxPh="";sxTo=null;sxQ=null;$("sxw").className="";sxFlush()}
+  /* S5: while the band sweeps in, a full-screen redraw is noted and run at the swap */
+  function sxHold(f){if(sxPh!=="cover")return false;if(sxDirty.indexOf(f)<0)sxDirty.push(f);return true}
+  function sxFlush(){var d=sxDirty;sxDirty=[];d.forEach(function(f){f()})}
+  /* a band whose animations are not running (none started, or the page's clock stopped) finishes at once */
+  function sxGuard(){if(!sxPh)return;var w=$("sxw"),a=w.getAnimations?w.getAnimations({subtree:true}):[];
+    if(a.some(function(x){return x.playState==="running"||x.playState==="paused"})){sxT=setTimeout(sxGuard,500);return}
+    if(sxPh==="cover")sxSwap();sxEnd()}
+  function renderAll(){renderMeet();renderLower();renderDeck();renderBoard();renderBug();renderFlight();renderResults();renderReplay();renderCount();renderPrs();renderBest()}
+
+  function decide(good){
+    var p=S.cur;if(!p||p.r[S.lift][S.att]!=null)return;
+    stopClock();
+    var lights=good?["w","w",Math.random()<.3?"r":"w"]:["r",Math.random()<.4?"w":"r","r"];
+    p.r[S.lift][S.att]=good;
+    if(S.att<2){var w=p.a[S.lift][S.att];p.a[S.lift][S.att+1]=good?w+(S.att===0?10:5):w}
+    S.verdict=good;S.lights=lights;
+    show(S.scene);renderAll();
+  }
+  function next(){
+    S.verdict=null;stopClock();
+    var q=queue();
+    if(!q.length){if(S.att<2){S.att++;q=queue()}}
+    S.cur=q[0]||S.cur;show(S.scene);renderAll();
+  }
+  function stopClock(){clearInterval(S.clockT);S.clockT=null;S.clock=null}
+  $("bLoad").onclick=function(){if(S.clock!=null){stopClock();renderLower();return} // preview: starts and stops the clock
+    stopClock();S.clock=60;renderLower();S.clockT=setInterval(function(){S.clock--;if(S.clock<=0){S.clock=0;clearInterval(S.clockT)}renderLower()},1000)};
+  $("bGood").onclick=function(){decide(true)};
+  $("bBad").onclick=function(){decide(false)};
+  $("bNext").onclick=next;
+  $("bTimer").onclick=function(){
+    if(S.countT){clearInterval(S.countT);S.countT=null;S.count=300;this.textContent="Start countdown";renderCount();return}
+    this.textContent="Reset countdown";S.countT=setInterval(function(){S.count=Math.max(0,S.count-1);renderCount()},1000)};
+  $("bLift").onclick=function(){if(S.lift<2){S.lift++;S.att=0;S.verdict=null;stopClock();S.cur=queue()[0];show(S.scene);renderAll()}};
+  $("tCam").onchange=function(){S.cam=this.checked;show(S.scene)};
+
+  var chips=$("scenes");
+  SCENES.forEach(function(s){var b=document.createElement("button");b.type="button";b.className="chip";b.dataset.id=s.id;b.textContent=s.label;
+    b.onclick=function(){show(s.id)};chips.appendChild(b)});
+
+  // scale the 1920x1080 stage to the monitor
+  var mon=$("monitor"),stage=$("stage");
+  try{new ResizeObserver(function(){odFit()}).observe(document.querySelector("#bug .box"))}catch(e){}
+  function fit(){stage.style.transform=$("wipe").style.transform=isObs?"none":"scale("+(mon.clientWidth/1920)+")"}
+  var isObs=/^#obs(-|$)/.test(location.hash);
+  if(isObs){document.documentElement.classList.add("obs")}
+  try{new ResizeObserver(fit).observe(mon)}catch(e){window.addEventListener("resize",fit)}
+
+  var spn=0,spT=0;
+  function spRot(){var spb=document.querySelectorAll('#sponsor .sp b');if(spb.length<2)return;spb.forEach(function(b){b.classList.remove('on')});spn=(spn+1)%spb.length;spb[spn].classList.add('on')}
+  function spStart(){clearInterval(spT);spT=setInterval(spRot,10000)}
+  spStart();
+  function spFit(s){var f=34;s.classList.remove("two");s.style.fontSize=f+"px";while(f>26&&s.scrollWidth>248){f-=2;s.style.fontSize=f+"px"}
+    if(s.scrollWidth>248){s.classList.add("two");while(f>22&&(s.scrollHeight>60||s.scrollWidth>248)){f-=2;s.style.fontSize=f+"px"}}}
+  function spFitAll(){document.querySelectorAll("#sponsor .sp b span").forEach(spFit)}
+  function spName(b,n){b.innerHTML="";var s=document.createElement("span");s.textContent=n;b.appendChild(s);spFit(s)}
+  function spFill(b,n,lg){if(typeof lg!=="string"||!lg){spName(b,n);return}
+    var im=new Image();im.alt=n;im.onerror=function(){spName(b,n)};im.src=lg;b.innerHTML="";b.appendChild(im)}
+  spFitAll();try{document.fonts.ready.then(spFitAll)}catch(e){}
+  try{document.fonts.ready.then(nfAll);document.fonts.addEventListener("loadingdone",nfAll)}catch(e){} /* U5: names fit again with the real fonts */
+
+  if(isObs){L.length=0;S.count=null} // OBS: no sample lifters and no sample timer; wait for the app's data
+  var booted=false;stage.classList.add("boot");if(!isObs)setTimeout(function(){stage.classList.remove("boot")},300); // timers settle without motion at load
+  S.cur=isObs?null:queue()[0];renderAll();
+  var start=isObs?location.hash.slice(5):(location.hash.slice(1)||"live");
+  show(SCENES.some(function(s){return s.id===start})?start:"live");fit();
+  // ---- Stream Desk live data hook (data contract v1) ----
+  // In OBS the app serves this page and pushes JSON messages over a WebSocket at /live.
+  var LK=["squat","bench","dead"],staleT=null,silent=false,hold=isObs; // hold: no state yet in OBS mode
+  function sdStale(){stage.classList.toggle("stale",silent||hold);ifpWm()} // the watermark comes down when the panel is hidden
+  sdStale();
+  function sdState(m){
+    X={};["next","ifSuccessful","last","flags","standings","flightOrder","pr","profile","cardSeconds","prsToday","bestLifters","decision"].forEach(function(k){if(k in m)X[k]=m[k]});
+    S.units=m.units?String(m.units).toUpperCase():"KG";
+    if(Array.isArray(m.lifters)){L.length=0;m.lifters.forEach(function(x){var a=[],r=[];LK.forEach(function(k){var at=(x.attempts&&x.attempts[k])||[];
+      a.push([0,1,2].map(function(i){return at[i]&&at[i].weight!=null?at[i].weight:null}));
+      r.push([0,1,2].map(function(i){var v=at[i]&&at[i].result;return v==="good"?true:v==="bad"?false:null}))});
+      L.push({id:x.id,n:x.name||"",t:x.team||"",c:x.class||"",lot:x.lot||0,a:a,r:r})})}
+    if(m.lift&&LK.indexOf(m.lift)>=0)S.lift=LK.indexOf(m.lift);
+    if(m.attempt)S.att=Math.min(2,Math.max(0,m.attempt-1));
+    if(m.flight)S.flight=String(m.flight).toUpperCase();
+    if(m.division){DIV=String(m.division).toUpperCase();$("rsh").innerHTML="RESULTS · <em>"+esc(DIV)+"</em>"}
+    S.cur=m.currentId==null?null:(L.filter(function(p){return p.id===m.currentId})[0]||null);
+    if("clock" in m){clearInterval(S.clockT);S.clockT=null;S.clock=m.clock==null?null:Math.max(0,Math.ceil(m.clock))}
+    if("lights" in m){if(m.lights&&m.lights.length){S.lights=m.lights.map(function(c){return c==="good"?"w":"r"});S.verdict=S.lights.filter(function(c){return c==="w"}).length*2>S.lights.length}else{S.verdict=null}}
+    renderAll();
+  }
+  function sdApply(m){
+    if(!m||!m.type)return;
+    if(!booted){booted=true;setTimeout(function(){stage.classList.remove("boot")},1500)}
+    clearTimeout(staleT);silent=false;staleT=setTimeout(function(){silent=true;sdStale()},20000);
+    if(m.type==="state"){hold=false;sdState(m)}
+    else if(m.type==="scene"){if(SCENES.some(function(s){return s.id===m.id})){if(rxOn&&m.id!=="replay")rxIn(m.id);else show(m.id)}}
+    else if(m.type==="replayExit")rxOut();
+    else if(m.type==="countdown"){clearInterval(S.countT);S.countT=null;S.count=m.seconds==null?null:Math.max(0,Math.round(+m.seconds||0));renderCount()}
+    else if(m.type==="event"){EV=m;renderMeet();show(S.scene);renderCount()}
+    else if(m.type==="replay"){S.speed=+m.speed||1;var sb=$("rpspeed");sb.hidden=S.speed===1;sb.innerHTML='<b class="num">'+esc(S.speed)+'×</b><small>SPEED</small>'}
+    else if(m.type==="stale")hold=true;
+    else if(m.type==="wipe"){if(m.phase==="cover")wipeCover();else if(m.phase==="reveal")wipeReveal();else if(m.phase==="clear")wipeClear()}
+    else if(m.type==="graphics"){stage.style.opacity=m.visible===false?"0":"1";stage.classList.toggle("still",m.visible===false)} // timers settle unseen
+    else if(m.type==="sponsors"&&Array.isArray(m.names)){var sp=document.querySelector("#sponsor .sp");sp.querySelectorAll("b").forEach(function(b){b.remove()});
+      $("sponsor").classList.toggle("none",!m.names.length);
+      m.names.forEach(function(n,i){var b=document.createElement("b");if(!i)b.className="on";sp.appendChild(b);spFill(b,String(n),Array.isArray(m.logos)?m.logos[i]:null)});spn=0;
+      if(!m.names.length){clearInterval(spT);spT=0}else if(!spT)spStart()}
+    sdStale();
+  }
+  // ---- wipe transition (theme.json "transitions": keep WP in step with it) ----
+  // cover: panels sweep in from the left and HOLD. reveal: they carry on off to the right. clear: gone at once.
+  // A cover with no reveal or clear within maxHoldMs reveals by itself. The cover holds on the plain panels.
+  /* reveal: the panels sweep off to the right, into a replay and on the way back alike */
+  var wipe=$("wipe"),WP={coverMs:480,revealMs:1690,maxHoldMs:3500},wpSt="idle",wpHoldT=null,wpRevAt=0,wpBack=false,wpPw=0,wpPwOk=false,wpGo=false;
+  function wipeSet(st){wpSt=st;wipe.className=st==="idle"?"":st;wpPw++;wpPwOk=false;wpGo=false}
+  function wipeHeld(){wipeSet("held")}
+  wipe.addEventListener("animationend",function(e){
+    if(e.animationName==="wlIn"&&wpSt==="cover")wipeHeld(); /* the (empty) centre layer's entry is the last cover animation */
+    else if(e.animationName==="wpOut"&&wpSt==="reveal"&&e.target.classList.contains("wr"))wipeSet("idle")});
+  function wipeCover(){clearTimeout(wpHoldT);wpHoldT=setTimeout(wipeReveal,WP.maxHoldMs);
+    if(wpSt==="cover"||wpSt==="held")return;
+    wpBack=S.scene==="replay";
+    if((wpSt==="reveal"||wpSt==="strike")&&performance.now()-wpRevAt<WP.revealMs){wipeHeld();return} /* cover again mid-reveal: snap covered, never flash the picture */
+    wipeSet("cover")}
+  function wipeReveal(){clearTimeout(wpHoldT);if(wpSt!=="cover"&&wpSt!=="held")return;
+    wpRevAt=performance.now();wipeSet("reveal")}
+  function wipeClear(){clearTimeout(wpHoldT);wipeSet("idle")}
+  /* ---- replay exit (theme.json "transitions.replayExit": keep RX and the rx CSS in step with it) ----
+     replayExit on the replay scene: every graphic fades out (clearMs) and stays out while OBS grows the live picture. The next
+     scene other than replay settles unseen and fades in as a whole (fadeInMs). No scene within maxWaitMs: the replay comes back. */
+  var RX={clearMs:200,growMs:800,fadeInMs:1200,maxWaitMs:3000},rxOn=false,rxT=0,rxDoneT=0;
+  function rxOut(){if(S.scene!=="replay"||rxOn)return;rxOn=true;clearTimeout(rxDoneT);stage.classList.remove("rxi");stage.classList.add("rxo");
+    clearTimeout(rxT);rxT=setTimeout(function(){rxIn(null)},RX.maxWaitMs)}
+  function rxIn(id){clearTimeout(rxT);rxOn=false;stage.classList.add("rxs");if(id)show(id);void stage.offsetWidth;
+    stage.classList.remove("rxs","rxo");stage.classList.add("rxi");clearTimeout(rxDoneT);rxDoneT=setTimeout(function(){stage.classList.remove("rxi")},RX.fadeInMs+100)}
+  $("bWipe").onclick=function(){wipeCover();setTimeout(wipeReveal,WP.coverMs+80+250)}; // like the app: cut at coverMs+80, reveal about 250 ms later
+  $("bPR").onclick=function(){S.prDemo=!S.prDemo;this.setAttribute("aria-pressed",S.prDemo?"true":"false");this.textContent=S.prDemo?"PR on":"PR";
+    for(var k in SAMPLE){if(S.prDemo)X[k]=SAMPLE[k];else delete X[k]}CARD.key=null;S.resKey=null;renderAll()}; // preview: sample panel, card, PR lists, best lifter
+  var CDEMO=[["three yellow",[["yellow"],["yellow"],["yellow"]]],["three red",[["red"],["red"],["red"]]],["three blue",[["blue"],["blue"],["blue"]]],
+    ["two colours",[["red"],["red","blue"],["red"]]],["split",[["red"],null,["red","blue"]]],["good, one dissent",[null,null,["blue"]]]],
+    CLAB={red:"Sample red reason",blue:"Sample blue reason",yellow:"Sample yellow reason"},cdi=-1;
+  $("bCards").onclick=function(){cdi=(cdi+1)%(CDEMO.length+1);S.resKey=null;
+    if(cdi===CDEMO.length){delete X.decision;S.verdict=null;this.textContent="Cards";renderAll();return}
+    var d=CDEMO[cdi][1],refs=d.map(function(c,i){return {pos:POS[i],good:!c,cards:c||[]}}),bad=refs.filter(function(r){return !r.good}).length>=2;
+    X.decision={result:bad?"bad":"good",refs:refs,reasons:bad?CDS.map(function(c){return {card:c,refs:refs.filter(function(r){return r.cards.indexOf(c)>=0}).map(function(r){return r.pos}),label:CLAB[c]}}).filter(function(x){return x.refs.length}):[]};
+    S.lights=refs.map(function(r){return r.good?"w":"r"});S.verdict=!bad;this.textContent="Cards: "+CDEMO[cdi][0];renderAll()};
+  window.StreamDesk={contract:1,apply:sdApply};
+  function sdConnect(){var ws;try{ws=new WebSocket((location.protocol==="https:"?"wss://":"ws://")+location.host+"/live")}catch(e){return}
+    ws.onmessage=function(e){try{sdApply(JSON.parse(e.data))}catch(_){}};
+    ws.onclose=function(){setTimeout(sdConnect,2000)}}
+  if(isObs&&/^http/.test(location.protocol))sdConnect();
+
+  window.addEventListener("hashchange",function(){var h=location.hash.replace(/^#(obs-)?/,"");if(SCENES.some(function(s){return s.id===h}))show(h)});
+})();
+</script>

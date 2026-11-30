@@ -1,0 +1,45 @@
+{
+ "result": {
+  "content": [
+   {
+    "type": "text",
+    "text": "{\"matched\":2,\"items\":[{\"name\":\"Dana Whitfield #1\",\"slug\":\"dana-whitfield\",\"url\":\"https://www.attemptpl.com/athletes/dana-whitfield\",\"sex\":\"female\",\"weight_class\":\"69\",\"equipment\":\"Raw\",\"best_total_kg\":580,\"best_dots\":610.81,\"meet_count\":36,\"country\":\"USA\",\"region\":\"MA\"},{\"name\":\"Dana Whitfield #2\",\"slug\":\"dana-whitfield-2\",\"url\":\"https://www.attemptpl.com/athletes/dana-whitfield-2\",\"sex\":\"female\",\"weight_class\":\"52\",\"equipment\":\"Raw\",\"best_total_kg\":275,\"best_dots\":337.46,\"meet_count\":3,\"country\":\"USA\",\"region\":\"MD\"}],\"next_cursor\":null,\"attribution\":\"Competition results are public-domain data, much of it from OpenPowerlifting (openpowerlifting.org). Credit is requested.\"}"
+   }
+  ],
+  "structuredContent": {
+   "matched": 2,
+   "items": [
+    {
+     "name": "Dana Whitfield #1",
+     "slug": "dana-whitfield",
+     "url": "https://www.attemptpl.com/athletes/dana-whitfield",
+     "sex": "female",
+     "weight_class": "69",
+     "equipment": "Raw",
+     "best_total_kg": 580,
+     "best_dots": 610.81,
+     "meet_count": 36,
+     "country": "USA",
+     "region": "MA"
+    },
+    {
+     "name": "Dana Whitfield #2",
+     "slug": "dana-whitfield-2",
+     "url": "https://www.attemptpl.com/athletes/dana-whitfield-2",
+     "sex": "female",
+     "weight_class": "52",
+     "equipment": "Raw",
+     "best_total_kg": 275,
+     "best_dots": 337.46,
+     "meet_count": 3,
+     "country": "USA",
+     "region": "MD"
+    }
+   ],
+   "next_cursor": null,
+   "attribution": "Competition results are public-domain data, much of it from OpenPowerlifting (openpowerlifting.org). Credit is requested."
+  }
+ },
+ "jsonrpc": "2.0",
+ "id": 1
+}

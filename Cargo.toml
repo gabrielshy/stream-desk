@@ -1,0 +1,42 @@
+[workspace]
+resolver = "3"
+members = ["crates/sd-model", "crates/sd-core", "crates/sd-server", "crates/sd-liftingcast", "crates/sd-obs", "crates/sd-settings", "crates/sd-theme", "crates/sd-attempt", "app"]
+
+[workspace.package]
+edition = "2024"
+version = "0.1.0"
+publish = false
+
+[workspace.dependencies]
+# Rune is pre-release: pin one `dev` rev and use the same rev for every patch below.
+rune = { git = "https://github.com/anomalyco/rune", rev = "44920b1fdfe6d1b7156d80b90f0ca0d96080d2bf" }
+sd-model = { path = "crates/sd-model" }
+sd-core = { path = "crates/sd-core" }
+sd-server = { path = "crates/sd-server" }
+sd-liftingcast = { path = "crates/sd-liftingcast" }
+sd-obs = { path = "crates/sd-obs" }
+sd-settings = { path = "crates/sd-settings" }
+sd-theme = { path = "crates/sd-theme" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+# Build-time only (app/build.rs, Windows): the exe's icon and version information.
+winresource = { version = "0.1.34", default-features = false }
+
+# Cargo does not inherit a dependency's patches, so Rune's are repeated here (see Rune's
+# "Depending on Rune" docs). Keep the rev identical to the `rune` rev above.
+[patch.crates-io]
+winit = { git = "https://github.com/anomalyco/rune", rev = "44920b1fdfe6d1b7156d80b90f0ca0d96080d2bf" }
+sctk-adwaita = { git = "https://github.com/anomalyco/rune", rev = "44920b1fdfe6d1b7156d80b90f0ca0d96080d2bf" }
+parley_engine = { git = "https://github.com/anomalyco/rune", rev = "44920b1fdfe6d1b7156d80b90f0ca0d96080d2bf" }
+wgpu-hal = { git = "https://github.com/anomalyco/rune", rev = "44920b1fdfe6d1b7156d80b90f0ca0d96080d2bf" }
+accesskit_windows = { git = "https://github.com/anomalyco/rune", rev = "44920b1fdfe6d1b7156d80b90f0ca0d96080d2bf" }
+accesskit_macos = { git = "https://github.com/anomalyco/rune", rev = "44920b1fdfe6d1b7156d80b90f0ca0d96080d2bf" }
+
+[profile.dev]
+debug = "line-tables-only"
+
+# Dependencies are optimized even in dev builds: image decoding and text shaping are too slow
+# unoptimized to judge the app's real smoothness. Our own crates stay fast to rebuild.
+[profile.dev.package."*"]
+debug = false
+opt-level = 2

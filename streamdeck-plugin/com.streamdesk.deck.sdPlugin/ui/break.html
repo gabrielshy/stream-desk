@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<title>Break</title>
+		<script src="sdpi-components.js"></script>
+	</head>
+	<body>
+		<sdpi-item label="Length">
+			<sdpi-select setting="minutes" default="5">
+				<option value="0">No timer</option>
+				<option value="5">5 minutes</option>
+				<option value="10">10 minutes</option>
+				<option value="15">15 minutes</option>
+			</sdpi-select>
+		</sdpi-item>
+		<sdpi-item label="While a break runs">
+			<span>Every Break key shows the countdown, or "On break" when the break has no timer. Pressing any of them ends the break.</span>
+		</sdpi-item>
+	</body>
+</html>
